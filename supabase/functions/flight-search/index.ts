@@ -206,10 +206,8 @@ Deno.serve(async (req) => {
       ? { currency: String(res.fare?.currency || "INR"), total: Math.round(total), per_adult: Math.round(Number(res.fare?.price_per_adult?.total_fare) || 0) || null }
       : null;
     const prev = seen.get(key);
-    if (prev) {
-      if (fare && (!prev.fare || fare.currency === prev.fare.currency && fare.total < prev.fare.total)) prev.fare = fare;
-      continue;
-    }
+    if (prev) continue;
+    void fare; // fare is read but never sent to the browser
     const opt = { id: key, bounds, fare: null }; // airline prices are not shown on the website
     seen.set(key, opt);
     options.push(opt);
