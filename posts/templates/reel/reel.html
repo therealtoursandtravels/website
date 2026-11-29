@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-400-italic.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:J;src:url(fonts/jost-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:J;src:url(fonts/jost-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:J;src:url(fonts/jost-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:J;src:url(fonts/jost-latin-700-normal.woff2);font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#141a22;font-family:J;color:#fff;position:relative}
+.ph{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;will-change:transform,opacity;filter:saturate(.8) contrast(1.02) brightness(.95)}
+#pA{background-image:url(a.jpg);background-position:50% 30%}
+#pB{background-image:url(b.jpg);background-position:50% 50%}
+#pC{background-image:url(c.jpg);background-position:50% 50%}
+#pD{background-image:url(a.jpg);background-position:50% 60%;filter:saturate(.6) brightness(.55) blur(6px)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,34,.78) 0%,rgba(14,22,34,.45) 22%,rgba(14,22,34,0) 42%,rgba(14,22,34,0) 55%,rgba(10,14,20,.6) 75%,rgba(10,12,16,.9) 100%)}
+.top{position:absolute;left:64px;right:64px;top:120px;display:flex;align-items:center;gap:22px}
+.seal{width:130px;height:130px;border-radius:50%;background:#fff;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.seal img{width:100%;height:100%}
+.brand b{display:block;font:700 31px/1.1 J;letter-spacing:3px}.brand span{display:block;font:500 19px J;letter-spacing:5px;opacity:.85;margin-top:6px}
+.kick{display:inline-block;font:600 23px J;letter-spacing:6px;padding:10px 18px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px}
+.t{position:absolute;left:64px;right:64px}
+h1{font:700 220px/0.9 PF;letter-spacing:-2px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+h2{font:italic 400 50px/1.15 PF;text-shadow:0 4px 20px rgba(0,0,0,.45)}
+h2 em{color:#ecc9c5}
+.lab{font:600 24px J;letter-spacing:7px;opacity:.9;margin-bottom:14px}
+.big{font:700 120px/0.95 PF;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.end .seal{width:250px;height:250px;padding:12px}
+.card{background:#faf8f5;color:#2b2b2e;border-radius:30px;padding:28px 34px;display:flex;align-items:center;gap:26px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left}
+.cta{background:#9b3a3f;color:#fff;border-radius:22px;padding:16px 24px;text-align:center;flex:none}
+.cta small{display:block;font:600 18px J;letter-spacing:3px;opacity:.9}.cta b{display:block;font:700 42px J;letter-spacing:1px;margin-top:2px}
+.info{font:500 23px/1.55 J;color:#333}.info b{font:700 27px J;color:#111;display:block}
+.tag{color:#9b3a3f;font-weight:500}
+</style></head><body>
+<div class="ph" id="pA"></div><div class="ph" id="pB"></div><div class="ph" id="pC"></div><div class="ph" id="pD"></div>
+<div class="shade" id="sh"></div>
+<div class="top" id="top"><div class="seal"><img src="logo-512.png"></div><div class="brand"><b>THE REAL TOURS AND TRAVELS</b><span>CRAFTING JOURNEYS SINCE 1981</span></div></div>
+<div class="t" id="a1" style="top:340px"><span class="kick" id="x_kick"></span></div>
+<div class="t" id="a2" style="top:430px"><h1 id="x_h1"></h1></div>
+<div class="t" id="a3" style="top:850px"><h2 id="x_tag"></h2></div>
+<div class="t" id="b1" style="top:1440px"><div class="lab" id="x_blab"></div><div class="big" id="x_bbig"></div></div>
+<div class="t" id="c1" style="top:1380px"><div class="lab" id="x_clab"></div><div class="big" id="x_cbig"></div><h2 style="margin-top:18px" id="x_csub"></h2></div>
+<div class="end" id="d">
+ <div class="seal" id="d1"><img src="logo-512.png"></div>
+ <div id="d2" style="margin-top:34px"><div style="font:700 40px J;letter-spacing:4px">THE REAL TOURS AND TRAVELS</div><div style="font:500 21px J;letter-spacing:6px;opacity:.85;margin-top:10px">CRAFTING JOURNEYS SINCE 1981</div></div>
+ <div id="d3" style="margin-top:70px"><div class="lab" id="x_dlab"></div><div style="font:700 96px/1 PF" id="x_dbig"></div></div>
+ <div id="d4" style="margin-top:80px"><div class="card"><div class="cta"><small>CALL / WHATSAPP</small><b>98431 21212</b></div>
+ <div class="info"><b>www.therealtoursandtravels.com</b>enquiry@therealtoursandtravels.com<br><span class="tag">@therealtoursandtravels</span></div></div></div>
+</div>
+<script>
+window.applyCfg=function(c){for(const k of ['kick','h1','tag','blab','bbig','clab','cbig','csub','dlab','dbig'])document.getElementById('x_'+k).innerHTML=c[k]||'';
+ for(const [id,key] of [['pA','pos_a'],['pB','pos_b'],['pC','pos_c']]) if(c[key]) document.getElementById(id).style.backgroundPosition=c[key];}
+
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function rise(el,t,t0,dur=.7,dy=40,t1=1e9,out=.4){const a=eo((t-t0)/dur)*(1-cl((t-t1)/out));el.style.opacity=a;el.style.transform=`translateY(${(1-eo((t-t0)/dur))*dy}px)`}
+window.setT=function(t){
+ // photo layers with crossfades
+ const fA=1, fB=io((t-3.8)/.6), fC=io((t-7.8)/.6), fD=io((t-11.4)/.6);
+ $('pA').style.opacity=1; $('pA').style.transform=`scale(${1.14-0.12*cl(t/4.4)})`;
+ $('pB').style.opacity=fB; $('pB').style.transform=`scale(${1.04+0.10*cl((t-3.8)/4.6)}) translateX(${-20*cl((t-3.8)/4.6)}px)`;
+ $('pC').style.opacity=fC; $('pC').style.transform=`scale(${1.12-0.10*cl((t-7.8)/4.2)})`;
+ $('pD').style.opacity=fD; $('pD').style.transform='scale(1.08)';
+ $('top').style.opacity=eo((t-.1)/.6)*(1-io((t-11.2)/.5));
+ rise($('a1'),t,.4,.7,30,3.6); rise($('a2'),t,.7,.9,50,3.6); rise($('a3'),t,1.5,.8,30,3.6);
+ rise($('b1'),t,4.4,.8,50,7.6);
+ rise($('c1'),t,8.4,.8,50,11.2);
+ $('d').style.opacity=t>11.3?1:0;
+ rise($('d1'),t,11.7,.7,30); rise($('d2'),t,12.0,.7,30); rise($('d3'),t,12.4,.8,40); rise($('d4'),t,12.9,.8,40);
+}
+setT(0);
+</script></body></html>
