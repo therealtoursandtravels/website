@@ -210,7 +210,7 @@ Deno.serve(async (req) => {
       if (fare && (!prev.fare || fare.currency === prev.fare.currency && fare.total < prev.fare.total)) prev.fare = fare;
       continue;
     }
-    const opt = { id: key, bounds, fare };
+    const opt = { id: key, bounds, fare: null }; // airline prices are not shown on the website
     seen.set(key, opt);
     options.push(opt);
   }
