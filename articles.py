@@ -4,6 +4,92 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "rajasthan-winter-trip-itinerary-guide",
+"img": "g-jaipur.jpg",
+"img_alt": "Pink sandstone palace facade in Jaipur, Rajasthan",
+"date": "2026-11-30",
+"title": "Rajasthan Winter Trip Guide: Best Itinerary, Weather and Tips",
+"h1": "Rajasthan in Winter: Best Itinerary, Weather and Travel Tips",
+"desc": "Planning Rajasthan this winter? Best time to go, a 7–10 day route through Jaipur, Udaipur, Jodhpur and Jaisalmer, winter festivals, what to pack and tips for families and seniors.",
+"intro": "From November to February, Rajasthan is at its best – sunny days, cool evenings and forts and palaces you can explore without the summer heat. It is one of the easiest holidays to plan for families, couples, groups and senior citizens from anywhere in India. Here is how to plan the route, which cities to include, what to pack and the festivals worth timing your trip around.",
+"body": """
+<h2>When is the best time to visit Rajasthan?</h2>
+<p>The main travel season runs from <b>October to March</b>, and the most comfortable months are <b>November, December, January and February</b>. Daytime weather is pleasant for sightseeing, while mornings and nights are cold – especially in Jaisalmer, Jodhpur and the hill station of Mount Abu, where night temperatures can drop close to freezing in late December and January.</p>
+<ul class="ticks">
+<li><b>November and early December:</b> pleasant weather and slightly quieter roads – a good choice for senior citizens.</li>
+<li><b>Christmas and New Year:</b> the busiest weeks of the year. Heritage hotels, desert camps and flights fill up early, so book well ahead.</li>
+<li><b>January and February:</b> crisp, clear days, kite flying for Makar Sankranti in January and the desert festival season in Jaisalmer.</li>
+<li><b>March:</b> still good for Udaipur and Jaipur, and Holi is celebrated with great colour, but days start getting warm.</li>
+</ul>
+
+<h2>A 7–10 day Rajasthan itinerary</h2>
+<p>Rajasthan is large, so it is better to see three or four cities properly than to rush through six. Here is a classic circuit that works well by road, with flights or trains for the longer stretches. See our <a href="/tours/rajasthan-tour-package/">Rajasthan tour package</a> for a ready itinerary you can adjust.</p>
+
+<h3>Jaipur – 2 nights</h3>
+<p>Start in the Pink City. Visit Amber Fort in the morning, then the City Palace, Jantar Mantar and Hawa Mahal. Keep an evening for the old bazaars for block-printed textiles, blue pottery and jewellery, and a sunset view from Nahargarh Fort. Jaipur has a busy airport and good train connections, so it is an easy starting point from most Indian cities.</p>
+
+<h3>Udaipur – 2 nights</h3>
+<p>The City of Lakes is the most romantic stop – ideal for honeymooners and couples. Take a boat ride on Lake Pichola, visit the City Palace, Saheliyon ki Bari and Jagdish Temple, and watch the sunset from a lakeside terrace. A day trip to Kumbhalgarh Fort and the beautifully carved <b>Ranakpur Jain Temple</b> fits in well, especially for Jain families.</p>
+
+<h3>Jodhpur – 1 or 2 nights</h3>
+<p>The Blue City is dominated by the massive Mehrangarh Fort. Add Jaswant Thada, Umaid Bhawan Palace and a walk around the Clock Tower market. Many travellers break the long drive from Udaipur to Jodhpur at Ranakpur.</p>
+
+<h3>Jaisalmer – 2 nights</h3>
+<p>The Golden City feels like a different world. Explore the living fort, the Jain temples inside it and the havelis such as Patwon ki Haveli. Spend one night at a desert camp near the Sam sand dunes with a camel or jeep ride at sunset, folk music and a clear sky full of stars. Desert nights are very cold in winter, so ask for a camp with proper bedding and heaters.</p>
+
+<h3>Optional additions</h3>
+<ul class="ticks">
+<li><b>Pushkar and Ajmer</b> – the Brahma Temple, Pushkar Lake and the Ajmer Sharif Dargah, easily added between Jaipur and Jodhpur.</li>
+<li><b>Ranthambore</b> – a tiger safari from Sawai Madhopur, about three to four hours from Jaipur. Safari slots are limited and are booked in advance.</li>
+<li><b>Mount Abu</b> – the Dilwara Jain Temples and Nakki Lake, a natural add-on from Udaipur.</li>
+<li><b>Chittorgarh</b> – one of India's largest forts, a half-day stop between Udaipur and Jaipur.</li>
+</ul>
+
+<h2>Shorter on time? Two easy options</h2>
+<ul class="ticks">
+<li><b>4–5 days:</b> Jaipur and Udaipur, or Jaipur with Pushkar and Ranthambore – perfect for a long weekend plus leave.</li>
+<li><b>5–6 days:</b> Jodhpur and Jaisalmer – the desert circuit with forts, dunes and a camp night.</li>
+</ul>
+
+<h2>Winter festivals worth planning around</h2>
+<ul class="ticks">
+<li><b>Jaipur Literature Festival</b> – the 20th edition is scheduled for <b>14–18 January 2027</b>. Hotels in Jaipur get busy on these dates, so book early if you plan to attend.</li>
+<li><b>Makar Sankranti (14 January)</b> – the sky over Jaipur's old city fills with kites. A rooftop view is an unforgettable experience.</li>
+<li><b>Jaisalmer Desert Festival</b> – usually held in February, with folk music, camel events and cultural shows near the fort and the Sam dunes. Dates are announced each year, so check before you lock your plan.</li>
+</ul>
+
+<h2>What to pack for Rajasthan in winter</h2>
+<ul class="ticks">
+<li>Layers: light cotton for the day, plus a warm jacket, sweater, cap and socks for mornings and nights.</li>
+<li>Sunglasses, sunscreen and a hat – the winter sun is still strong in the desert.</li>
+<li>Comfortable walking shoes – forts involve slopes, ramps and many steps.</li>
+<li>A scarf or stole for temple visits, and modest clothing for religious places.</li>
+<li>Any regular medicines, and a small first-aid kit for long road journeys.</li>
+</ul>
+
+<h2>Tips for families, seniors and Jain travellers</h2>
+<ul class="ticks">
+<li><b>Keep the pace easy.</b> Plan one major fort or palace in the morning and keep afternoons lighter. Long drives are best kept to four to six hours a day.</li>
+<li><b>Choose the right car.</b> A comfortable vehicle with an experienced local driver makes a big difference on Rajasthan's long highways. Read more on our <a href="/car-rental/">car rental</a> page.</li>
+<li><b>Seniors:</b> Amber Fort and Mehrangarh have long climbs. Ask for options such as lifts, buggies or easier routes where available, and keep rest days in between. See our <a href="/senior-citizen-tours/">senior citizen tours</a>.</li>
+<li><b>Food:</b> Rajasthan is wonderful for vegetarians – try dal baati churma, gatte ki sabzi and ker sangri. Jain meals are widely available; we arrange pure vegetarian and Jain food on request.</li>
+<li><b>Book heritage stays early.</b> Palace and haveli hotels are a highlight of Rajasthan but have limited rooms in peak season.</li>
+<li><b>Carry ID.</b> Keep a government photo ID handy for hotel check-in, flights and some monuments.</li>
+<li><b>Take <a href="/insurance/">travel insurance</a></b> for longer road trips, especially with elderly family members.</li>
+</ul>
+
+<h2>Plan your Rajasthan holiday with The Real Tours and Travels</h2>
+<p>Whether you want a relaxed family circuit, a romantic Udaipur and Jaisalmer honeymoon, a group tour or a Jain tirth visit to Ranakpur and Dilwara, we plan it around your dates, budget and pace. Browse our <a href="/domestic-holiday-packages/">domestic holiday packages</a>, check current <a href="/offers/">offers</a>, or <a href="/customize-your-package/">customise your package</a> with your own route and hotel choices. We help travellers from all over India with flights, trains, hotels, cars and sightseeing in one plan. Call or WhatsApp us on <b>98431 21212</b> to start planning your Rajasthan winter trip.</p>
+""",
+"faqs": [
+ ("What is the best month to visit Rajasthan?", "November to February is the best time to visit Rajasthan. Days are sunny and pleasant for sightseeing, while mornings and nights are cold, especially in Jaisalmer and Jodhpur."),
+ ("How many days are enough for a Rajasthan trip?", "Seven to ten days is ideal to cover Jaipur, Udaipur, Jodhpur and Jaisalmer comfortably. With four to five days, choose two cities such as Jaipur and Udaipur."),
+ ("Is Rajasthan suitable for senior citizens?", "Yes, with an easy pace. Keep drives short, plan one major monument a day, choose hotels with lifts and ask about easier access options at the bigger forts."),
+ ("Is Jain food available in Rajasthan?", "Yes. Rajasthan has many Jain tirths and Jain food is widely available. We arrange pure vegetarian and Jain meals on request."),
+],
+"related": ["domestic-holiday-packages", "senior-citizen-tours", "honeymoon-packages"],
+},
+{
 "slug": "schengen-visa-appointment-tips-for-summer-europe",
 "img": "g-swiss.jpg",
 "img_alt": "Snow-capped Swiss Alps above a green valley in Switzerland",
