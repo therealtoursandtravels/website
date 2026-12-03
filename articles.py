@@ -4,6 +4,94 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "senior-citizen-travel-tips",
+"img": "c-senior.jpg",
+"img_alt": "Senior couple enjoying a relaxed holiday together",
+"date": "2026-12-03",
+"title": "Senior Citizen Travel Tips: How to Plan a Comfortable Holiday for Parents",
+"h1": "Senior Citizen Travel Tips: Planning a Safe and Comfortable Holiday for Your Parents",
+"desc": "Planning a trip for parents or grandparents? Practical senior citizen travel tips – choosing the right destination, pacing, flights, trains, medicines, insurance, food and documents for India and abroad.",
+"intro": "More and more retired couples, grandparents and parents are travelling – to see the snow in Kashmir, take a yatra, visit children abroad or finally enjoy that Europe trip they always talked about. With the right planning, travel in your 60s, 70s and beyond can be relaxed and joyful. Here are practical tips we use every day while planning holidays for senior travellers from across India.",
+"body": """
+<h2>1. Choose the destination and season carefully</h2>
+<p>The best trip for elders is one where the weather, altitude and amount of walking all suit their health. A few things to think about:</p>
+<ul class="ticks">
+<li><b>Altitude:</b> places like Leh-Ladakh, Kedarnath and parts of Sikkim are at high altitude, where oxygen is lower. Anyone with heart, lung or blood-pressure conditions should speak to their doctor before booking.</li>
+<li><b>Weather:</b> extreme cold in Kashmir or Himachal in January, or peak summer heat in Rajasthan, can be tiring. Mild seasons are kinder – for example, Rajasthan and Kerala from October to March, or Europe in May–June and September.</li>
+<li><b>Walking:</b> some destinations are naturally easy on the legs – Kerala backwaters on a houseboat, Singapore and Dubai with their lifts, ramps and clean transport, or a beach stay in Goa or the Andamans. Old forts and hill temples involve more steps and slopes.</li>
+</ul>
+<p>Not sure what will suit your parents? Look at our <a href="/senior-citizen-tours/">senior citizen tours</a> or browse <a href="/holiday-packages/">holiday packages</a> to compare ideas.</p>
+
+<h2>2. Slow down the itinerary</h2>
+<p>The most common mistake is trying to cover too much. For senior travellers, we suggest:</p>
+<ul class="ticks">
+<li><b>Stay at least two or three nights in each place</b> instead of changing hotels every day.</li>
+<li><b>Limit long road journeys</b> to a few hours at a time, with tea and washroom breaks planned in.</li>
+<li><b>Keep one sightseeing session a day</b> – morning or evening – and leave the afternoon for rest.</li>
+<li><b>Add a free day</b> in the middle of longer trips. It gives time to recover and also acts as a buffer if someone feels unwell.</li>
+</ul>
+<p>Every trip can be paced this way when you <a href="/customize-your-package/">customise your package</a> – you choose the hotels, the number of nights and the daily plan.</p>
+
+<h2>3. Pick hotels that are senior-friendly</h2>
+<ul class="ticks">
+<li>Ask for a <b>room on a lower floor or near the lift</b>, and confirm the hotel actually has a lift – many heritage and hill properties do not.</li>
+<li>Prefer rooms with a <b>walk-in shower</b> rather than a bathtub, and ask if grab bars are available.</li>
+<li>Choose hotels <b>close to the main sights</b> so less time is spent in traffic.</li>
+<li>Check that the hotel offers <b>simple home-style food</b>, or can prepare vegetarian, Jain or low-spice meals on request.</li>
+</ul>
+
+<h2>4. Flights: ask for help, it is there for you</h2>
+<p>Airports involve long corridors, queues and security checks. A little preparation makes them much easier:</p>
+<ul class="ticks">
+<li><b>Request wheelchair or special assistance</b> when you book the ticket, or contact the airline well before the flight. Airline policies differ, so confirm the request a day or two before travel.</li>
+<li><b>Choose daytime, non-stop flights</b> wherever possible. Night departures and long layovers are very tiring.</li>
+<li><b>Select seats in advance</b> – an aisle seat makes it easier to stand, stretch and use the washroom.</li>
+<li>Reach the airport early, and keep medicines, a light shawl, spectacles and a copy of prescriptions in the <b>cabin bag</b>, never only in checked luggage.</li>
+<li>On long flights, drink water, avoid sitting still for hours, and walk in the aisle when it is safe to do so.</li>
+</ul>
+<p>Need help with tickets, seats and assistance requests? Our <a href="/flights-hotels/">flights and hotels</a> team can arrange it with the rest of your trip.</p>
+
+<h2>5. Train travel tips in India</h2>
+<p>Trains remain a favourite for many elders. Indian Railways gives senior citizens priority for <b>lower berths</b>, subject to availability. While booking, enter the correct age for each passenger and choose the lower-berth preference. If you are travelling as a couple, book on the same ticket so you are seated together. For overnight journeys, AC classes are usually more comfortable, and carrying a small torch, slippers and a water bottle helps at night.</p>
+
+<h2>6. Health and medicines</h2>
+<ul class="ticks">
+<li><b>See the doctor before the trip</b>, especially for long-haul flights, high altitude or yatras with long walks.</li>
+<li>Carry <b>enough medicine for the whole trip plus a few extra days</b>, in original packaging, along with a doctor's prescription. This matters when travelling abroad, as some countries have strict rules on certain medicines.</li>
+<li>Keep a small card in the wallet with <b>blood group, conditions, allergies, current medicines and an emergency contact</b>.</li>
+<li>Pack a basic kit: ORS, a thermometer, a pain reliever the doctor approves, band-aids and any digestive tablets they usually take.</li>
+<li>For diabetics, keep snacks handy and try to stick to regular meal times even while sightseeing.</li>
+</ul>
+
+<h2>7. Do not skip travel insurance</h2>
+<p>For senior travellers, a medical emergency abroad can be very stressful. A good <a href="/insurance/">travel insurance</a> policy covers hospital treatment, emergency evacuation, trip cancellation and lost baggage. Policies for older travellers often have conditions on <b>age limits and existing illnesses</b>, so read the wording carefully and declare existing conditions honestly – undisclosed conditions are a common reason for claims being rejected. For a Schengen visa, insurance is compulsory and must cover the full stay.</p>
+
+<h2>8. Documents and visas</h2>
+<p>Check passport validity first – many countries need it to be valid for at least six months from your travel date, with blank pages. Parents travelling to visit children abroad usually need an invitation letter from their son or daughter, along with proof of the host's status in that country, and the traveller's own bank statements, pension proof or income documents. Most long-haul visas, such as for the UK, USA, Canada and Schengen countries, need an appointment in person for <b>biometrics</b> (fingerprints and photo), so apply well in advance of your travel date. Check the documents list for your destination on our <a href="/visa/">visa information page</a>, and renew old passports through our <a href="/passport/">passport guidance</a>.</p>
+
+<h2>9. Food, comfort and staying connected</h2>
+<ul class="ticks">
+<li>Many elders are happiest with familiar food. We arrange <b>pure vegetarian and Jain meals</b> on request, both in India and abroad.</li>
+<li>Pack comfortable, broken-in walking shoes, layered clothing and a light walking stick if it helps.</li>
+<li>Set up an <b>international roaming pack</b> or a local SIM, and teach parents to make a WhatsApp video call before they leave.</li>
+<li>Share copies of passports, tickets, hotel bookings and insurance with a family member at home.</li>
+</ul>
+
+<h2>10. Consider a group tour or a private tour with support</h2>
+<p>Some seniors enjoy <a href="/group-tours/">group tours</a> for the company and the fact that everything is handled. Others prefer a private tour with their own car and driver, so they can go at their own speed. For pilgrimages, our <a href="/yatra-tours/">yatra tours</a> are paced for elders, with help for helicopter, pony or palki bookings where available.</p>
+
+<h2>Plan your parents' holiday with The Real Tours and Travels</h2>
+<p>We plan comfortable trips for senior travellers from across India – choosing easy hotels, sensible daily plans, flights with assistance, insurance and a complete document checklist. Tell us who is travelling, their age, any health needs and where they dream of going. Call or WhatsApp us on <b>98431 21212</b> and we will create a relaxed itinerary that suits them perfectly.</p>
+""",
+"faqs": [
+["What is the best type of holiday for senior citizens?", "A slow-paced trip with two or three nights in each place, comfortable hotels with lifts, limited walking and mild weather works best. Kerala, Goa, Singapore, Dubai and Rajasthan in winter are popular choices."],
+["Can senior citizens get wheelchair assistance at airports?", "Yes. Request wheelchair or special assistance from the airline when booking the ticket, and confirm it a day or two before the flight, as each airline's process is different."],
+["Do senior citizens need travel insurance for an international trip?", "It is strongly recommended, and it is compulsory for a Schengen visa. Senior policies may have age limits and conditions on existing illnesses, so read the wording and declare conditions honestly."],
+["What documents do parents need to visit their children abroad?", "Usually a valid passport, an invitation letter from the son or daughter with proof of their status in that country, and the parents' own financial documents such as bank statements or pension proof. Many countries also need biometrics at an appointment."]
+],
+"related": ["senior-citizen-tours", "travel-insurance", "passport-visa-services"]
+},
+{
 "slug": "rajasthan-winter-trip-itinerary-guide",
 "img": "g-jaipur.jpg",
 "img_alt": "Pink sandstone palace facade in Jaipur, Rajasthan",
