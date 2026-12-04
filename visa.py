@@ -347,7 +347,7 @@ f.addEventListener('submit',async e=>{{
   if(window.rttPass)window.rttPass.lock(id.slice(0,8).toUpperCase());
   f.reset();fl.innerHTML='';syncOther();if(typeof syncP==='function'){{syncP();pfiles.hidden=false;f.files.required=true;}}
   msg.innerHTML='✅ Thank you! '+(paths.length?'Your documents were uploaded securely':'Your request is saved')+' (reference: <b>'+id.slice(0,8).toUpperCase()+'</b>). Our team will call you shortly. For faster service, <a href="https://wa.me/919843121212?text='+encodeURIComponent('Hi, I uploaded my documents on your website. Reference: '+id.slice(0,8).toUpperCase())+'" target="_blank" rel="noopener">WhatsApp us your reference</a>.';
-  msg.classList.add('ok');
+  msg.classList.add('ok');setTimeout(()=>{{const pn=document.querySelector('#pay .paynow');if(pn)pn.scrollIntoView({{behavior:'smooth',block:'end'}});}},900);
  }}catch(err){{msg.textContent='Sorry, the upload did not complete. Please try again, or WhatsApp your documents to 98431 21212.';msg.classList.add('err');}}
  btn.disabled=false;
 }});"""
@@ -397,8 +397,8 @@ s.addEventListener('change',()=>{{if(s.value)go();}});document.getElementById('p
 <tr id="r_c"><td>CGST @ 9%</td><td id="o_c">₹0.00</td></tr><tr id="r_s"><td>SGST @ 9%</td><td id="o_s">₹0.00</td></tr><tr id="r_i" hidden><td>IGST @ 18%</td><td id="o_i">₹0.00</td></tr>
 <tr class="gtot"><td>Total to pay</td><td id="o_t">₹0.00</td></tr></table>
 <p class="gnote">Enter the <b>total</b> shown above as the Booking Amount in the payment window<span id="g_hint"></span>. A GST tax invoice (our GSTIN 27AMUPK4723E1ZU) will be issued for the service fee<span id="g_to"></span>.</p></div>
-<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U3RKkNsxkSYwez" async></script></form>
-<p style="font-size:13px;color:var(--muted);margin:6px 0 0">🔒 Secured by Razorpay · By paying you agree to our <a href="../terms/">Terms</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div>
+</div>
+{"" if P else GROUP_BOX}
 <p class="meta" style="text-align:center;margin-top:16px">Prefer WhatsApp or visiting us? Call/WhatsApp <a href="tel:{PHONE_RAW}">{PHONE}</a> or visit our office.</p>
 </div></section>
 {cta_band()}
@@ -493,8 +493,7 @@ __OTHERLIST__
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn gold" type="submit" id="vsubmit">Upload documents securely</button>
 <p id="vmsg" class="vmsg" role="status" aria-live="polite"></p>
-</form>
-<div class="grp" id="vgroup"><div><b>👥 Group visa applications – 10 or more applicants</b><p>For tour groups, corporate delegations, conferences and pilgrimage groups, our visa desk manages the complete process – a consolidated document checklist, verification of every file, form filling and coordinated visa-centre appointments – with a dedicated coordinator for your group.</p></div><div class="grpbtn"><a class="btn gold" href="https://wa.me/919843121212?text=Hello%20The%20Real%20Tours%20and%20Travels%2C%20we%20would%20like%20assistance%20with%20a%20group%20visa%20application.%0ADestination%20country%3A%20%0ANumber%20of%20applicants%3A%20%0ATravel%20dates%3A%20%0AGroup%20type%20%28corporate%20/%20tour%20/%20pilgrimage%20/%20other%29%3A%20" target="_blank" rel="noopener">💬 WhatsApp our visa desk</a><a class="btn outline" href="tel:+919843121212">📞 +91 98431 21212</a><a class="btn outline" href="mailto:operations@therealtoursandtravels.com?subject=Group%20visa%20application">✉️ Email us</a></div></div>"""
+</form>"""
 
 VISA_JS_NEW = r"""const f=document.getElementById('vform'),msg=document.getElementById('vmsg'),btn=document.getElementById('vsubmit');
 const DOCS=__DOCS__;
@@ -633,7 +632,7 @@ f.addEventListener('submit',async e=>{
   f.reset();tlist.innerHTML='';drawTravellers();syncOther();drawCheck();syncAppt();empow.hidden=true;natw.hidden=true;document.getElementById('refnote').hidden=true;
   const wa='https://wa.me/919843121212?text='+encodeURIComponent((later?'Hi, I saved my visa details on your website and will send my documents. Reference: ':'Hi, I uploaded my visa documents on your website. Reference: ')+ref);
   msg.innerHTML=later?'✅ Thank you! Your details are saved (reference: <b>'+ref+'</b>). Send your documents any time – <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp them to us with this reference</a>, or upload them here.':'✅ Thank you! Your documents were uploaded securely (reference: <b>'+ref+'</b>). Our team will call you shortly. For faster service, <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp us your reference</a>.';
-  msg.classList.add('ok');
+  msg.classList.add('ok');setTimeout(()=>{const pn=document.querySelector('#pay .paynow');if(pn)pn.scrollIntoView({behavior:'smooth',block:'end'});},900);
  }catch(err){msg.textContent=err&&err.user?err.user:'Sorry, the upload did not complete. Please try again, or WhatsApp your documents to 98431 21212.';msg.classList.add('err');}
  btn.disabled=false;
 });"""
@@ -644,10 +643,13 @@ PREMIND = """<form class="vtrack vrem" id="premind" novalidate><div><b>⏰ Passp
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <p class="vmsg" role="status" aria-live="polite"></p></form>"""
 
+GROUP_BOX = '<div class="grp" id="vgroup"><div><b>👥 Group visa applications – 10 or more applicants</b><p>For tour groups, corporate delegations, conferences and pilgrimage groups, our visa desk manages the complete process – a consolidated document checklist, verification of every file, form filling and coordinated visa-centre appointments – with a dedicated coordinator for your group.</p></div><div class="grpbtn"><a class="btn gold" href="https://wa.me/919843121212?text=Hello%20The%20Real%20Tours%20and%20Travels%2C%20we%20would%20like%20assistance%20with%20a%20group%20visa%20application.%0ADestination%20country%3A%20%0ANumber%20of%20applicants%3A%20%0ATravel%20dates%3A%20%0AGroup%20type%20%28corporate%20/%20tour%20/%20pilgrimage%20/%20other%29%3A%20" target="_blank" rel="noopener">💬 WhatsApp our visa desk</a><a class="btn outline" href="tel:+919843121212">📞 +91 98431 21212</a><a class="btn outline" href="mailto:operations@therealtoursandtravels.com?subject=Group%20visa%20application">✉️ Email us</a></div></div>'
+
 VISA_PTOT = """<div class="ptot" id="ptot"><p class="ptl" id="pt_what">Choose your visa option above (or in the upload form) to see the amount to pay.</p>
 <div class="ptamt" id="pt_amt_w" hidden><span>Total to pay</span><b id="pt_amt">₹0</b><small>including GST</small></div><p class="pdlines" id="pt_disc_lines"></p><div class="pdisc" id="pt_disc" hidden><div class="pdrow"><input id="pt_cin" placeholder="Have a coupon code?" maxlength="20" autocapitalize="characters" autocomplete="off"><button type="button" class="btn outline" id="pt_cbtn">Apply</button></div><p class="pdmsg" id="pt_cmsg"></p><p class="pdpts" id="pt_pts" hidden></p></div>
 <label class="ptman" id="pt_man" hidden>Amount confirmed by our team (₹, including GST)<input type="number" min="0" step="1" inputmode="decimal" id="pt_in" placeholder="0"></label>
-<p class="ptnote">Pay securely below – UPI, cards, net banking and wallets. Enter the <b>total</b> as the amount in the payment window, with your name, phone and reference number.</p></div>"""
+<p class="ptnote">Pay securely below – UPI, cards, net banking and wallets. Enter the <b>total</b> as the amount in the payment window, with your name, phone and reference number.</p>
+<div class="paynow"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U3RKkNsxkSYwez" async></script></form><p class="paysec">🔒 Secured by Razorpay · By paying you agree to our <a href="../terms/">Terms</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div></div>"""
 
 VISA_PAY_JS = r"""<script src="/js/rewards.js" defer></script><script>
 window.addEventListener('load',function(){
@@ -681,7 +683,8 @@ fill();});
 PASS_PTOT = """<div class="ptot" id="ptot"><p class="ptl" id="pt_what">Choose a passport service above to see the amount to pay.</p>
 <label class="ptbk" id="pt_bkw" hidden>Passport booklet <select id="pt_bk"><option value="36">36 pages</option><option value="60">60 pages</option></select></label>
 <div class="ptamt" id="pt_amt_w" hidden><span>Total to pay</span><b id="pt_amt">₹0</b><small>government fee + our service charge, GST included</small></div><p class="pdlines" id="pt_disc_lines"></p><div class="pdisc" id="pt_disc" hidden><div class="pdrow"><input id="pt_cin" placeholder="Have a coupon code?" maxlength="20" autocapitalize="characters" autocomplete="off"><button type="button" class="btn outline" id="pt_cbtn">Apply</button></div><p class="pdmsg" id="pt_cmsg"></p><p class="pdpts" id="pt_pts" hidden></p></div>
-<ol class="ptsteps"><li>Upload your documents above.</li><li>Pay the total securely below (UPI, cards, net banking).</li><li>Send the payment screenshot on WhatsApp with your reference number – we then book your appointment.</li></ol>
+<ol class="ptsteps"><li>Upload your documents above.</li><li>Tap <b>Pay Now</b> just below and pay the total (UPI, cards, net banking).</li><li>Send the payment screenshot on WhatsApp with your reference number – we then book your appointment.</li></ol>
+<div class="paynow"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U3RKkNsxkSYwez" async></script></form><p class="paysec">🔒 Secured by Razorpay · By paying you agree to our <a href="../terms/">Terms</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div>
 <a class="btn outline ptwa" id="pt_wa" href="https://wa.me/919843121212" target="_blank" rel="noopener">📲 Send payment screenshot on WhatsApp</a></div>"""
 
 PASS_PAY_JS = r"""<script src="/js/rewards.js" defer></script><script>
@@ -727,6 +730,7 @@ VISA_CSS = """
 .ptotal{font-size:24px;color:var(--ink)}.ptbk{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14.5px}.ptbk select{font:500 15px 'Jost',sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.ptbk[hidden]{display:none}.ptsteps{margin:0;padding-left:20px;font-size:14px;color:var(--ink);display:grid;gap:4px}.ptwa{justify-self:start}
 .vmode>.grow:first-child,.vmode .gst8,.vmode .gtab,.vmode #g_out{display:none!important}
 .ptot{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:left;display:grid;gap:10px}
+.paynow{text-align:center;padding:6px 0 2px}.paynow form{margin:10px 0 4px;min-height:50px}.paysec{font-size:13px;color:var(--muted);margin:6px 0 0}
 .ptl{margin:0;font-size:15px}.ptamt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}.ptamt span{font-size:14px;color:var(--muted)}.ptamt b{font-size:30px;color:var(--wine)}.ptamt small{color:var(--muted)}
 .ptman{display:grid;gap:6px;font-weight:500;font-size:14.5px;color:var(--wine)}.ptman input{font:500 16px 'Jost',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;max-width:260px}
 .ptnote{margin:0;font-size:13.5px;color:var(--muted)}.vqline{margin:6px 0 0;font-size:14.5px;color:var(--wine)}.vqline:empty{display:none}

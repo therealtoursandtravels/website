@@ -75,7 +75,7 @@ JS = """<script>
   if(!reduce)setInterval(()=>{if(!pause&&!document.hidden)step(1);},5500);});
  // Jain Yatra pop-up: once per visit, after 8 s or half-way down the page
  const jp=document.getElementById('jpop');
- if(jp&&!/jain-yatra/.test(location.pathname)&&!document.documentElement.classList.contains('is-app')){
+ if(jp&&!/jain-yatra|^\/(visa|passport)\//.test(location.pathname)&&!document.documentElement.classList.contains('is-app')){
   let seen=false;try{seen=sessionStorage.getItem('rtt_jpop')==='1';}catch(_){}
   if(!seen){let shown=false;const show=()=>{if(shown)return;shown=true;jp.hidden=false;requestAnimationFrame(()=>jp.classList.add('on'));try{sessionStorage.setItem('rtt_jpop','1');}catch(_){}};
    const close=()=>{jp.classList.remove('on');setTimeout(()=>jp.hidden=true,300);};
