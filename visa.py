@@ -702,15 +702,15 @@ function pick(){const v=vs.value;if(!v||vw.hidden)return null;const [i,k]=v.spli
 const $=i=>document.getElementById(i);
 function quote(p,n){return {label:p.r.n+' – '+p.o.name+(p.o.note?' <small>('+p.o.note+')</small>':''),n,each:p.o.price+SCG,total:(p.o.price+SCG)*n,key:p.r.n+'|'+p.o.name+'|'+(p.o.entry||'')};}
 function show(q){const what=$('pt_what'),aw=$('pt_amt_w'),pw=$('pt_paywrap');
- if(q&&q.total){what.innerHTML='<b>'+q.label+'</b><br>'+q.n+' applicant'+(q.n>1?'s':'')+' × '+inr(q.each)+(q.ref?' · Reference <b>'+q.ref+'</b>':'');$('pt_amt').textContent=inr(q.total);$('pt_amt').dataset.base=q.total;window.rttApplyDisc&&rttApplyDisc();aw.hidden=false;pw.hidden=!q.ref;$('pt_paybtn').hidden=false;$('pt_paybtn').innerHTML='🔒 Pay '+($('pt_amt').textContent)+' securely';}
+ if(q&&q.total){what.innerHTML='<b>'+q.label+'</b><br>'+q.n+' applicant'+(q.n>1?'s':'')+' × '+inr(q.each)+(q.ref?' · Reference <b>'+q.ref+'</b>':'');$('pt_amt').textContent=inr(q.total);$('pt_amt').dataset.base=q.total;window.rttApplyDisc&&rttApplyDisc();aw.hidden=false;pw.hidden=false;$('pt_paybtn').hidden=false;$('pt_paybtn').innerHTML=q.ref?'🔒 Pay '+($('pt_amt').textContent)+' securely':'⬆ Upload documents first – then pay '+($('pt_amt').textContent);}
  else{aw.hidden=true;pw.hidden=true;what.innerHTML=q&&q.ref?'Reference <b>'+q.ref+'</b> – our team will confirm the price for your visa and send you a <b>secure payment link</b> on WhatsApp. No need to pay now.':'Choose your visa option above (or in the upload form) to see the amount. You can pay online right after uploading your documents. For other countries our team confirms the price and sends you a secure payment link.';}}
-window.rttAmtChanged=function(){if(locked&&locked.total)$('pt_paybtn').innerHTML='🔒 Pay '+$('pt_amt').textContent+' securely';};
+window.rttAmtChanged=function(){if(locked&&locked.total&&locked.ref)$('pt_paybtn').innerHTML='🔒 Pay '+$('pt_amt').textContent+' securely';};
 function upd(){if(locked)return;const p=pick(),n=Math.max(1,parseInt(f.travellers.value)||1);
  if(p&&p.o.price){const q=quote(p,n);ql.innerHTML='💳 <b>'+inr(q.each)+'</b> per applicant incl. GST · <b>'+inr(q.total)+'</b> for '+n+' applicant'+(n>1?'s':'');show(q);}
  else{ql.textContent=p?'Price confirmed by our team on WhatsApp.':'';show(null);}}
 function gst(){const on=$('g_b2b')&&$('g_b2b').checked,g=on?($('g_gstin').value||'').trim().toUpperCase():'';const st=$('g_state');return {gstin:g||null,company:on?($('g_co').value||'').trim()||null:null,state:st?st.options[st.selectedIndex].text:null};}
 csel.addEventListener('change',fill);vs.addEventListener('change',upd);f.travellers.addEventListener('input',upd);
-$('pt_paybtn').addEventListener('click',function(){if(!locked||!locked.total)return;rttPay({btn:this,msg:$('pt_paymsg'),kind:'visa',ref:locked.ref,option:locked.key,extra:gst(),
+$('pt_paybtn').addEventListener('click',function(){if(!locked||!locked.ref){const u=document.getElementById('upload')||f;if(u.hidden)u.hidden=false;u.scrollIntoView({behavior:'smooth'});return;}if(!locked.total)return;rttPay({btn:this,msg:$('pt_paymsg'),kind:'visa',ref:locked.ref,option:locked.key,extra:gst(),
  done:function(v){$('pt_disc').hidden=true;$('gcalc').hidden=true;$('pt_done').innerHTML=rttPaidHtml(v,'Our visa team will review your documents and keep you updated on WhatsApp.');$('pt_done').scrollIntoView({behavior:'smooth',block:'center'});}});});
 window.rttQuote={set(i,k){const r=D.rows[i];if(!r)return;csel.value=D.names[r.c];csel.dispatchEvent(new Event('change'));vs.value=i+':'+k;upd();},
  lock(ref){const p=pick(),n=Math.max(1,parseInt(f.travellers.value)||1);locked=p&&p.o.price?Object.assign(quote(p,n),{ref}):{ref};$('pt_done').innerHTML='';$('pt_paymsg').textContent='';show(locked);if(locked.total&&window.rttDiscBox)rttDiscBox(ref,'visa');
@@ -737,15 +737,15 @@ document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#upload
 function price(c,bk,n){const r=R[c];if(!r||r.govt_fee==null)return null;const has60=!!r.govt_fee_60;bk=has60&&String(bk)==='60'?'60':'36';return {c,label:N[c],n,bk,has60,each:(bk==='60'?r.govt_fee_60:r.govt_fee)+r.service_charge};}
 function q(){return price(byN[csel.value],$('pt_bk').value,Math.max(1,parseInt(f.travellers&&f.travellers.value)||1));}
 function show(x){const w=$('pt_what');$('pt_bkw').hidden=!(x&&x.has60);if(x&&x.has60)$('pt_bk').value=x.bk;
- if(x){w.innerHTML='<b>'+x.label+'</b>'+(x.has60?' · '+x.bk+' pages':'')+'<br>'+x.n+' applicant'+(x.n>1?'s':'')+' × '+inr(x.each)+(x.ref?' · Reference <b>'+x.ref+'</b>':'');$('pt_amt').textContent=inr(x.each*x.n);$('pt_amt').dataset.base=x.each*x.n;window.rttApplyDisc&&rttApplyDisc();$('pt_amt_w').hidden=false;$('pt_paywrap').hidden=!x.ref;$('pt_paybtn').hidden=false;$('pt_paybtn').innerHTML='🔒 Pay '+$('pt_amt').textContent+' securely';}
+ if(x){w.innerHTML='<b>'+x.label+'</b>'+(x.has60?' · '+x.bk+' pages':'')+'<br>'+x.n+' applicant'+(x.n>1?'s':'')+' × '+inr(x.each)+(x.ref?' · Reference <b>'+x.ref+'</b>':'');$('pt_amt').textContent=inr(x.each*x.n);$('pt_amt').dataset.base=x.each*x.n;window.rttApplyDisc&&rttApplyDisc();$('pt_amt_w').hidden=false;$('pt_paywrap').hidden=false;$('pt_paybtn').hidden=false;$('pt_paybtn').innerHTML=x.ref?'🔒 Pay '+$('pt_amt').textContent+' securely':'⬆ Upload documents first – then pay '+$('pt_amt').textContent;}
  else{w.textContent='Choose a passport service above to see the amount. You can pay online right after uploading your documents.';$('pt_amt_w').hidden=true;$('pt_paywrap').hidden=true;}}
-window.rttAmtChanged=function(){if(locked&&locked.each)$('pt_paybtn').innerHTML='🔒 Pay '+$('pt_amt').textContent+' securely';};
+window.rttAmtChanged=function(){if(locked&&locked.each&&locked.ref)$('pt_paybtn').innerHTML='🔒 Pay '+$('pt_amt').textContent+' securely';};
 function upd(){if(locked)return;show(q());}
 csel.addEventListener('change',upd);if(f.travellers)f.travellers.addEventListener('input',upd);
 // booklet: after upload, keep the uploaded service and number of applicants – only the booklet price changes
 $('pt_bk').addEventListener('change',()=>{if(locked&&locked.c){const x=price(locked.c,$('pt_bk').value,locked.n);if(x){x.ref=locked.ref;locked=x;show(x);}}else upd();});
 document.querySelectorAll('[data-papply]').forEach(b=>b.addEventListener('click',()=>{locked=null;$('pt_done').innerHTML='';showUp();csel.value=N[b.dataset.papply];csel.dispatchEvent(new Event('change'));upd();up.scrollIntoView({behavior:'smooth'});}));
-$('pt_paybtn').addEventListener('click',function(){if(!locked||!locked.each)return;rttPay({btn:this,msg:$('pt_paymsg'),kind:'passport',ref:locked.ref,booklet:locked.bk,
+$('pt_paybtn').addEventListener('click',function(){if(!locked||!locked.ref){showUp();up.scrollIntoView({behavior:'smooth'});return;}if(!locked.each)return;rttPay({btn:this,msg:$('pt_paymsg'),kind:'passport',ref:locked.ref,booklet:locked.bk,
  done:function(v){$('pt_disc').hidden=true;$('gcalc').hidden=true;$('pt_bkw').hidden=true;$('pt_done').innerHTML=rttPaidHtml(v,'We will now fill your application and book your Passport Seva Kendra appointment.');$('pt_done').scrollIntoView({behavior:'smooth',block:'center'});}});});
 window.rttPass={lock(ref){const x=q();locked=x?Object.assign(x,{ref}):{ref};$('pt_done').innerHTML='';$('pt_paymsg').textContent='';
  if(x){show(locked);if(window.rttDiscBox)rttDiscBox(ref,'passport');}else{$('pt_what').innerHTML='Reference <b>'+ref+'</b> – our team will confirm the amount and send you a secure payment link.';$('pt_paywrap').hidden=true;$('pt_amt_w').hidden=true;}
