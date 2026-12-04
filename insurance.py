@@ -92,6 +92,7 @@ f.addEventListener('submit',async e=>{{
  const ageList=agv.filter(x=>x!=='').map(Number);
  let err='';
  if(!f.start.value)err='Please choose your travel start date.';
+ else if(f.start.value<today)err='The start date cannot be in the past.';
  else if(t!=='Annual multi-trip'&&!f.end.value)err='Please choose your travel end date.';
  else if(t!=='Annual multi-trip'&&f.end.value<f.start.value)err='End date must be after the start date.';
  else if(n<1||n>30)err='Please enter the number of travellers.';
@@ -109,7 +110,7 @@ f.addEventListener('submit',async e=>{{
  notify('New insurance enquiry '+ref+' – '+(name||c),lines.join('\\n'),isEmail?c:'');
  if(w){{try{{w.location.href=wa;}}catch(_){{}}}}
  msg.innerHTML='✅ Request received (Ref <b>'+ref+'</b>). Please press <b>Send</b> in WhatsApp so our team gets it instantly. If WhatsApp did not open: <a class="btn gold" style="margin-top:10px" href="'+wa+'" target="_blank" rel="noopener">💬 Send on WhatsApp</a>';
- msg.classList.add('ok');btn.disabled=false;
+ msg.classList.add('ok');(function(F,B){{const t=B.innerHTML;B.disabled=true;B.innerHTML='✅ Sent';F.addEventListener('input',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});F.addEventListener('change',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});}})(f,btn);
 }});
 }})();
 </script>"""

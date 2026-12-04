@@ -180,6 +180,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:7px 0}
 .vmode>.grow:first-child,.vmode .gst8,.vmode .gtab,.vmode #g_out{display:none!important}
 .ptot{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;text-align:left;display:grid;gap:10px}
 .paynow{text-align:center;padding:6px 0 2px}.paynow form{margin:10px 0 4px;min-height:50px}.paysec{font-size:13px;color:var(--muted);margin:6px 0 0}
+.paynow[hidden]{display:none}.paybtn{font-size:17px;padding:14px 26px;min-width:240px;margin:12px 0 4px}.paybtn[hidden]{display:none}.paybtn:disabled{opacity:.7;cursor:wait}.paidok{background:#eef7f0;border:1px solid #b9dcc3;color:#1d4d2c;border-radius:14px;padding:14px 16px;margin-top:12px;text-align:left;line-height:1.6}
 .ptl{margin:0;font-size:15px}.ptamt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}.ptamt span{font-size:14px;color:var(--muted)}.ptamt b{font-size:30px;color:var(--wine)}.ptamt small{color:var(--muted)}
 .ptman{display:grid;gap:6px;font-weight:500;font-size:14.5px;color:var(--wine)}.ptman input{font:500 16px 'Jost',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;max-width:260px}
 .ptnote{margin:0;font-size:13.5px;color:var(--muted)}.vqline{margin:6px 0 0;font-size:14.5px;color:var(--wine)}.vqline:empty{display:none}

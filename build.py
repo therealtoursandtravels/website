@@ -815,6 +815,9 @@ def build():
     # Installable app (PWA)
     open(os.path.join(root, "manifest.webmanifest"), "w").write(pwa.manifest(NAME))
     open(os.path.join(root, "sw.js"), "w").write(pwa.service_worker(urls, CSSV))
+    # Price list for online payments – read by the Supabase `payments` function so customers always pay the exact listed amount
+    import visa as _visa
+    open(os.path.join(root, "pay_catalog.json"), "w").write(json.dumps(_visa.pay_catalog(), ensure_ascii=False, indent=1) + "\n")
     write("/offline/", page("/offline/", "Offline | The Real Tours and Travels", "You are offline.", pwa.offline_body(PHONE, PHONE_RAW, WA)).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex">'))
     open(os.path.join(root, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(root, "CNAME"), "w").write("www.therealtoursandtravels.com\n")

@@ -9,8 +9,8 @@
     var a = $('pt_amt'); if (!a) return;
     var base = +a.dataset.base || 0, d = W.rttDisc, off = 0, lines = [];
     if (d.coupon) { d.coupon.discount = Math.min(d.coupon.discount, base); off += d.coupon.discount; lines.push('Coupon ' + d.coupon.code + ' −' + inr(d.coupon.discount)); }
-    if (d.points) { off += d.points; lines.push('Reward points −' + inr(d.points)); }
-    var fin = Math.max(0, base - off);
+    if (d.points) { d.points = Math.max(0, Math.min(d.points, Math.floor(base * 0.10), Math.floor(base - off - 1))); if (d.points) { off += d.points; lines.push('Reward points −' + inr(d.points)); } }
+    var fin = Math.max(1, base - off);
     a.textContent = inr(fin); a.dataset.final = fin;
     var l = $('pt_disc_lines'); if (l) l.innerHTML = lines.length ? ('<s>' + inr(base) + '</s> · ' + lines.join(' · ')) : '';
     var wa = $('pt_wa');
@@ -19,11 +19,13 @@
         (d.coupon ? ' (coupon ' + d.coupon.code + ')' : '') + (d.points ? ' (' + d.points + ' reward points used)' : '') + '. Sending the payment screenshot.';
       wa.href = 'https://wa.me/919843121212?text=' + encodeURIComponent(t);
     }
+    if (W.rttAmtChanged) W.rttAmtChanged();
   };
 
   // Show the coupon / points box once the application has a reference number
   W.rttDiscBox = function(ref, service){
     var box = $('pt_disc'); if (!box) return;
+    if (W.rttDisc.ref !== ref) { W.rttDisc.coupon = null; W.rttDisc.points = 0; if ($('pt_cmsg')) $('pt_cmsg').textContent = ''; if ($('pt_cin')) $('pt_cin').value = ''; W.rttApplyDisc(); }
     W.rttDisc.ref = ref; W.rttDisc.service = service || null;
     box.hidden = false;
     var cIn = $('pt_cin'), cBtn = $('pt_cbtn'), cMsg = $('pt_cmsg'), pW = $('pt_pts'), pMsg = $('pt_pmsg');
@@ -49,15 +51,14 @@
         return c.rpc('reward_balance').then(function(r){
           var bal = +(r && r.data) || 0, base = +($('pt_amt').dataset.base || 0), use = Math.min(bal, Math.floor(base * 0.10));
           pW.hidden = false;
-          if (W.rttDisc.points) { pW.innerHTML = '🎁 ' + W.rttDisc.points + ' reward points applied.'; return; }
+          if (W.rttDisc.points) { pW.innerHTML = '🎁 ' + W.rttDisc.points + ' reward points will be used when you pay.'; return; }
           if (use <= 0) { pW.innerHTML = '🎁 You have ' + bal + ' reward points.' + (bal ? ' Points can pay up to 10% of a booking.' : ''); return; }
           pW.innerHTML = '🎁 You have <b>' + bal + '</b> reward points. <button type="button" class="btn outline" id="pt_pbtn">Use ' + use + ' points (−' + inr(use) + ')</button><span class="pdmsg" id="pt_pmsg"></span>';
+          // Points are only reserved here – they are deducted when the payment succeeds, so nothing is lost if the customer doesn't pay.
           $('pt_pbtn').addEventListener('click', function(){
-            var b = this; b.disabled = true;
-            c.rpc('rewards_redeem', { pts: use, amount: base, ref: 'Order ' + ref }).then(function(x){
-              if (x.error) { b.disabled = false; $('pt_pmsg').className = 'pdmsg err'; $('pt_pmsg').textContent = ' ' + x.error.message; return; }
-              W.rttDisc.points = use; pW.innerHTML = '🎁 ' + use + ' reward points applied. Remaining balance: ' + x.data + ' points.'; W.rttApplyDisc();
-            });
+            W.rttDisc.points = use; W.rttApplyDisc();
+            pW.innerHTML = '🎁 <b>' + W.rttDisc.points + ' reward points</b> will be used when you pay (−' + inr(W.rttDisc.points) + '). <button type="button" class="btn outline" id="pt_prm">Don\'t use points</button>';
+            $('pt_prm').addEventListener('click', function(){ W.rttDisc.points = 0; W.rttApplyDisc(); W.rttDiscBox(W.rttDisc.ref, W.rttDisc.service); });
           });
         });
       });

@@ -13,15 +13,15 @@ def offers_page(root, cta_band):
 <div class="ofcard of2"><span class="ofic">🤝</span><h3>Refer &amp; earn</h3><p>Share your code from My Account. When your friend makes their first booking, you <b>both</b> get 100 points.</p><a class="btn outline" href="{root}account/">Get my referral code</a></div>
 <div class="ofcard of3"><span class="ofic">⭐</span><h3>Points on every booking</h3><p>Flights, hotels, cruises, holidays, visas, passports and insurance – every paid booking earns points.</p><a class="btn outline" href="#points">See points table</a></div>
 </div>
-<div class="ofcoup"><div class="ofhead" style="margin:0 0 12px"><h2 style="margin:0">Coupon codes</h2><p class="lead" style="margin:4px 0 0">Enter the code in the payment box at checkout.</p></div>
+<div class="ofcoup"><div class="ofhead" style="margin:0 0 12px"><h2 style="margin:0">Coupon codes</h2><p class="lead" style="margin:4px 0 0">Enter the code in the payment box before you pay online.</p></div>
 <div id="ofList" class="ofcodes"><p class="meta">Loading current offers…</p></div></div>
 <div id="points" class="oftable"><h2>Reward points per booking</h2><table><thead><tr><th>Service</th><th>You earn</th><th>Worth</th></tr></thead><tbody>{rows}</tbody></table>
 <ul class="ticks ofrules"><li>1 point = ₹1. Points can pay up to 10% of a booking.</li><li>Points are added after your booking is confirmed and paid, and are valid for 12 months.</li><li>Log in when you pay to use your points; coupon codes work for everyone.</li><li>Points and coupons have no cash value and cannot be transferred. The Real Tours and Travels may change or end offers at any time; bookings already made are not affected.</li></ul></div>
 </div></section>
 {cta_band()}
 <script>(function(){{
- fetch("{SB_URL}/rest/v1/coupons?select=code,title,description,kind,amount,max_discount,min_amount,valid_to&order=created_at.desc",{{headers:{{apikey:"{SB_KEY}",Authorization:"Bearer {SB_KEY}"}}}})
- .then(r=>r.json()).then(d=>{{const el=document.getElementById('ofList');const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[x]);
+ fetch("{SB_URL}/rest/v1/coupons?select=code,title,description,kind,amount,max_discount,min_amount,valid_to,valid_from&active=eq.true&show_on_site=eq.true&order=created_at.desc",{{headers:{{apikey:"{SB_KEY}",Authorization:"Bearer {SB_KEY}"}}}})
+ .then(r=>r.json()).then(d=>{{const el=document.getElementById('ofList');const td=new Date(Date.now()+330*6e4).toISOString().slice(0,10);if(Array.isArray(d))d=d.filter(k=>(!k.valid_to||k.valid_to>=td)&&(!k.valid_from||k.valid_from<=td));const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[x]);
   if(!Array.isArray(d)||!d.length){{el.innerHTML='<p class="meta">New coupon codes are coming soon – meanwhile, create your free account for 100 welcome points.</p>';return;}}
   el.innerHTML=d.map(k=>'<div class="ofcode"><div><b>'+esc(k.title)+'</b><small>'+(k.min_amount>0?'Min booking ₹'+Number(k.min_amount).toLocaleString('en-IN')+' · ':'')+(k.valid_to?'Valid till '+new Date(k.valid_to+'T00:00').toLocaleDateString('en-IN',{{dateStyle:'medium'}}):'Limited period')+'</small>'+(k.description?'<small>'+esc(k.description)+'</small>':'')+'</div><button type="button" class="ofcp" data-c="'+esc(k.code)+'">'+esc(k.code)+' <span>Copy</span></button></div>').join('');
   el.querySelectorAll('.ofcp').forEach(b=>b.addEventListener('click',()=>{{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c);b.querySelector('span').textContent='Copied ✓';}}));

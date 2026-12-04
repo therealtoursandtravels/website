@@ -122,12 +122,12 @@ document.querySelectorAll('form.sform').forEach(f=>{{
   if(f.company_website.value){{m.textContent='✅ Thank you – enquiry received.';m.classList.add('ok');return;}}
   const c=f.contact.value.trim(),isEmail=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(c),dg=c.replace(/[^0-9]/g,''),isPhone=!isEmail&&(c.startsWith('+')?dg.length>=8&&dg.length<=15:dg.length>=10&&dg.length<=13);
   const dest=f.dest.value.trim(),trav=parseInt(f.trav.value)||0,kids=parseInt(f.kids.value)||0;
-  let err='';if(dest.length<2)err='Please tell us where you would like to go.';else if(trav<1)err='Please enter the number of travellers.';else if(!isEmail&&!isPhone)err='Please enter a valid mobile number (outside India, start with your country code) or an email.';
+  let err='';if(dest.length<2)err='Please tell us where you would like to go.';else if(trav<1)err='Please enter the number of travellers.';else if(/^\\d{{4}}-\\d{{2}}$/.test(f.month.value)&&f.month.value<now.slice(0,7))err='Please choose this month or a later one.';else if(!isEmail&&!isPhone)err='Please enter a valid mobile number (outside India, start with your country code) or an email.';
   if(err){{m.textContent=err;m.classList.add('err');return;}}
   const ex=[];f.querySelectorAll('[data-lbl]').forEach(x=>{{const v=(x.value||'').trim();if(v)ex.push(x.dataset.lbl+': '+v);}});
   const food=[...f.querySelectorAll('input[name=x_food]:checked')].map(x=>x.value);if(food.length)ex.push('Food: '+food.join(', '));
   f.querySelectorAll('.sf-chk1 input:checked').forEach(x=>ex.push(x.value));
-  const mon=f.month.value?new Date(f.month.value+'-01T00:00').toLocaleDateString('en-IN',{{month:'long',year:'numeric'}}):'';
+  const mon=/^\\d{{4}}-\\d{{2}}$/.test(f.month.value)?new Date(f.month.value+'-01T00:00').toLocaleDateString('en-IN',{{month:'long',year:'numeric'}}):f.month.value.trim().slice(0,20);
   const svc=f.dataset.svc,name=f.name.value.trim(),notes=f.notes.value.trim();
   const id=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,ch=>{{const r=Math.random()*16|0;return (ch=='x'?r:(r&3|8)).toString(16);}});
   const ref='SV-'+id.slice(0,6).toUpperCase();
@@ -141,7 +141,7 @@ document.querySelectorAll('form.sform').forEach(f=>{{
   notify('New '+svc+' enquiry '+ref+' – '+(name||c),lines.join('\\n'),isEmail?c:'');
   if(w){{try{{w.location.href=wa;}}catch(_){{}}}}
   m.innerHTML='✅ Enquiry received (Ref <b>'+ref+'</b>). Please press <b>Send</b> in WhatsApp so our team gets it instantly. If WhatsApp did not open: <a class="btn gold" style="margin-top:10px" href="'+wa+'" target="_blank" rel="noopener">💬 Send on WhatsApp</a>';
-  m.classList.add('ok');btn.disabled=false;
+  m.classList.add('ok');(function(F,B){{const t=B.innerHTML;B.disabled=true;B.innerHTML='✅ Sent';F.addEventListener('input',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});F.addEventListener('change',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});}})(f,btn);
  }});
 }});
 }})();

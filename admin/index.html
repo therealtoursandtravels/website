@@ -33,7 +33,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 .rwf{display:flex;flex-wrap:wrap;gap:8px}.rwf input,.rwf select{padding:9px;border:1px solid var(--line);border-radius:10px;flex:1 1 160px}#rwDrawer h3{margin:22px 0 6px}#rwDrawer table{width:100%}
 </style></head><body>
 <header><img src="/img/logo.png" alt=""><div><b>The Real Tours and Travels</b><small>Office admin – staff only</small></div><span class="sp"></span>
-<span id="who" class="msg"></span><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
+<span id="who" class="msg"></span><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
 <main>
 <div id="vLoading" class="empty">Loading…</div>
 
@@ -70,6 +70,14 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <ul class="admins" id="cpList" style="list-style:none;padding:0"></ul>
 <h3>Points per service</h3><div id="rwSet" class="msg">Loading…</div>
 <h3>Customers' points</h3><div id="rwList" class="msg">Loading…</div>
+</div></div>
+
+<div class="drawer" id="payDrawer" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Online payments</h2><button class="btn o s" data-close>✕ Close</button></div>
+<p class="msg">Visa, passport and car payments are taken online at the exact price – customers cannot change the amount. For anything else (tours, flights, hotels, visas on request), create a payment link below and send it on WhatsApp.</p>
+<h3>Create a payment link</h3>
+<form id="fPay" class="rwf"><input name="amount" type="number" min="1" step="1" required placeholder="Amount ₹ (incl. GST)"><input name="description" required maxlength="250" placeholder="For e.g. Kerala package 5N/6D – 2 adults (balance)"><input name="ref" maxlength="30" placeholder="Booking ref (optional)" style="text-transform:uppercase"><input name="name" maxlength="120" placeholder="Customer name"><input name="phone" maxlength="20" inputmode="tel" placeholder="Customer mobile"><input name="email" type="email" maxlength="160" placeholder="Customer email (optional)"><button class="btn s">Create link</button></form>
+<div class="msg" id="payMsg"></div>
+<h3 style="display:flex;justify-content:space-between;align-items:center">Recent payments <button class="btn o s" type="button" id="payRef">⟳ Check status with Razorpay</button></h3><div id="payList" class="msg">Loading…</div>
 </div></div>
 
 <div class="drawer" id="carDrawer" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Car / transfer quote</h2><button class="btn o s" data-close>✕ Close</button></div>
@@ -171,15 +179,15 @@ async function admins(){
 }
 async function start(){
  const {data:{session}}=await c.auth.getSession();
- if(!session){view('vLogin');['btnOut','btnRefresh','btnAdmins','btnRewards','btnCars'].forEach(b=>$('#'+b).hidden=true);$('#who').textContent='';return;}
+ if(!session){view('vLogin');['btnOut','btnRefresh','btnAdmins','btnRewards','btnCars','btnPay'].forEach(b=>$('#'+b).hidden=true);$('#who').textContent='';return;}
  me=(session.user.email||'').toLowerCase();$('#who').textContent=me;$('#btnOut').hidden=false;
  const {data:ok}=await c.rpc('is_admin');
  if(!ok){$('#dEmail').textContent=me;view('vDenied');return;}
- $('#btnRefresh').hidden=false;$('#btnAdmins').hidden=false;$('#btnRewards').hidden=false;$('#btnCars').hidden=false;view('vApp');load();
+ $('#btnRefresh').hidden=false;$('#btnAdmins').hidden=false;$('#btnRewards').hidden=false;$('#btnCars').hidden=false;$('#btnPay').hidden=false;view('vApp');load();
 }
 $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;$('#lMsg').textContent='Logging in…';$('#lMsg').className='msg';
  const {error}=await c.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
- if(error){$('#lMsg').textContent='Wrong email or password.';$('#lMsg').className='msg err';return;}start();});
+ if(error){$('#lMsg').textContent=error.status===429?'Too many attempts – wait a minute.':((!error.status||error.status>=500)?'Could not connect – check your internet.':'Wrong email or password.');$('#lMsg').className='msg err';return;}start();});
 const out=async()=>{await c.auth.signOut();start();};$('#btnOut').onclick=out;$('#btnOut2').onclick=out;
 
 async function rewards(){
@@ -203,9 +211,24 @@ async function cars(){$('#carDrawer').hidden=false;carTot();
  const {data}=await c.from('car_quotes').select('*').order('created_at',{ascending:false}).limit(30);
  $('#carList').innerHTML=(data&&data.length)?'<table><thead><tr><th>Ref</th><th>Trip</th><th>Supplier ₹</th><th>Customer ₹</th><th>Status</th><th></th></tr></thead><tbody>'+data.map(q=>'<tr><td>'+esc(q.ref)+'</td><td>'+esc(q.trip)+(q.pickup_at?'<br><small>'+esc(q.pickup_at)+'</small>':'')+'</td><td>'+esc(q.supplier)+' '+cinr(q.supplier_cost)+'</td><td><b>'+cinr(q.total)+'</b></td><td><select data-cq="'+esc(q.ref)+'">'+['sent','paid','booked','cancelled'].map(s=>'<option'+(s===q.status?' selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="btn o s" data-cl="'+esc(q.ref)+'">Copy link</button></td></tr>').join('')+'</tbody></table>':'No car quotes yet.';}
 $('#btnCars').onclick=cars;
+const PSTL={created:'⏳ Not paid yet',paid:'✅ Paid',failed:'⚠️ Problem',cancelled:'✕ Cancelled'};
+async function payfn(body){const {data:{session}}=await c.auth.getSession();const r=await fetch("https://byvytpxqqgjschknqpms.supabase.co/functions/v1/payments",{method:'POST',headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA",Authorization:'Bearer '+(session?session.access_token:''),'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'Request failed');return j;}
+async function pays(){$('#payDrawer').hidden=false;
+ const {data,error}=await c.from('payments').select('*').order('created_at',{ascending:false}).limit(60);
+ if(error){$('#payList').textContent=error.message;return;}
+ $('#payList').innerHTML=(data&&data.length)?'<table><thead><tr><th>Ref</th><th>For</th><th>Customer</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>'+data.map(p=>'<tr><td class="ref">'+esc(p.ref)+'<br><small>'+fdt(p.created_at)+'</small></td><td>'+esc(p.description||p.kind)+(p.coupon?'<br><small>Coupon '+esc(p.coupon)+' −'+cinr(p.coupon_discount)+'</small>':'')+(p.points?'<br><small>'+p.points+' points</small>':'')+(p.gstin?'<br><small>GSTIN '+esc(p.gstin)+'</small>':'')+'</td><td>'+esc(p.customer_name||'')+'<br><small>'+esc(p.phone||p.email||'')+'</small></td><td><b>'+cinr(p.amount)+'</b></td><td>'+(PSTL[p.status]||p.status)+(p.paid_at?'<br><small>'+fdt(p.paid_at)+'</small>':'')+(p.rzp_payment_id?'<br><small>'+esc(p.rzp_payment_id)+'</small>':'')+'</td><td>'+(p.rzp_link_url&&p.status==='created'?'<button class="btn o s" data-pl="'+esc(p.rzp_link_url)+'">Copy link</button>':'')+'</td></tr>').join('')+'</tbody></table>':'No online payments yet.';}
+$('#btnPay').onclick=pays;
+$('#payRef').onclick=async()=>{$('#payRef').disabled=true;try{const r=await payfn({action:'refresh'});$('#payMsg').textContent='✅ Checked – '+r.updated+' newly paid.';}catch(e){$('#payMsg').textContent=e.message;}$('#payRef').disabled=false;pays();};
+$('#fPay').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;$('#payMsg').textContent='Creating…';
+ try{const r=await payfn({action:'link',amount:+f.amount.value,description:f.description.value.trim(),ref:f.ref.value.trim(),name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim()});
+  const ph=(f.phone.value||'').replace(/[^0-9]/g,'');const txt='Hello'+(f.name.value.trim()?' '+f.name.value.trim():'')+', here is your secure payment link from The Real Tours and Travels:\n'+f.description.value.trim()+'\nAmount: '+cinr(r.amount)+'\nPay here: '+r.url;
+  const wa='https://wa.me/'+(ph.length===10?'91'+ph:ph)+'?text='+encodeURIComponent(txt);
+  $('#payMsg').innerHTML='✅ Link for <b>'+cinr(r.amount)+'</b> created (ref '+esc(r.ref)+'): <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a><br><a class="btn s" href="'+wa+'" target="_blank" rel="noopener">💬 Send on WhatsApp</a> <button type="button" class="btn o s" data-pl="'+esc(r.url)+'">Copy link</button>';f.reset();pays();}
+ catch(err){$('#payMsg').textContent='⚠️ '+err.message;}b.disabled=false;});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.pl);b.textContent='Copied ✓';}});
 $('#fCar').addEventListener('input',carTot);
 $('#fCar').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const total=carTot();
- const ref='CR-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const ref='CAR-'+Math.random().toString(36).slice(2,8).toUpperCase();
  const row={ref,supplier:f.supplier.value,supplier_cost:+f.cost.value,margin_pct:+f.margin.value||0,total,trip:f.trip.value.trim(),pickup_at:f.when.value.trim()||null,car:f.car.value.trim()||null,pax:f.pax.value?+f.pax.value:null,customer_name:f.name.value.trim()||null,customer_contact:f.contact.value.trim()||null};
  const {error}=await c.from('car_quotes').insert(row);
  if(error){$('#carMsg').textContent=error.message;return;}

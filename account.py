@@ -147,6 +147,10 @@ window.rttClient().then(async c=>{{
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{{document.querySelector('.atab[data-t='+b.dataset.go+']').click();scrollTo({{top:0,behavior:'smooth'}});}}));
  if(location.hash==='#signup')document.querySelector('.atab[data-t=signup]').click();
  let recovering=/type=recovery/.test(location.hash);
+ // expired / already-used email links come back with an error in the address – explain it instead of failing silently
+ (function(){{const h=new URLSearchParams((location.hash||'').slice(1)+'&'+(location.search||'').slice(1));const code=h.get('error_code')||h.get('error');if(!code)return;
+  const txt=/expired/i.test(code+(h.get('error_description')||''))?'That link has expired or was already used. Enter your email and tap "Forgot password?" to get a new one – or log in if you already confirmed your email.':'That link did not work ('+(h.get('error_description')||code).replace(/\+/g,' ')+'). Please try again or request a new link.';
+  recovering=false;history.replaceState(null,'',location.pathname);setTimeout(()=>{{show('#a_out',true);msg($('#f_login'),txt,'err');}},400);}})();
  c.auth.onAuthStateChange((ev)=>{{if(ev==='PASSWORD_RECOVERY'){{recovering=true;render();}}}});
  async function render(){{
   const {{data:{{session}}}}=await c.auth.getSession();show('#a_loading',false);
@@ -193,9 +197,9 @@ window.rttClient().then(async c=>{{
   $('#rw_hist').innerHTML=(h||[]).map(x=>'<li><b style="color:'+(x.points>0?'#1b7a3a':'#b3121a')+'">'+(x.points>0?'+':'')+x.points+'</b> '+(x.note||'')+'<br><small>'+new Date(x.created_at).toLocaleDateString('en-IN',{{dateStyle:'medium'}})+(x.expires_at&&x.points>0?' · valid till '+new Date(x.expires_at).toLocaleDateString('en-IN',{{dateStyle:'medium'}}):'')+'</small></li>').join('')||'<li>No points yet.</li>';
  }}
  async function loadEnq(){{
-  const T=[['flight_enquiries','FL','✈️ Flight',r=>r.from_city+' → '+r.to_city+' · '+r.depart_date],['booking_enquiries','',null,r=>r.destination+(r.start_date?' · '+r.start_date:(r.travel_month?' · '+r.travel_month:''))],['insurance_enquiries','IN','🛡️ Insurance',r=>r.destination+' · '+r.start_date],['trip_requests','','✨ Package',r=>r.destination+' · '+r.days+' days'],['visa_applications','','🛂 Visa / Passport',r=>r.country],['service_enquiries','SV','🧳 Enquiry',r=>r.service+' · '+(r.destination||r.travel_month||'')]];
+  const T=[['payments','','💳 Payment',r=>(r.description||r.ref)+' · ₹'+Number(r.amount).toLocaleString('en-IN')+(r.status==='paid'?' paid':'')],['flight_enquiries','FL','✈️ Flight',r=>r.from_city+' → '+r.to_city+' · '+r.depart_date],['booking_enquiries','',null,r=>r.destination+(r.start_date?' · '+r.start_date:(r.travel_month?' · '+r.travel_month:''))],['insurance_enquiries','IN','🛡️ Insurance',r=>r.destination+' · '+r.start_date],['trip_requests','','✨ Package',r=>r.destination+' · '+r.days+' days'],['visa_applications','','🛂 Visa / Passport',r=>r.country],['service_enquiries','SV','🧳 Enquiry',r=>r.service+' · '+(r.destination||r.travel_month||'')]];
   let rows=[];
-  for(const [t,pre,label,desc] of T){{const {{data}}=await c.from(t).select('*').order('created_at',{{ascending:false}}).limit(20);(data||[]).forEach(r=>{{const lb=label||(r.kind==='hotel'?'🏨 Hotel':'🛳️ Cruise');const pf=pre||(t==='booking_enquiries'?(r.kind==='hotel'?'HT':'CR'):'');rows.push({{at:r.created_at,lb,ref:(pf?pf+'-'+r.id.slice(0,6):r.id.slice(0,8)).toUpperCase(),d:desc(r),st:r.status}});}});}}
+  for(const [t,pre,label,desc] of T){{const {{data}}=await c.from(t).select('*').order('created_at',{{ascending:false}}).limit(20);if(t==='payments'&&data)for(let i=data.length-1;i>=0;i--)if(data[i].status!=='paid')data.splice(i,1);(data||[]).forEach(r=>{{const lb=label||(r.kind==='hotel'?'🏨 Hotel':'🛳️ Cruise');const pf=pre||(t==='booking_enquiries'?(r.kind==='hotel'?'HT':'CR'):'');rows.push({{at:r.created_at,lb,ref:t==='payments'?r.ref:(pf?pf+'-'+r.id.slice(0,6):r.id.slice(0,8)).toUpperCase(),d:desc(r),st:t==='payments'?'Paid':r.status}});}});}}
   rows.sort((a,b)=>b.at.localeCompare(a.at));
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
   $('#a_enq').innerHTML=rows.length?'<ul class="enq">'+rows.map(r=>'<li><b>'+r.lb+'</b> <span class="eref">'+r.ref+'</span><br>'+esc(r.d)+'<br><small>'+new Date(r.at).toLocaleString('en-IN',{{dateStyle:'medium',timeStyle:'short'}})+' · '+(r.st==='new'?'Received':esc(r.st))+'</small></li>').join('')+'</ul>':'No enquiries yet. Use the links above to plan your next trip!';
@@ -208,10 +212,13 @@ window.rttClient().then(async c=>{{
  document.querySelectorAll('[data-google]').forEach(b=>b.addEventListener('click',async()=>{{const f=b.closest('form');msg(f,'Opening Google…');let on=true;try{{const st=await fetch('{SB_URL}/auth/v1/settings',{{headers:{{apikey:'{SB_KEY}'}}}}).then(r=>r.json());on=!!(st.external&&st.external.google);}}catch(_){{}}if(!on){{msg(f,'Google sign-in will be available shortly. Please use your email for now.','err');return;}}const {{error}}=await c.auth.signInWithOAuth({{provider:'google',options:{{redirectTo:location.origin+'/account/'}}}});if(error)msg(f,'Could not open Google sign-in. Please try again or use your email.','err');}}));
  $('#f_login').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;msg(f,'Logging in…');
   const {{error}}=await c.auth.signInWithPassword({{email:f.email.value.trim(),password:f.password.value}});
-  if(error){{msg(f,/confirm/i.test(error.message)?'Please confirm your email first – check your inbox for our link.':'Wrong email or password. Please try again.','err');return;}}
+  if(error){{msg(f,/confirm/i.test(error.message)?'Please confirm your email first – check your inbox for our link.':(error.status===429?'Too many attempts – please wait a minute and try again.':((!error.status||error.status>=500||/fetch|network/i.test(error.message))?'Could not connect – please check your internet connection and try again.':'Wrong email or password. Please try again, or tap "Forgot password?".')),'err');return;}}
   location.replace('./');}});
  $('#forgot').addEventListener('click',async()=>{{const f=$('#f_login'),em=f.email.value.trim();if(!em){{msg(f,'Enter your email above, then tap "Forgot password?".','err');return;}}
-  await c.auth.resetPasswordForEmail(em,{{redirectTo:location.origin+'/account/'}});msg(f,'If an account exists for '+em+', we have emailed a link to reset your password.','ok');}});
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){{msg(f,'Please enter a valid email address.','err');return;}}
+  msg(f,'Sending…');const {{error}}=await c.auth.resetPasswordForEmail(em,{{redirectTo:location.origin+'/account/'}});
+  if(error){{msg(f,error.status===429?'We just sent a link – please wait a few minutes before asking again, and check your spam folder.':((!error.status||error.status>=500)?'Could not connect – please check your internet connection and try again.':'Could not send the link: '+error.message),'err');return;}}
+  msg(f,'If an account exists for '+em+', we have emailed a link to reset your password. Please check your inbox (and spam folder).','ok');}});
  $('#f_signup').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;
   const ph=f.phone.value.replace(/[^0-9]/g,'');
   if(f.full_name.value.trim().length<2)return msg(f,'Please enter your full name.','err');
@@ -222,7 +229,8 @@ window.rttClient().then(async c=>{{
   msg(f,'Creating your account…');
   const meta={{full_name:f.full_name.value.trim(),phone:ph,city:f.city.value.trim(),consent_email:f.consent_email.checked,consent_whatsapp:f.consent_whatsapp.checked}};
   const {{data,error}}=await c.auth.signUp({{email:f.email.value.trim(),password:f.password.value,options:{{data:meta,emailRedirectTo:location.origin+'/account/'}}}});
-  if(error){{msg(f,/registered|exists/i.test(error.message)?'This email already has an account – please log in.':'Sorry, could not create the account: '+error.message,'err');return;}}
+  if(error){{msg(f,/registered|exists/i.test(error.message)?'This email already has an account – please log in.':(error.status===429?'Too many attempts – please wait a few minutes and try again.':((!error.status||error.status>=500)?'Could not connect – please check your internet connection and try again.':'Sorry, could not create the account: '+error.message)),'err');return;}}
+  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){{msg(f,'This email already has an account – please log in, or tap "Forgot password?" on the login tab.','err');return;}}
   if(data.session){{location.replace('./');}}else{{msg(f,'✅ Almost done! We have emailed a confirmation link to '+f.email.value.trim()+'. Click it to activate your account.','ok');}}
  }});
  $('#f_profile').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const {{data:{{session}}}}=await c.auth.getSession();if(!session)return render();
@@ -231,7 +239,7 @@ window.rttClient().then(async c=>{{
   if(error)msg(f,'Could not save. Please try again.','err');else{{msg(f,'✅ Saved.','ok');$('#a_name').textContent=(row.full_name||'traveller').split(' ')[0];}}}});
  $('#f_reset').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.password.value.length<8)return msg(f,'Password must be at least 8 characters.','err');
   const {{error}}=await c.auth.updateUser({{password:f.password.value}});if(error)return msg(f,'Could not update password. Please request a new link.','err');recovering=false;history.replaceState(null,'','./');render();}});
- $('#logout').addEventListener('click',async()=>{{await c.auth.signOut();location.replace('./');}});
+ $('#logout').addEventListener('click',async()=>{{const r=await c.auth.signOut().catch(e=>({{error:e}}));if(r&&r.error)await c.auth.signOut({{scope:'local'}}).catch(()=>{{}});location.replace('./');}});
  render();
 }}).catch(()=>{{$('#a_loading').hidden=false;$('#a_loading').textContent='Could not load login. Please check your internet connection and refresh.';}});
 }})();

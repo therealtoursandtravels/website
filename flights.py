@@ -339,6 +339,7 @@ Object.entries(forms).forEach(([kind,f])=>f.addEventListener('submit',async e=>{
   if(from.length<2||to.length<2)err='Please enter both From and To cities.';
   else if(from.toLowerCase()===to.toLowerCase())err='From and To cannot be the same.';
   else if(!f.depart.value)err='Please choose your departure date.';
+  else if(f.depart.value<today)err='The departure date cannot be in the past.';
   else if(t==='Round trip'&&!f.ret.value)err='Please choose your return date.';
   else if(t==='Round trip'&&f.ret.value<f.depart.value)err='Return date must be after the departure date.';
   else if(inf>ad)err='Each infant must travel with an adult.';
@@ -356,6 +357,7 @@ Object.entries(forms).forEach(([kind,f])=>f.addEventListener('submit',async e=>{
   const dest=f.dest.value.trim(),ci=f['in'].value,co=f.out.value,rooms=+f.rooms.value,ad=+f.adults.value,ch=+f.children.value;
   if(dest.length<2)err='Please enter the city, area or hotel name.';
   else if(!ci||!co)err='Please choose check-in and check-out dates.';
+  else if(ci<today)err='The check-in date cannot be in the past.';
   else if(co<=ci)err='Check-out must be after check-in.';
   else if(rooms>ad)err='Each room needs at least one adult.';
   const cages=[...f.querySelectorAll('select[name=child_age]')].map(x=>x.value);
@@ -379,6 +381,7 @@ Object.entries(forms).forEach(([kind,f])=>f.addEventListener('submit',async e=>{
   else if(w==='date'&&!sail)err='Please choose your sailing date – or pick "Flexible – month".';
   else if(w==='date'&&sail<today)err='The sailing date cannot be in the past.';
   else if(w==='month'&&!m)err='Please choose your month of travel.';
+  else if(w==='month'&&/^\\d{{4}}-\\d{{2}}$/.test(m)&&m<today.slice(0,7))err='Please choose this month or a later one.';
   else if(cab>ad)err='Each cabin needs at least one adult.';
   else if(ages.some(a=>a===''))err='Please choose the age of each child – cruise lines price children by age.';
   const mon=m?new Date(m+'-01T00:00').toLocaleDateString('en-IN',{{month:'long',year:'numeric'}}):'';
@@ -401,7 +404,7 @@ Object.entries(forms).forEach(([kind,f])=>f.addEventListener('submit',async e=>{
  notify('New '+kind+' enquiry '+ref+' – '+(name||c),lines.filter(Boolean).join('\\n'),isEmail?c:'');
  if(w){{try{{w.location.href=wa;}}catch(_){{}}}}
  msg.innerHTML='✅ Enquiry received (Ref <b>'+ref+'</b>). Please press <b>Send</b> in WhatsApp so our team gets it instantly. If WhatsApp did not open: <a class="btn gold" style="margin-top:10px" href="'+wa+'" target="_blank" rel="noopener">💬 Send on WhatsApp</a>';
- msg.classList.add('ok');btn.disabled=false;
+ msg.classList.add('ok');(function(F,B){{const t=B.innerHTML;B.disabled=true;B.innerHTML='✅ Sent';F.addEventListener('input',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});F.addEventListener('change',()=>{{B.disabled=false;B.innerHTML=t;}},{{once:true}});}})(f,btn);
 }}));
 
 // ---- MMT-style display layer: big dates, airport names, traveller popovers ----
