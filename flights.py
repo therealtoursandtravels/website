@@ -224,9 +224,9 @@ def flight_widget(root):
     flight = f"""<form class="fform" data-kind="flight" novalidate>
 <div class="ftrip" role="radiogroup"><label><input type="radio" name="ftrip" value="One way" checked>One way</label><label><input type="radio" name="ftrip" value="Round trip">Round trip</label><label><input type="radio" name="ftrip" value="Multi-city">Multi-city</label><span class="ftripr">Domestic &amp; international flights</span></div>
 <div class="fgrid fmain">
-<label class="fcell">From<input name="from" required placeholder="City or airport code" autocomplete="off"></label>
+<label class="fcell">From<input name="from" required placeholder="City or airport code" autocomplete="off" value="Mumbai (BOM)"></label>
 <button type="button" class="fswap" aria-label="Swap from and to">⇄</button>
-<label class="fcell">To<input name="to" required maxlength="80" placeholder="City or airport code" autocomplete="off"></label>
+<label class="fcell">To<input name="to" required maxlength="80" placeholder="Where to?" autocomplete="off"></label>
 <label class="fcell">Departure<input name="depart" type="date" required></label>
 <label class="fcell fret">Return<input name="ret" type="date"></label>
 <label class="fcell">Travellers<span class="fpax">{_sel("adults","Adults",range(1,10),AD)}{_sel("children","Children",range(0,10),CH)}{_sel("infants","Infants",range(0,10),INF)}</span></label>
@@ -285,7 +285,7 @@ box.querySelectorAll('.ftab').forEach(t=>t.addEventListener('click',()=>{{box.qu
 const HK={{flights:'flight',flight:'flight',hotels:'hotel',hotel:'hotel',cruise:'cruise'}};function fromHash(){{const k=HK[location.hash.slice(1)];if(!k)return;const t=box.querySelector('.ftab[data-k='+k+']');if(t){{t.click();const y=box.getBoundingClientRect().top+scrollY-(document.querySelector('header.site')?.offsetHeight||0)-12;scrollTo({{top:y,behavior:'smooth'}});}}}}if(location.hash)setTimeout(fromHash,250);addEventListener('hashchange',fromHash);
 const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
 const F=forms.flight,H=forms.hotel,C=forms.cruise;
-F.depart.min=F.ret.min=H['in'].min=H.out.min=today;C.month.min=today.slice(0,7);
+F.depart.min=F.ret.min=H['in'].min=H.out.min=today;C.month.min=today.slice(0,7);if(!F.depart.value)F.depart.value=new Date(Date.now()+330*60000+864e5).toISOString().slice(0,10);
 function trip(){{return F.querySelector('input[name=ftrip]:checked').value;}}
 function sync(){{const t=trip();F.querySelector('.fret').style.opacity=t==='Round trip'?1:.45;F.ret.required=t==='Round trip';F.notes.placeholder=NOTE.flight;if(typeof FL!=='undefined'){{FL.hidden=t!=='Multi-city';if(t==='Multi-city'&&!FLR.children.length)addLeg();}}}}
 F.querySelectorAll('input[name=ftrip]').forEach(r=>r.addEventListener('change',sync));
@@ -429,14 +429,14 @@ Object.entries(forms).forEach(([kind,f])=>f.addEventListener('submit',async e=>{
   document.addEventListener('click',e=>{{if(!c.contains(e.target))pop.hidden=true;}});
   px.closest('form').addEventListener('reset',()=>setTimeout(draw,0));}});
 }})();
-// mobile: Search button right under the main fields; name & mobile asked in a bottom sheet
-(function(){{if(!matchMedia('(max-width:700px)').matches)return;
+// one big Search button under the main fields; name & mobile asked only after searching (all screen sizes)
+(function(){{
  box.querySelectorAll('form').forEach(f=>{{const b=f.querySelector('.fgo'),main=f.querySelector('.fmain'),g2=f.querySelector('.fgrid2'),msg=f.querySelector('.fmsg');if(!b||!main||!g2)return;
   const kind=f.dataset.kind||'flight';const full=b.textContent;
   const wrap=document.createElement('div');wrap.className='fmsearch';const hint=document.createElement('p');hint.className='fmhint';
-  b.textContent=kind==='hotel'?'Search hotels':kind==='cruise'?'Search cruises':'Search flights';main.after(wrap);wrap.appendChild(b);wrap.appendChild(hint);
+  b.textContent=kind==='hotel'?'Search hotels':kind==='cruise'?'Search cruises':'Search flights';(f.querySelector('details.fmore')||f.querySelector('.ffare')||main).after(wrap);wrap.appendChild(b);wrap.appendChild(hint);
   const sh=document.createElement('div');sh.className='fcontact';sh.hidden=true;sh.innerHTML='<p class="fct-t"><b>Where should we send your quote?</b></p>';
-  wrap.after(sh);sh.appendChild(g2);if(msg)sh.appendChild(msg);
+  wrap.after(sh);sh.appendChild(g2);if(msg)sh.appendChild(msg);const pv=f.querySelector('.fpriv');if(pv)sh.appendChild(pv);
   const go=document.createElement('button');go.type='button';go.className='btn gold fsh-go';go.textContent=full;sh.appendChild(go);
   let pass=false;
   b.addEventListener('click',e=>{{if(pass)return;e.preventDefault();e.stopImmediatePropagation();hint.textContent='';
@@ -653,7 +653,13 @@ FLIGHT_CSS = """
 
 @media(min-width:1101px){.fbar form[data-kind=flight] .fmain>.fcell:nth-of-type(2){padding-left:32px!important}}
 
-.fmsearch{display:none}.fmhint:empty{display:none}
+.fmsearch{display:flex;flex-direction:column;align-items:center;margin:18px 0 10px}.fmhint:empty{display:none}.fmhint{margin:8px 2px 0;color:#9b3a3f;font-size:14px}
+.fbar .fmsearch .fgo,.fcontact .fsh-go{background:#9b3a3f!important;color:#fff!important}.fbar .fmsearch .fgo:hover,.fcontact .fsh-go:hover{background:#86313a!important}
+.fbar .fmsearch .fgo{height:54px!important;min-width:300px!important;padding:0 44px!important;border-radius:999px!important;font:700 18px 'Jost',sans-serif!important;letter-spacing:.4px!important;box-shadow:0 6px 16px rgba(155,58,63,.22)!important;text-align:center!important;justify-content:center!important}
+.fsr{display:none!important}
+.fcontact{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;scroll-margin-top:140px}.fcontact[hidden]{display:none}.fct-t{margin:0;font-size:16px}
+.fcontact .fgrid2{border:0!important;padding:0!important;margin:0!important;grid-template-columns:1fr 1.2fr 1.4fr!important}.fsh-go{height:50px;justify-self:center;min-width:280px;border-radius:999px;font-size:16px}
+@media(max-width:700px){.fcontact .fsh-go{font-size:15px!important;white-space:nowrap;padding:0 10px}}
 @media(max-width:700px){.fmsearch{display:block;margin:4px 0 14px}.fmsearch .fgo{width:100%!important;height:52px!important;font-size:17px!important;border-radius:14px!important}.fmhint{margin:8px 2px 0;color:#b3121a;font-size:14px}
 .fcontact{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;scroll-margin-top:140px}.fcontact[hidden]{display:none}.fct-t{margin:0;font-size:16px}
 .fcontact .fgrid2{display:grid!important;grid-template-columns:1fr!important;border:0!important;padding:0!important;margin:0!important}.fsh-go{height:50px;width:100%;border-radius:12px;font-size:16px}}

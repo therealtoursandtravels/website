@@ -489,7 +489,13 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:7px 0}
 
 @media(min-width:1101px){.fbar form[data-kind=flight] .fmain>.fcell:nth-of-type(2){padding-left:32px!important}}
 
-.fmsearch{display:none}.fmhint:empty{display:none}
+.fmsearch{display:flex;flex-direction:column;align-items:center;margin:18px 0 10px}.fmhint:empty{display:none}.fmhint{margin:8px 2px 0;color:#9b3a3f;font-size:14px}
+.fbar .fmsearch .fgo,.fcontact .fsh-go{background:#9b3a3f!important;color:#fff!important}.fbar .fmsearch .fgo:hover,.fcontact .fsh-go:hover{background:#86313a!important}
+.fbar .fmsearch .fgo{height:54px!important;min-width:300px!important;padding:0 44px!important;border-radius:999px!important;font:700 18px 'Jost',sans-serif!important;letter-spacing:.4px!important;box-shadow:0 6px 16px rgba(155,58,63,.22)!important;text-align:center!important;justify-content:center!important}
+.fsr{display:none!important}
+.fcontact{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;scroll-margin-top:140px}.fcontact[hidden]{display:none}.fct-t{margin:0;font-size:16px}
+.fcontact .fgrid2{border:0!important;padding:0!important;margin:0!important;grid-template-columns:1fr 1.2fr 1.4fr!important}.fsh-go{height:50px;justify-self:center;min-width:280px;border-radius:999px;font-size:16px}
+@media(max-width:700px){.fcontact .fsh-go{font-size:15px!important;white-space:nowrap;padding:0 10px}}
 @media(max-width:700px){.fmsearch{display:block;margin:4px 0 14px}.fmsearch .fgo{width:100%!important;height:52px!important;font-size:17px!important;border-radius:14px!important}.fmhint{margin:8px 2px 0;color:#b3121a;font-size:14px}
 .fcontact{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;scroll-margin-top:140px}.fcontact[hidden]{display:none}.fct-t{margin:0;font-size:16px}
 .fcontact .fgrid2{display:grid!important;grid-template-columns:1fr!important;border:0!important;padding:0!important;margin:0!important}.fsh-go{height:50px;width:100%;border-radius:12px;font-size:16px}}
