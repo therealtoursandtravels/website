@@ -302,7 +302,7 @@ nav.main a.on{color:var(--wine)!important;font-weight:700;border-bottom-color:va
 .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:14px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px}
 .kicker:before{content:"";width:34px;height:1px;background:var(--gold)}
 .seal{justify-self:center;align-self:center;position:relative;width:340px;height:340px;max-width:80vw;max-height:80vw;aspect-ratio:1/1;flex:none;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px #fdf0f0,0 24px 50px rgba(0,0,0,.10)}
-.seal img{width:86%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block}
+.seal img{width:86%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block}.hero .wrap:not(:has(>:nth-child(2))){grid-template-columns:1fr}
 img{max-width:100%;height:auto}
 html,body{overflow-x:clip}
 .ridge{display:none}
@@ -495,7 +495,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 {body}
 </main>
 <footer><div class="wrap">
-<div><a class="brand" href="{root or './'}" ><img src="{root}img/logo.png" alt="" width="52" height="52"><span><b>The Real Tours and Travels</b><small>Crafting Journeys Since 1981</small></span></a>
+<div><a class="brand" href="{root or './'}" ><span><b>The Real Tours and Travels</b><small>Crafting Journeys Since 1981</small></span></a>
 <p>Trusted travel agency since 1981 for family holidays, international tours, visas, yatras and Jain tours.</p>
 <p>{'<br>'.join(ADDR)}<br><span class="gst">GSTIN: {GST}</span></p>
 <ul class="fsoc">
@@ -539,7 +539,8 @@ def write(path, html):
 RIDGE = '<svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 70 L120 40 L210 75 L330 20 L450 80 L560 45 L690 90 L820 30 L930 70 L1050 15 L1170 75 L1290 40 L1440 80 L1440 120 Z" fill="#fff"/><path d="M0 70 L120 40 L210 75 L330 20 L450 80 L560 45 L690 90 L820 30 L930 70 L1050 15 L1170 75 L1290 40 L1440 80" fill="none" stroke="#C8A25A" stroke-width="2"/></svg>'
 
 def seal(root):
-    return f'<div class="seal"><img src="{root}img/logo.png" alt="The Real Tours and Travels – Estd. 1981" width="300" height="300"></div>'
+    # One logo per screen: the header already shows it, so heroes carry no second seal.
+    return ""
 
 def cta_band():
     return f"""<section class="band"><div class="wrap"><span class="kicker">Since 1981</span><h2>Plan your next holiday with us</h2><p>Tell us where you want to go – we'll handle the rest. No obligation.</p>
@@ -562,7 +563,7 @@ def build():
     RJ = fx.load_reviews()
     hero_style = f' style="--hero:url(img/{hero})"' if hero else ""
     side = "dubai.jpg" if "dubai.jpg" in imgs else None
-    side_html = f'<div class="photo"><img src="img/{side}" alt="Indian family holiday in Dubai planned by The Real Tours and Travels" loading="lazy" width="800" height="600"></div>' if side else '<div class="emblem"><img src="img/logo.png" alt="The Real Tours and Travels emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div>'
+    side_html = f'<div class="photo"><img src="img/{side}" alt="Indian family holiday in Dubai planned by The Real Tours and Travels" loading="lazy" width="800" height="600"></div>' if side else '<div class="emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div>'
     home = apphome.html("") + f"""
 <section class="hero home-hero"{hero_style}><div class="wrap homecpt"><div>
 <span class="kicker">Trusted travel experts · Since 1981</span>
@@ -769,7 +770,7 @@ def build():
 </div></div></section>
 <section><div class="wrap two"><div><h2>Visit us</h2><p>{'<br>'.join(ADDR)}</p><p>📞 <a href="tel:{PHONE_RAW}">{PHONE}</a><br>✉️ <a href="mailto:{EMAIL}">{EMAIL}</a><br>📸 <a href="{IG}" target="_blank" rel="noopener">@therealtoursandtravels</a></p>
 <p><span class="gst">GSTIN: {GST}</span></p><div class="btns"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn outline" href="{MAPS}" target="_blank" rel="noopener">📍 Directions</a></div></div>
-<div class="emblem"><img src="../img/logo.png" alt="The Real Tours and Travels emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div></div></section>{cta_band()}"""
+<div class="emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div></div></section>{cta_band()}"""
     about_ld = {"@context":"https://schema.org","@type":"AboutPage","name":"About The Real Tours and Travels","url":SITE+"/about/","about":{"@id":SITE+"/#agency"}}
     write("/about/", page("/about/", "About Us | The Real Tours and Travels – Since 1981", "The story of The Real Tours and Travels – founded in 1981 by Mr. Deepak Devji Kotak and led today by Mr. Pratik Deepak Kotak. 45 years of trust in holidays, flights, hotels, cruises, visas, passports, insurance and Jain yatras.", about, [about_ld]))
     write("/insurance/", page("/insurance/", "Travel Insurance Quotation – International & Domestic | The Real Tours and Travels", "Get a travel insurance quotation for international, Schengen visa, USA, domestic, senior citizen, student and annual multi-trip plans from The Real Tours and Travels.", insurance_page(PHONE, PHONE_RAW, EMAILS["operations"], seal, cta_band), None, "flight.jpg"))
