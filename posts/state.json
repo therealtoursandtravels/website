@@ -1,23 +1,25 @@
 {
-  "next_topic": 7,
-  "last_post_date": "2026-11-29",
+  "next_topic": 3,
+  "last_post_date": "2026-12-05",
   "used_international": [
-    "Dubai"
+    "Dubai",
+    "Maldives",
+    "Singapore",
+    "Thailand"
   ],
   "used_domestic": [
     "Manali",
     "Varanasi",
-    "Rajasthan"
+    "Rajasthan",
+    "Kerala",
+    "Kashmir"
   ],
-  "planned": {
-    "date": "2026-11-30",
-    "topic": 7,
-    "destination": "Maldives",
-    "destination_type": "international",
-    "feed": "posts/2026-11-30-feed.jpg",
-    "story": "posts/2026-11-30-story.jpg",
-    "reel": "posts/2026-11-30-reel.mp4",
-    "caption": "Just married? Let the Maldives be your first chapter together. 💍🌊\nWake up in an overwater villa, watch the sunset from a private cruise and end the day with a candle-lit dinner on the beach.\nSnorkelling, couple spa and quiet island time, all planned around the two of you.\nTell us your dates and we'll build a honeymoon you'll never forget.\n\n📞 Call/WhatsApp: 9843121212\n📧 enquiry@therealtoursandtravels.com\n🌐 www.therealtoursandtravels.com\n📸 @therealtoursandtravels\n\n#HoneymoonPackages #MaldivesHoneymoon #Maldives #OverwaterVilla #HoneymoonGoals #JustMarried #CoupleGoals #RomanticGetaway #WeddingSeason #InternationalHoneymoon #Mumbai #Mulund #TravelFromMumbai #TheRealToursAndTravels",
-    "whatsapp_caption": "💍 Maldives honeymoon packages – overwater villas, sunset cruise & beach dinner for two. Call/WhatsApp 9843121212"
+  "history": {
+    "2026-11-30": "7 honeymoon – Maldives",
+    "2026-12-01": "8 customised tours – Kerala",
+    "2026-12-02": "9 FIT & MICE – Singapore",
+    "2026-12-03": "10 yatra with Maharaj – Palitana/Shankheshwar/Ranakpur",
+    "2026-12-04": "1 domestic – Kashmir (Gulmarg)",
+    "2026-12-05": "2 international – Thailand (Maya Bay)"
   }
 }
