@@ -339,6 +339,6 @@ PLANNER_CSS = """
 .iinc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;background:#fdf0f0;border-radius:16px;padding:22px}
 .iinc h4{margin:0 0 8px;font-family:'Playfair Display',serif;font-size:19px;color:var(--crimson)}.iinc ul{margin:0;padding-left:18px}.iinc p{margin:0 0 8px}
 .ifoot{font-size:12.5px;color:var(--muted);margin:18px 0 0;text-align:center}
-@media(max-width:700px){.itin{padding:20px}.iinc{grid-template-columns:1fr}.iday{grid-template-columns:62px 1fr;gap:12px}.ihead img{width:54px;height:54px}.iref{display:none}}
+@media(max-width:700px){.itin{padding:20px}.iinc{grid-template-columns:1fr}.iday{grid-template-columns:62px 1fr;gap:12px}.ihead img{width:54px;height:54px}.iref{display:none}}@media screen{.ihead img{display:none}}
 @media print{.topbar,header.site,footer,.float-wa,.hero,#planner,.band,.no-print{display:none!important}#result{display:block!important;padding:0}.itin{box-shadow:none;border:0;border-top:6px solid #D7191F}body{background:#fff}}
 """

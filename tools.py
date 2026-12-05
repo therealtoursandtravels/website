@@ -138,5 +138,5 @@ TOOL_CSS = """
 .dtot{width:100%;border-collapse:collapse}.dtot td{padding:6px;border-bottom:1px solid var(--line)}.dtot td:last-child{text-align:right;white-space:nowrap}.dtot .grand td{font-weight:700;font-size:16px;color:var(--crimson);border-top:2px solid var(--wine);border-bottom:0}
 .dfoot{display:flex;justify-content:space-between;gap:20px;margin-top:24px;font-size:12px;color:#555}.dsign{text-align:right;font-weight:600;color:#222}
 @media(max-width:800px){.qrow{grid-template-columns:1fr 1fr}.qlines thead{display:none}.qlines tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.qlines td{width:auto!important}.qlines td:nth-child(1),.qlines td:nth-child(2){grid-column:1/-1}.doc{padding:16px;overflow-x:auto}}
-@media print{.no-print{display:none!important}.doc{border:0;box-shadow:none;padding:0;max-width:none}section{padding:0!important}}
+@media screen{.dhead img{display:none}}@media print{.no-print,.topbar,header.site,footer,.float-wa{display:none!important}.doc{border:0;box-shadow:none;padding:0;max-width:none}section{padding:0!important}}
 """

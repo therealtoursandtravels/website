@@ -105,7 +105,7 @@ def _drawer(root):
     li = "".join(f'<a href="{root}{h}"><span>{e}</span>{n}<i>›</i></a>' for e, n, h in items)
     soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
     return f"""<div class="ah-dw" id="ahDw" hidden><div class="ah-dw-bg" data-x></div><aside class="ah-dw-p" role="dialog" aria-label="Menu">
-<div class="ah-dw-me"><img src="{root}img/logo-512.png" alt="" width="64" height="64"><b>Welcome to The Real Tours and Travels</b><small>Log in to see your bookings and reward points. New here? Sign up and get 100 welcome points</small>
+<div class="ah-dw-me"><span class="ah-dw-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Welcome to The Real Tours and Travels</b><small>Log in to see your bookings and reward points. New here? Sign up and get 100 welcome points</small>
 <div class="ah-dw-btns"><a class="btn gold" href="{root}account/">Log in</a><a class="btn outline" href="{root}account/#signup">Sign up</a></div></div>
 <div class="ah-dw-q"><a href="{root}account/"><span>🧾</span>My Trips</a><a href="{root}offers/"><span>🎁</span>Offers</a><a href="{root}offers/#points"><span>⭐</span>Rewards</a></div>
 <nav class="ah-dw-l">{li}</nav>
@@ -161,13 +161,12 @@ def html(root=""):
     from visa import SB_URL as SBU, SB_KEY as SBK
     return f"""<section class="app-home" aria-label="App home">
 <div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" src="{root}img/h-kashmir.jpg" alt=""></div>
-<img class="ah-seal" src="{root}img/logo-512.png" alt="" width="64" height="64">
 <div class="ah-hero-t"><p class="ah-hi"><span id="ahHi">Namaste</span>, <span id="ahNm">traveller</span></p><h2>Where shall we take you next?</h2><p class="ah-pl" id="ahPl">📍 Kashmir</p></div>
 <form class="ah-search" id="ahSearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="ahQ" type="search" autocomplete="off" placeholder="Try “Dubai”, “visa”, “Jain yatra”…" aria-label="Search"><ul id="ahList" hidden></ul></form></div>
 <div class="ah-sec"><h3>How can we help?</h3></div>
 <div class="ah-stamps">{stamps}</div>
-<div class="ah-trust"><img src="{root}img/logo.png" alt="" width="40" height="40"><div><b>Your travel partner since 1981</b><small>★ {rating} on Google · 24×7 support · Jain food tours with Maharaj</small></div></div>
+<div class="ah-trust"><div><b>Your travel partner since 1981</b><small>★ {rating} on Google · 24×7 support · Jain food tours with Maharaj</small></div></div>
 <div class="ah-sec"><h3>This season</h3><a href="{root}offers/">All offers ›</a></div>
 <div class="ah-prog" id="ahProg"></div>
 <div class="ah-pcs" id="ahSlider">{slides}</div>
@@ -257,7 +256,7 @@ html.dw-open,html.dw-open body{overflow:hidden}
 .ah-dw-p{position:absolute;left:0;top:0;bottom:0;width:86%;max-width:360px;background:#f7f5f5;overflow-y:auto;padding:16px 14px calc(20px + env(safe-area-inset-bottom));box-shadow:10px 0 30px rgba(0,0,0,.15);animation:dwIn .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes dwIn{from{transform:translateX(-100%)}to{transform:none}}
 .ah-dw-me{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border:1px solid #ece4e4;border-radius:18px;padding:18px 14px 14px}
-.ah-dw-me img{width:64px;height:64px}.ah-dw-me b{font-family:'Playfair Display',serif;font-size:17px;color:var(--wine);line-height:1.25}.ah-dw-me small{font-size:12.5px;color:#7a6a6b}
+.ah-dw-av{width:60px;height:60px;border-radius:50%;background:#faf1f1;color:var(--wine);display:grid;place-items:center}.ah-dw-me b{font-family:'Playfair Display',serif;font-size:17px;color:var(--wine);line-height:1.25}.ah-dw-me small{font-size:12.5px;color:#7a6a6b}
 .ah-dw-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}.ah-dw-btns .btn{padding:9px 6px!important;min-height:0!important;line-height:1.2!important;font-size:14px!important;text-align:center;justify-content:center}
 .ah-dw-q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .ah-dw-q a{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid #ece4e4;border-radius:14px;padding:11px 4px;text-decoration:none;color:#3d3032;font-size:12px;font-weight:600}.ah-dw-q span{font-size:20px}
