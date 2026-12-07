@@ -4,6 +4,87 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "dubai-visa-documents-for-indians",
+"img": "c-dubai.jpg",
+"img_alt": "Dubai skyline with the Burj Khalifa at dusk",
+"date": "2026-12-07",
+"title": "Dubai Visa Documents for Indians: Complete Checklist for a Tourist Trip",
+"h1": "Dubai Visa Documents for Indians: A Simple Checklist for Your Tourist Trip",
+"desc": "Planning a Dubai holiday from India? Here is the full list of documents Indian travellers need for a UAE tourist visa – passport, photo, tickets, hotel, insurance – plus when to apply, visa types and common mistakes to avoid.",
+"intro": "Dubai is one of the most popular foreign holidays for Indian families, honeymooners and shoppers, especially between November and March when the weather is pleasant. Before you pack, you need a UAE tourist visa – and the good news is that the paperwork is simple when you know exactly what to prepare. Here is a clear checklist of documents, the visa types available and the mistakes that cause delays, written for travellers from every part of India.",
+"body": """
+<h2>Which UAE visa do you need for a Dubai holiday?</h2>
+<p>For a normal holiday, Indian passport holders need a <b>UAE tourist visa</b> issued before travel. A Dubai tourist visa is valid for all seven emirates, so you can also visit Abu Dhabi, Sharjah or Ras Al Khaimah on the same trip. The main options are:</p>
+<ul class="ticks">
+<li><b>30-day single-entry tourist visa</b> – the most common choice for a 4 to 7 night holiday.</li>
+<li><b>60-day single-entry tourist visa</b> – useful for longer stays, such as visiting family.</li>
+<li><b>5-year multiple-entry tourist visa</b> – for frequent visitors. Each visit can be up to 90 days, and the total stay in a year cannot cross 180 days. This visa has extra conditions, including a bank statement for the last six months and health insurance valid in the UAE.</li>
+</ul>
+<p>The UAE government portal notes that UAE embassies do not issue tourist visas. Instead, the visa is sponsored by a UAE-based airline, a hotel, a licensed tour operator, or a relative who lives in the UAE. For most holidaymakers, the easiest route is to book the trip as a package so flights, hotel and visa paperwork move together. See our <a href="/tours/dubai-tour-package/">Dubai tour package</a> for ideas.</p>
+
+<h2>Dubai tourist visa documents checklist</h2>
+<p>These are the documents Indian travellers usually need for a 30-day or 60-day tourist visa:</p>
+<ul class="ticks">
+<li><b>Passport valid for at least six months</b> from the date you enter the UAE, with at least two blank pages. If your passport is close to expiry, renew it first – our <a href="/passport/">passport services</a> page explains the process.</li>
+<li><b>Clear colour scan of the passport</b> – the front page and the last page (the address page). Make sure all four corners are visible and nothing is cut off or blurred.</li>
+<li><b>Recent passport-size colour photograph</b> with a plain white background, face fully visible, no dark glasses. Use a fresh photo, not one that is several years old.</li>
+<li><b>Confirmed return or onward air ticket</b> showing that you will leave the UAE before the visa ends.</li>
+<li><b>Confirmed hotel booking</b> for the full stay. The hotel dates should match your flight dates.</li>
+<li><b>Travel or health insurance</b> valid in the UAE. It is a condition for some visa types and is strongly advised for everyone. Read more in our guide on <a href="/blog/why-travel-insurance-matters/">why travel insurance matters</a>, or get a policy through our <a href="/insurance/">insurance</a> page.</li>
+</ul>
+
+<h3>Extra documents in special cases</h3>
+<ul class="ticks">
+<li><b>Staying with family in the UAE:</b> the relative who sponsors you usually needs to show proof of relationship (such as birth or marriage certificates) and a copy of their tenancy contract. The sponsor's own residence visa and salary details are also checked.</li>
+<li><b>Children travelling:</b> each child needs their own passport and photo. Keep a copy of the birth certificate handy, and if a child is travelling with only one parent, carry a consent letter from the other parent.</li>
+<li><b>5-year multiple-entry visa:</b> six months of bank statements, stamped and signed by the bank, along with health insurance and a return ticket.</li>
+</ul>
+
+<h2>When should you apply?</h2>
+<p>The Dubai authorities list a processing time of around 48 hours for tourist visa applications on official channels, while visas arranged through airlines, hotels or travel companies can take a few working days. In practice, we suggest:</p>
+<ul class="ticks">
+<li><b>Send your documents at least two to three weeks before travel</b>, and earlier during busy times such as Diwali, Christmas, New Year and school holidays.</li>
+<li><b>Do not leave it to the last week.</b> A blurred passport scan or a wrong photo can mean the application has to be redone.</li>
+<li><b>Book flights and hotels early</b> in peak winter months, since your visa depends on having these confirmed.</li>
+</ul>
+<p>The 30-day and 60-day visas are counted from the date of entry, but the visa must also be used within the entry period printed on it, so do not apply months in advance either. Check the validity printed on your visa as soon as you receive it.</p>
+
+<h2>Biometrics and arrival in Dubai</h2>
+<p>For a UAE tourist visa there is no biometrics appointment in India – the application is based on your documents and scans. When you land in Dubai, the immigration officer checks your passport and visa, and may take your photo or an eye scan at the counter. Keep a printed copy of your visa, return ticket and hotel booking in your hand luggage, as airlines in India also check them before boarding.</p>
+
+<h2>Common mistakes that cause delays or rejection</h2>
+<ul class="ticks">
+<li><b>Name mismatch:</b> the name on the ticket and hotel booking must exactly match the passport, including the order of first name and surname.</li>
+<li><b>Poor scans:</b> photos taken at an angle, with glare or with fingers covering the page are a frequent reason for delays.</li>
+<li><b>Old or selfie photos:</b> use a proper studio passport photo with a white background.</li>
+<li><b>Passport validity:</b> six months is counted from your date of entry, not from the date you apply.</li>
+<li><b>Overstaying:</b> leaving even one day after your visa ends leads to a daily fine and can affect future visas. Plan your return flight with a margin.</li>
+<li><b>Previous UAE overstay or absconding case:</b> if you have had an issue on a past trip, tell your travel advisor before applying.</li>
+</ul>
+
+<h2>Tips for a smooth Dubai holiday</h2>
+<ul class="ticks">
+<li><b>Best time to visit:</b> November to March, when days are pleasant for desert safaris, Dubai Creek, Miracle Garden and theme parks.</li>
+<li><b>Dress code:</b> casual clothes are fine in malls and hotels, but cover shoulders and knees when visiting mosques and traditional areas.</li>
+<li><b>Food:</b> Dubai has plenty of Indian vegetarian and Jain-friendly restaurants. Tell us in advance and we can plan hotels and meals around your needs.</li>
+<li><b>Currency:</b> carry some UAE dirhams for taxis and small shopping. Our <a href="/forex/">forex</a> desk can help you arrange this before you fly.</li>
+<li><b>Combine destinations:</b> Dubai pairs well with Abu Dhabi, or with a short add-on to Oman. Browse our <a href="/holiday-packages/">holiday packages</a> or <a href="/customize-your-package/">customise your package</a>.</li>
+</ul>
+<p>For other countries, our <a href="/visa/">visa guides</a> list the documents needed, and the <a href="/visa/dubai-uae/">Dubai and UAE visa page</a> has the details in one place. If you are travelling to several countries this year, our <a href="/blog/passport-and-visa-checklist-for-indian-travellers/">passport and visa checklist</a> is a useful companion.</p>
+
+<h2>Plan your Dubai trip with The Real Tours and Travels</h2>
+<p>We help families, couples and groups from across India plan Dubai holidays – flights, hotels, sightseeing, insurance and a clear document checklist so nothing is missed. Share your travel dates, the number of travellers and the kind of holiday you want. Call or WhatsApp us on <b>98431 21212</b> and our team will guide you step by step.</p>
+""",
+"faqs": [
+["What documents do Indians need for a Dubai tourist visa?", "A passport valid for at least six months, a clear scan of the passport front and back pages, a recent passport-size colour photo with a white background, a confirmed return ticket and a confirmed hotel booking. Travel insurance valid in the UAE is strongly recommended."],
+["How long does a Dubai tourist visa take?", "Official channels list around 48 hours, but routes through airlines, hotels or travel companies can take a few working days. Apply at least two to three weeks before travel, and earlier in peak season."],
+["Is a biometrics appointment needed for a Dubai visa?", "No biometrics appointment is needed in India for a UAE tourist visa. Immigration in Dubai may take your photo or an eye scan when you arrive."],
+["Can I visit Abu Dhabi on a Dubai tourist visa?", "Yes. A UAE tourist visa is valid for all seven emirates, so you can visit Abu Dhabi, Sharjah and the other emirates on the same visa."]
+],
+"related": ["passport-visa-services", "international-holiday-packages", "travel-insurance"]
+},
+
+{
 "slug": "senior-citizen-travel-tips",
 "img": "c-senior.jpg",
 "img_alt": "Senior couple enjoying a relaxed holiday together",
