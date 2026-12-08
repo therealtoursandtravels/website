@@ -24,7 +24,7 @@ def _search_index(icons):
     idx = []
     for label, (href, _) in icons.items():
         idx.append([label, href])
-    extra = [("Honeymoon packages", "honeymoon-packages/"), ("Group tours", "group-tours/"), ("Domestic holidays", "domestic-holiday-packages/"),
+    extra = [("Honeymoon packages", "honeymoon-packages/"), ("Group tours", "group-tours/"), ("Host a group trip", "group-trips/"), ("Join a group trip", "group-trips/#trips"), ("Domestic holidays", "domestic-holiday-packages/"),
              ("International holidays", "international-holiday-packages/"), ("Yatra tours", "yatra-tours/"), ("Weekend getaways", "weekend-getaways/"),
              ("Senior citizen tours", "senior-citizen-tours/"), ("Women-only tours", "women-only-group-tours/"), ("Wildlife safari", "wildlife-safari-tours/"),
              ("Trekking & adventure", "adventure-trekking-tours/"), ("School & college tours", "school-college-educational-tours/"),
@@ -99,7 +99,7 @@ def _explore(root):
 
 def _drawer(root):
     items = [("🎁", "Offers & coupons", "offers/"), ("👥", "Saved travellers", "account/#travellers"), ("🤝", "Refer & earn", "account/"),
-             ("🧳", "Holiday packages", "holiday-packages/"), ("🛂", "Visa", "visa/"), ("📘", "Passport", "passport/"),
+             ("🧑‍🤝‍🧑", "Host a group trip", "group-trips/"), ("🧳", "Holiday packages", "holiday-packages/"), ("🛂", "Visa", "visa/"), ("📘", "Passport", "passport/"),
              ("🛡️", "Travel insurance", "insurance/"), ("💳", "Forex card", "forex/"), ("📖", "Travel guides", "blog/"),
              ("🎧", "Customer support", "contact/"), ("ℹ️", "About us", "about/")]
     li = "".join(f'<a href="{root}{h}"><span>{e}</span>{n}<i>›</i></a>' for e, n, h in items)
@@ -166,6 +166,7 @@ def html(root=""):
 <input id="ahQ" type="search" autocomplete="off" placeholder="Try “Dubai”, “visa”, “Jain yatra”…" aria-label="Search"><ul id="ahList" hidden></ul></form></div>
 <div class="ah-sec"><h3>How can we help?</h3></div>
 <div class="ah-stamps">{stamps}</div>
+<a class="ah-gt" href="{root}group-trips/"><span class="ah-gt-e">🧑‍🤝‍🧑</span><span><em>New</em><b>Host a Group Trip</b><small>Trip pe jaana hai, par group nahi mil raha? Make your own.</small></span><i>›</i></a>
 <div class="ah-trust"><div><b>Your travel partner since 1981</b><small>★ {rating} on Google · 24×7 support · Jain food tours with Maharaj</small></div></div>
 <div class="ah-sec"><h3>This season</h3><a href="{root}offers/">All offers ›</a></div>
 <div class="ah-prog" id="ahProg"></div>

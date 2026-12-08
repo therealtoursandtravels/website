@@ -36,7 +36,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 .rwf{display:flex;flex-wrap:wrap;gap:8px}.rwf input,.rwf select{padding:9px;border:1px solid var(--line);border-radius:10px;flex:1 1 160px}#rwDrawer h3{margin:22px 0 6px}#rwDrawer table{width:100%}
 </style></head><body>
 <header><img src="/img/logo.png" alt=""><div><b>The Real Tours and Travels</b><small>Office admin – staff only</small></div><span class="sp"></span>
-<span id="who" class="msg"></span><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
+<span id="who" class="msg"></span><button class="btn o s" id="btnGroups" hidden>🧑‍🤝‍🧑 Group trips</button><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
 <main>
 <div id="vLoading" class="empty">Loading…</div>
 
@@ -75,6 +75,9 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <h3>Customers' points</h3><div id="rwList" class="msg">Loading…</div>
 </div></div>
 
+<div class="drawer" id="gtDrawer" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Hosted group trips</h2><button class="btn o s" data-close>✕ Close</button></div>
+<p class="msg">Customers post trips on /group-trips/. A trip is public only after you approve it. Call the host if anything looks wrong. When a host accepts people, make a WhatsApp group and start the booking.</p>
+<div class="tabs" id="gtTabs"></div><div id="gtAdm" class="msg">Loading…</div></div></div>
 <div class="drawer" id="payDrawer" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Online payments</h2><button class="btn o s" data-close>✕ Close</button></div>
 <p class="msg">Visa, passport and car payments are taken online at the exact price – customers cannot change the amount. For anything else (tours, flights, hotels, visas on request), create a payment link below and send it on WhatsApp.</p>
 <h3>Create a payment link</h3>
@@ -182,11 +185,11 @@ async function admins(){
 }
 async function start(){
  const {data:{session}}=await c.auth.getSession();
- if(!session){view('vLogin');['btnOut','btnRefresh','btnAdmins','btnRewards','btnCars','btnPay'].forEach(b=>$('#'+b).hidden=true);$('#who').textContent='';return;}
+ if(!session){view('vLogin');['btnOut','btnRefresh','btnAdmins','btnRewards','btnCars','btnPay','btnGroups'].forEach(b=>$('#'+b).hidden=true);$('#who').textContent='';return;}
  me=(session.user.email||'').toLowerCase();$('#who').textContent=me;$('#btnOut').hidden=false;
  const {data:ok}=await c.rpc('is_admin');
  if(!ok){$('#dEmail').textContent=me;view('vDenied');return;}
- $('#btnRefresh').hidden=false;$('#btnAdmins').hidden=false;$('#btnRewards').hidden=false;$('#btnCars').hidden=false;$('#btnPay').hidden=false;view('vApp');load();
+ $('#btnRefresh').hidden=false;$('#btnAdmins').hidden=false;$('#btnRewards').hidden=false;$('#btnCars').hidden=false;$('#btnPay').hidden=false;$('#btnGroups').hidden=false;view('vApp');load();
 }
 $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;$('#lMsg').textContent='Logging in…';$('#lMsg').className='msg';
  const {error}=await c.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
@@ -214,6 +217,24 @@ async function cars(){$('#carDrawer').hidden=false;carTot();
  const {data}=await c.from('car_quotes').select('*').order('created_at',{ascending:false}).limit(30);
  $('#carList').innerHTML=(data&&data.length)?'<table><thead><tr><th>Ref</th><th>Trip</th><th>Supplier ₹</th><th>Customer ₹</th><th>Status</th><th></th></tr></thead><tbody>'+data.map(q=>'<tr><td>'+esc(q.ref)+'</td><td>'+esc(q.trip)+(q.pickup_at?'<br><small>'+esc(q.pickup_at)+'</small>':'')+'</td><td>'+esc(q.supplier)+' '+cinr(q.supplier_cost)+'</td><td><b>'+cinr(q.total)+'</b></td><td><select data-cq="'+esc(q.ref)+'">'+['sent','paid','booked','cancelled'].map(s=>'<option'+(s===q.status?' selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="btn o s" data-cl="'+esc(q.ref)+'">Copy link</button></td></tr>').join('')+'</tbody></table>':'No car quotes yet.';}
 $('#btnCars').onclick=cars;
+const GST_L={pending:'⏳ To check',approved:'✅ Live',rejected:'✕ Rejected',closed:'Closed'};let gtTab='pending';
+async function groups(){$('#gtDrawer').hidden=false;
+ const [{data:T,error},{data:R}]=await Promise.all([c.from('group_trips').select('*').order('created_at',{ascending:false}).limit(300),c.from('group_trip_requests').select('*').order('created_at',{ascending:false}).limit(1000)]);
+ if(error){$('#gtAdm').textContent=error.message;return;}
+ const cnt=k=>(T||[]).filter(t=>t.status===k).length;
+ $('#gtTabs').innerHTML=['pending','approved','rejected','closed'].map(k=>'<button class="tab'+(k===gtTab?' on':'')+'" data-gt="'+k+'">'+GST_L[k]+'<i>'+cnt(k)+'</i></button>').join('');
+ const L=(T||[]).filter(t=>t.status===gtTab);
+ const wa=p=>{const d=String(p||'').replace(/[^0-9]/g,'');return d.length===10?'91'+d:d;};
+ $('#gtAdm').innerHTML=L.length?L.map(t=>{const rs=(R||[]).filter(r=>r.trip_id===t.id);return '<div class="card" style="margin:10px 0"><b style="font-size:16px">'+esc(t.title)+'</b><br><small>📍 '+esc(t.destination)+' · '+fd(t.start_date)+' · '+t.days+' days · '+t.group_size+' people · '+esc(t.group_type)+(t.budget?' · '+esc(t.budget):'')+(t.travel_by?' · '+esc(t.travel_by):'')+(t.departing_from?' · from '+esc(t.departing_from):'')+'</small>'
+  +(t.itinerary?'<p style="white-space:pre-wrap;margin:8px 0">'+esc(t.itinerary)+'</p>':'')
+  +'<p style="margin:6px 0">Host: <b>'+esc(t.host_name)+'</b>'+(t.host_city?' ('+esc(t.host_city)+')':'')+' · '+esc(t.phone||'')+' · '+esc(t.email||'')+' <small>· posted '+fdt(t.created_at)+'</small></p>'
+  +'<div class="quick">'+(t.phone?'<a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/'+wa(t.phone)+'?text='+encodeURIComponent('Hello '+t.host_name+', this is The Real Tours and Travels about your group trip "'+t.title+'".')+'">💬 WhatsApp host</a>':'')
+  +(t.status!=='approved'?'<button class="btn s" data-gts="approved" data-id="'+t.id+'">✅ Approve – make live</button>':'')+(t.status==='pending'?'<button class="btn o s" data-gts="rejected" data-id="'+t.id+'">✕ Reject</button>':'')+(t.status==='approved'?'<button class="btn o s" data-gts="closed" data-id="'+t.id+'">Close</button><a class="btn o s" target="_blank" href="/group-trips/?trip='+t.id+'">View live</a>':'')+'</div>'
+  +(rs.length?'<b>Join requests ('+rs.length+')</b><ul class="admins" style="list-style:none;padding:0">'+rs.map(r=>'<li><span><b>'+esc(r.name)+'</b> '+(r.city?'('+esc(r.city)+') ':'')+'· '+r.travellers+' pax · '+esc(r.phone)+(r.email?' · '+esc(r.email):'')+' · <i>'+esc(r.status)+'</i>'+(r.message?'<br><small>“'+esc(r.message)+'”</small>':'')+'</span><a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/'+wa(r.phone)+'?text='+encodeURIComponent('Hello '+r.name+', this is The Real Tours and Travels about the group trip "'+t.title+'".')+'">💬</a></li>').join('')+'</ul>':'<small class="msg">No join requests yet.</small>')
+  +'</div>';}).join(''):'<p>Nothing here.</p>';}
+document.addEventListener('click',async e=>{const tb=e.target.closest('[data-gt]');if(tb){gtTab=tb.dataset.gt;groups();return;}
+ const b=e.target.closest('[data-gts]');if(!b)return;b.disabled=true;const {error}=await c.from('group_trips').update({status:b.dataset.gts,updated_at:new Date().toISOString()}).eq('id',b.dataset.id);if(error)alert(error.message);groups();});
+$('#btnGroups').onclick=groups;
 const PSTL={created:'⏳ Not paid yet',paid:'✅ Paid',failed:'⚠️ Problem',cancelled:'✕ Cancelled'};
 async function payfn(body){const {data:{session}}=await c.auth.getSession();const r=await fetch("__SB_URL__/functions/v1/payments",{method:'POST',headers:{apikey:"__SB_KEY__",Authorization:'Bearer '+(session?session.access_token:''),'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw new Error(j.error||'Request failed');return j;}
 async function pays(){$('#payDrawer').hidden=false;
