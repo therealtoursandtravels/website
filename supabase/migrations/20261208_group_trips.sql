@@ -135,3 +135,10 @@ revoke all on public.group_trips from anon;
 revoke all on public.group_trip_requests from anon;
 grant select, insert, update on public.group_trips to authenticated;
 grant select, insert, update on public.group_trip_requests to authenticated;
+
+-- Supabase grants EXECUTE to anon/authenticated by default; host-only functions need a login, the trigger function needs no API access.
+revoke execute on function public.my_group_trip_requests() from anon;
+revoke execute on function public.respond_group_trip_request(uuid, boolean) from anon;
+revoke execute on function public.close_group_trip(uuid) from anon;
+revoke execute on function public.withdraw_group_trip_request(uuid) from anon;
+revoke execute on function public.group_trips_limit() from anon, authenticated;
