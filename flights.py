@@ -665,4 +665,50 @@ FLIGHT_CSS = """
 @media(max-width:700px){.fmsearch{display:block;margin:4px 0 14px}.fmsearch .fgo{width:100%!important;height:52px!important;font-size:17px!important;border-radius:14px!important}.fmhint{margin:8px 2px 0;color:#b3121a;font-size:14px}
 .fcontact{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;scroll-margin-top:140px}.fcontact[hidden]{display:none}.fct-t{margin:0;font-size:16px}
 .fcontact .fgrid2{display:grid!important;grid-template-columns:1fr!important;border:0!important;padding:0!important;margin:0!important}.fsh-go{height:50px;width:100%;border-radius:12px;font-size:16px}}
+/* ---- App-only flight search (installed app / ?app=1): calm, one-screen layout ---- */
+@media(max-width:700px){
+html.is-app .fsec>.wrap{padding:0!important}
+html.is-app #flight-search.fbar{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:6px 0 20px!important;margin:0!important}
+html.is-app #flight-search .fform[data-kind=flight]{gap:14px}
+/* trip type: one segmented bar */
+html.is-app #flight-search .ftrip{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;margin:0!important;padding:4px;background:#f3eeee;border-radius:14px}
+html.is-app #flight-search .ftrip label{justify-content:center;padding:10px 4px!important;border-radius:11px!important;font:600 14px 'Jost',sans-serif!important;color:#6d5f60!important;background:none!important;white-space:nowrap;transition:background .15s,color .15s}
+html.is-app #flight-search .ftrip input{position:absolute;opacity:0;pointer-events:none}
+html.is-app #flight-search .ftrip label:has(input:checked){background:#fff!important;color:#9b3a3f!important;box-shadow:0 2px 8px rgba(80,30,35,.12)}
+html.is-app #flight-search .ftrip label:has(input:focus-visible){outline:2px solid #9b3a3f}
+/* one journey card */
+html.is-app #flight-search .fgrid.fmain{background:#fff;border:1px solid #ece3e3!important;border-radius:20px;overflow:hidden;gap:0!important;box-shadow:0 8px 24px rgba(60,25,30,.06)}
+html.is-app #flight-search .fmain>.fcell{border:0!important;border-radius:0!important;background:#fff!important;padding:13px 16px!important;font:600 11px 'Jost',sans-serif!important;letter-spacing:1.2px!important;text-transform:uppercase!important;color:#9a8a8b!important}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(n+3){border-top:1px solid #f1eaea!important}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(3),html.is-app #flight-search .fmain>.fcell:nth-of-type(5){border-right:1px solid #f1eaea!important}
+html.is-app #flight-search .fmain>.fcell:focus-within{background:#fcf8f8!important}
+/* from -> to as a little flight path */
+html.is-app #flight-search .fmain>.fcell:nth-of-type(-n+2){padding-left:46px!important}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(1){padding-bottom:16px!important}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(2){border-top:1px dashed #eadede!important;padding-top:16px!important}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(-n+2)::before{content:"";position:absolute;left:19px;top:24px;width:10px;height:10px;border-radius:50%;border:2px solid #9b3a3f;background:#fff;z-index:1}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(2)::before{background:#9b3a3f;top:27px}
+html.is-app #flight-search .fmain>.fcell:nth-of-type(1)::after{content:"";position:absolute;left:25px;top:40px;bottom:-26px;border-left:2px dotted #d6bfc1;z-index:1}
+html.is-app #flight-search .fcell.hascity:not(:focus-within) .fcity{font:700 23px/1.2 'Jost',sans-serif!important;color:#2a2223!important}
+html.is-app #flight-search .fmain .fsub{font-size:12.5px!important;color:#8a7c7d!important;letter-spacing:0;text-transform:none;font-weight:500}
+html.is-app #flight-search .fmain .fswap{right:18px!important;top:80px!important;width:40px!important;height:40px!important;border:1px solid #e6d6d8!important;background:#fff!important;color:#9b3a3f!important;box-shadow:0 3px 10px rgba(80,30,35,.10)!important}
+html.is-app #flight-search .fdv b,html.is-app #flight-search .fsum b{color:#2a2223}
+html.is-app #flight-search .fmain .fcell select{font-size:19px!important;color:#2a2223}
+/* special fares: one quiet scroll row */
+html.is-app #flight-search .ffare{flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;margin:0 -18px!important;padding:2px 18px 4px;scrollbar-width:none}
+html.is-app #flight-search .ffare::-webkit-scrollbar{display:none}
+html.is-app #flight-search .ffh{display:none!important}
+html.is-app #flight-search .ffare label{flex:none!important;min-width:0!important;padding:8px 14px!important;border-radius:12px!important;border:1px solid #e9dfe0!important;background:#fff!important}
+html.is-app #flight-search .ffare label b{font-size:13.5px!important;white-space:nowrap}
+html.is-app #flight-search .ffare label small{font-size:11.5px!important;white-space:nowrap;color:#9a8a8b}
+html.is-app #flight-search .ffare label:has(input:checked){border-color:#9b3a3f!important;background:#f8eeee!important}
+html.is-app #flight-search .ffare label:has(input:checked) b{color:#9b3a3f}
+html.is-app #flight-search .fform[data-kind=flight]::before{content:"Special fares · optional";grid-row:3;font:600 11px 'Jost',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#9a8a8b;margin:4px 2px -6px}
+/* more options + search */
+html.is-app #flight-search .fmore{background:none!important;border:1px dashed #e2d4d5!important;border-radius:14px!important}
+html.is-app #flight-search .fmore summary{font-size:13.5px!important;color:#6d5f60!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.is-app #flight-search .fmsearch{margin:2px 0 4px!important}
+html.is-app #flight-search .fmsearch .fgo{height:56px!important;border-radius:16px!important;font:700 17px 'Jost',sans-serif!important;letter-spacing:.3px!important;box-shadow:0 10px 22px rgba(155,58,63,.25)!important}
+html.is-app #flight-search .fnote{font-size:12px;line-height:1.5;color:#9a8a8b;text-align:center;margin-top:4px}
+}
 """
