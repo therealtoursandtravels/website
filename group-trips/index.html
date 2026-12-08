@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Host a Group Trip | The Real Tours and Travels</title>
+<meta name="description" content="Host your own group trip or join one: post where and when you want to go, our team checks it, travellers ask to join, and we book flights, trains, hotels and…">
+<link rel="canonical" href="https://www.therealtoursandtravels.com/group-trips/"><link rel="alternate" hreflang="en-IN" href="https://www.therealtoursandtravels.com/group-trips/"><link rel="alternate" hreflang="x-default" href="https://www.therealtoursandtravels.com/group-trips/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Real Tours and Travels">
+<meta property="og:title" content="Host a Group Trip | The Real Tours and Travels"><meta property="og:description" content="Host your own group trip or join one: post where and when you want to go, our team checks it, travellers ask to join, and we book flights, trains, hotels and…">
+<meta property="og:url" content="https://www.therealtoursandtravels.com/group-trips/"><meta property="og:image" content="https://www.therealtoursandtravels.com/img/h-group.jpg">
+<meta property="og:locale" content="en_IN"><meta property="og:image:alt" content="The Real Tours and Travels">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Host a Group Trip | The Real Tours and Travels"><meta name="twitter:description" content="Host your own group trip or join one: post where and when you want to go, our team checks it, travellers ask to join, and we book flights, trains, hotels and…"><meta name="twitter:image" content="https://www.therealtoursandtravels.com/img/h-group.jpg">
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">
+<meta name="theme-color" content="#ffffff">
+<script>if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('is-app');</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Real Tours">
+<script>(function(){try{var u=new URLSearchParams(location.search),d=document.documentElement;
+if(u.get('app')==='1')d.classList.add('is-app');
+var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(u.get('splash')==='1'||(app&&!sessionStorage.getItem('rtt_splash')))d.classList.add('splash-on');}catch(e){}})();</script>
+<script>
+(function(){
+ const SB="https://byvytpxqqgjschknqpms.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA",LIB="/js/supabase.js";
+ try{const rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[A-Za-z0-9]{4,12}$/.test(rf))localStorage.setItem('rtt_ref',rf.toUpperCase());}catch(_){}
+ let has=false;try{has=!!localStorage.getItem('sb-byvytpxqqgjschknqpms-auth-token');}catch(_){}
+ window.rttClient=function(){return window.__rttc||(window.__rttc=new Promise((ok,no)=>{const go=()=>ok(supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));if(window.supabase)return go();const s=document.createElement('script');s.src=LIB;s.onload=go;s.onerror=no;document.head.appendChild(s);}));};
+ if(!has&&!/[#&](access_token|type=recovery)/.test(location.hash))return;
+ const run=()=>window.rttClient().then(async c=>{const link=document.getElementById('acctLink');
+  const {data:{session}}=await c.auth.getSession();if(!session)return;
+  window.RTT_TOKEN=session.access_token;c.auth.onAuthStateChange((_e,s)=>{window.RTT_TOKEN=s?s.access_token:null;});
+  if(link){link.textContent='👤 My Account';}
+  const {data:p}=await c.from('profiles').select('full_name,phone,email').eq('id',session.user.id).maybeSingle();
+  const pr=p||{},email=pr.email||session.user.email,phone=pr.phone||'',name=pr.full_name||'';
+  window.RTT_PROFILE={name,phone,email};
+  const fill=(sel,val)=>{if(!val)return;document.querySelectorAll(sel).forEach(i=>{if(!i.value&&!i.closest('#acct'))i.value=val;});};
+  fill('input[name=full_name],input[name=name]',name);fill('input[name=phone]',phone);fill('input[name=email]',email);fill('input[name=contact]',phone||email);
+  const {data:TV}=await c.from('travellers').select('*').order('is_self',{ascending:false}).order('created_at');const TRV=TV||[];
+  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);
+  const nm=t=>[t.title,t.first_name,t.last_name].filter(Boolean).join(' ');
+  const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+  const age=d=>{if(!d)return 30;const b=new Date(d+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a;};
+  const line=(t,i)=>(i+1)+'. '+nm(t)+[t.gender,t.date_of_birth?'DOB '+fd(t.date_of_birth):'',t.nationality,t.passport_no?'Passport '+t.passport_no+(t.passport_expiry?' (exp '+fd(t.passport_expiry)+')':'')+(t.passport_issue_place?' issued '+t.passport_issue_place:''):'',t.meal_pref?'Meal: '+t.meal_pref:'',t.mobile,t.email].filter(Boolean).map(x=>' · '+x).join('');
+  let sheet=null,target=null;
+  function openSheet(f){target=f;if(!sheet){sheet=document.createElement('div');sheet.className='trv-sheet';document.body.appendChild(sheet);sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.hidden=true;});}
+   const pre=(f.dataset.trv||'').split(',');
+   sheet.innerHTML='<div class="trv-pan"><div class="trv-h"><b>Choose travellers</b><button type="button" class="trv-x" aria-label="Close">✕</button></div>'+(TRV.length?'<div class="trv-opts">'+TRV.map(t=>'<label class="trv-op"><input type="checkbox" value="'+t.id+'"'+(pre.includes(t.id)?' checked':'')+'><span><b>'+E(nm(t))+(t.is_self?' (me)':'')+'</b><small>'+E([t.gender,t.date_of_birth?'DOB '+fd(t.date_of_birth):'',t.passport_no?'Passport ••'+t.passport_no.slice(-3):''].filter(Boolean).join(' · '))+'</small></span></label>').join('')+'</div><p class="trv-n">The first traveller ticked is the main contact – name, mobile and email are filled in for you.</p><button type="button" class="btn gold trv-ok">Fill details</button>':'<p class="trv-n">No travellers saved yet.</p>')+'<a class="trv-new" href="/account/#travellers">＋ Add or edit travellers</a></div>';
+   sheet.hidden=false;sheet.querySelector('.trv-x').onclick=()=>{sheet.hidden=true;};
+   const ok=sheet.querySelector('.trv-ok');if(ok)ok.onclick=()=>{const ids=[...sheet.querySelectorAll('input:checked')].map(i=>i.value);apply(target,TRV.filter(t=>ids.includes(t.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)));sheet.hidden=true;};}
+  function setv(f,n,v){const el=f.querySelector('[name="'+n+'"]');if(el&&v!=null&&v!==''){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}}
+  function apply(f,sel){f.dataset.trv=sel.map(t=>t.id).join(',');const chip=f.querySelector('.trv-chips');if(chip)chip.innerHTML=sel.map(t=>'<span>'+E(nm(t))+'</span>').join('');if(!sel.length)return;
+   const lead=sel.find(t=>t.is_self)||sel[0];const ph=lead.mobile||phone,em=lead.email||email;
+   setv(f,'full_name',nm(lead));setv(f,'name',nm(lead));setv(f,'phone',ph);setv(f,'email',em);setv(f,'contact',ph||em);
+   const A=sel.map(t=>age(t.date_of_birth)),ad=A.filter(a=>a>=12).length,ch=A.filter(a=>a>=2&&a<12).length,inf=A.filter(a=>a<2).length;
+   if(f.querySelector('[name=adults]')&&ad){setv(f,'adults',ad);setv(f,'children',ch);setv(f,'infants',inf);}
+   setv(f,'travellers',sel.length);
+   let n=f.querySelector('[name=notes]');if(!n)return;
+   if(n.tagName==='INPUT'){const ta=document.createElement('textarea');[...n.attributes].forEach(a=>{if(a.name!=='type')ta.setAttribute(a.name,a.value);});ta.rows=4;ta.maxLength=1500;n.replaceWith(ta);n=ta;}
+   else n.maxLength=Math.max(n.maxLength||0,1500);
+   const own=n.value.split('\n— Travellers —')[0].trim();n.value=(own?own+'\n':'')+'— Travellers —\n'+sel.map(line).join('\n');}
+  document.querySelectorAll('form').forEach(f=>{if(f.closest('#acct')||f.dataset.trvb)return;const inp=f.querySelector('input[name=full_name],input[name=name]');if(!inp)return;
+   f.dataset.trvb='1';const box=document.createElement('div');box.className='trv-bar';box.innerHTML='<button type="button" class="trv-btn">👥 Fill from saved travellers</button><span class="trv-chips"></span>';
+   const anchor=inp.closest('.row')||inp.closest('label')||inp;anchor.parentNode.insertBefore(box,anchor);box.querySelector('button').onclick=()=>openSheet(f);});
+ }).catch(()=>{});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=46855ad5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "@id": "https://www.therealtoursandtravels.com/#agency", "name": "The Real Tours and Travels", "url": "https://www.therealtoursandtravels.com/", "logo": "https://www.therealtoursandtravels.com/img/logo-512.png", "image": "https://www.therealtoursandtravels.com/img/logo-512.png", "telephone": "+919843121212", "email": "info@therealtoursandtravels.com", "foundingDate": "1981", "taxID": "27AMUPK4723E1ZU", "vatID": "27AMUPK4723E1ZU", "address": {"@type": "PostalAddress", "streetAddress": "204, B10, Rachana Building, Govardhan Nagar, Lal Bahadur Shastri Marg", "addressLocality": "Mulund West, Mumbai", "addressRegion": "Maharashtra", "postalCode": "400080", "addressCountry": "IN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "areaServed": [{"@type": "Country", "name": "India"}, {"@type": "Place", "name": "Worldwide"}], "slogan": "Crafting Journeys Since 1981", "alternateName": ["Real Tours and Travels", "The Real Tours & Travels", "The Real Tours and Travels India"], "priceRange": "₹₹", "currenciesAccepted": "INR", "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Net Banking", "knowsLanguage": ["en", "hi", "gu", "mr"], "hasMap": "https://maps.google.com/maps?cid=6174258107225017089", "sameAs": ["https://www.instagram.com/therealtoursandtravels/", "https://www.facebook.com/657186054138837", "https://www.youtube.com/@therealtoursandtravels", "https://maps.google.com/maps?cid=6174258107225017089"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Domestic Holiday Packages", "url": "https://www.therealtoursandtravels.com/domestic-holiday-packages/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "International Holiday Packages", "url": "https://www.therealtoursandtravels.com/international-holiday-packages/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Passport & Visa Services", "url": "https://www.therealtoursandtravels.com/passport-visa-services/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Travel Insurance for Every Trip", "url": "https://www.therealtoursandtravels.com/travel-insurance/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Yatra Tour Packages", "url": "https://www.therealtoursandtravels.com/yatra-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Group Tours for Families, Friends & Societies", "url": "https://www.therealtoursandtravels.com/group-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wildlife Safari Tours in India and Africa", "url": "https://www.therealtoursandtravels.com/wildlife-safari-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Women-only Group Tours", "url": "https://www.therealtoursandtravels.com/women-only-group-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Adventure & Trekking Tours", "url": "https://www.therealtoursandtravels.com/adventure-trekking-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Honeymoon Packages", "url": "https://www.therealtoursandtravels.com/honeymoon-packages/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "FIT & MICE Tours – Corporate Travel and Events", "url": "https://www.therealtoursandtravels.com/fit-mice-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Airport Transfers & Outstation Cabs", "url": "https://www.therealtoursandtravels.com/airport-transfers-outstation-cabs/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Weekend Getaways", "url": "https://www.therealtoursandtravels.com/weekend-getaways/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Senior Citizen Tours – Comfortable, Slow-paced Holidays", "url": "https://www.therealtoursandtravels.com/senior-citizen-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Destination Weddings & Family Functions", "url": "https://www.therealtoursandtravels.com/destination-weddings-family-functions/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "School & College Educational Tours", "url": "https://www.therealtoursandtravels.com/school-college-educational-tours/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jain Yatra Tours with Maharaj (Pure Jain Food)", "url": "https://www.therealtoursandtravels.com/jain-yatra-tours-with-maharaj/"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.therealtoursandtravels.com/"}, {"@type": "ListItem", "position": 2, "name": "Host a Group Trip", "item": "https://www.therealtoursandtravels.com/group-trips/"}]}</script>
+<link rel="preload" as="image" href="/img/logo-512.png">
+</head><body>
+<script>(function(){var d=document.documentElement;if(!d.classList.contains('splash-on'))return;try{sessionStorage.setItem('rtt_splash','1')}catch(e){}
+var s=document.createElement('div');s.id='splash';s.setAttribute('aria-hidden','true');
+s.innerHTML='<div class="sp-stage"><svg class="sp-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="100"/></svg><div class="sp-orbit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div class="sp-logo"><img src="/img/logo-512.png" alt="" width="118" height="118"></div></div><div class="sp-txt"><p class="sp-name">The Real Tours and Travels</p><p class="sp-tag">Estd. 1981 · All your travel needs</p><div class="sp-dots"><i></i><i></i><i></i></div></div>';
+document.body.appendChild(s);d.classList.remove('splash-on');
+var t0=Date.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
+function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove()},550);}
+function later(){setTimeout(go,Math.max(0,(rm?700:2100)-(Date.now()-t0)));}
+if(document.readyState==='complete')later();else{addEventListener('load',later);setTimeout(go,5000);}
+s.addEventListener('click',go);})();</script>
+
+<header class="site"><div class="wrap hrow">
+<a class="brand" href="../"><img src="../img/logo.png" alt="The Real Tours and Travels logo – Estd. 1981" width="64" height="64"><span><b>The Real Tours and Travels</b><small>Crafting Journeys Since 1981</small></span></a>
+<a class="acct-link" id="acctLink" href="../account/">👤 Login</a>
+<div class="hact"><button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="const n=document.querySelector('nav.main');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button></div></div>
+<nav class="main" aria-label="Main"><div class="wrap navrow"><a href="../flights-hotels/#flights"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Flights</span></a><a href="../flights-hotels/#hotels"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-5h6v5"/><path d="M7 10h2M11 10h2M15 10h2M7 13h2M11 13h2M15 13h2"/></svg><span>Hotels</span></a><a href="../flights-hotels/#cruise"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0"/><path d="M4 17 3 12h18l-2 5"/><path d="M6 12V8h12v4"/><path d="M10 8V5h4v3"/></svg><span>Cruise</span></a><a href="../car-rental/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg><span>Cars</span></a><a href="../visa/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.8 10h6.4M12 6.8c-1.2 1.6-1.2 4.8 0 6.4M12 6.8c1.2 1.6 1.2 4.8 0 6.4M9 17h6"/></svg><span>Visa</span></a><a href="../passport/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 2-2.4 3.5-2.4s2.9.8 3.5 2.4M14 10h4M14 13h3"/></svg><span>Passport</span></a><a href="../insurance/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>Travel Insurance</span></a><a href="../forex/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Forex</span></a><a href="../holiday-packages/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11C9 7 5 7 3 9c3-.5 6 .5 9 2zM12 11c3-4 7-4 9-2-3-.5-6 .5-9 2zM12 11c-1-4-4-6-7-6 2 1 5 3 7 6zM12 11c1-4 4-6 7-6-2 1-5 3-7 6z"/><path d="M6 22h12"/></svg><span>Holiday Packages</span></a><a href="../customize-your-package/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Customized Packages</span></a><a href="../offers/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6.5 4 6.5 6.2 6.5 8 9 8 12 8zM12 8c2-4 5.5-4 5.5-1.8C17.5 8 15 8 12 8z"/></svg><span>Offers</span></a><a href="../jain-yatra-tours-with-maharaj/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 9l4-4 4 4M6 9h12v3H6zM7 12v8M17 12v8M10 12v8M14 12v8M4 21h16"/></svg><span>Jain Yatra</span></a><a href="../#services"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Services</span></a><a href="../contact/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Contact Us</span></a><a href="../about/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg><span>About Us</span></a></div></nav>
+<script>(function(){const n=document.querySelector('nav.main');function mark(){const p=location.pathname.replace(/index[.]html$/,''),h=location.hash;let best=null;n.querySelectorAll('a').forEach(a=>{a.classList.remove('on');const u=new URL(a.href);if(u.pathname===p&&(!u.hash||u.hash===h||(!h&&u.hash==='#flights')))best=best||a;});if(best&&!(p==='/'&&!h))best.classList.add('on');const on=n.querySelector('a.on');if(on&&on.scrollIntoView&&innerWidth<1100)on.scrollIntoView({block:'nearest',inline:'center'});}mark();addEventListener('hashchange',mark);})();</script><script>(function(){const r=document.querySelector('nav.main .navrow');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let x=0,dir=1,wait=0,last=0,stop=false;const SPEED=28,PAUSE=1400;function halt(){stop=true;}['touchstart','pointerdown','wheel','keydown'].forEach(e=>r.addEventListener(e,halt,{passive:true}));function step(t){if(stop)return;const dt=last?Math.min(t-last,100):0;last=t;const max=r.scrollWidth-r.clientWidth;if(innerWidth<1100&&max>4&&!document.hidden){if(wait>0){wait-=dt;}else{x+=dir*SPEED*dt/1000;if(x>=max){x=max;dir=-1;wait=PAUSE;}else if(x<=0){x=0;dir=1;wait=PAUSE;}r.scrollLeft=x;}}else{x=r.scrollLeft;}requestAnimationFrame(step);}setTimeout(()=>{x=r.scrollLeft;if(x>=r.scrollWidth-r.clientWidth-2)dir=-1;wait=0;requestAnimationFrame(step);},1200);})();</script>
+</header>
+<main>
+
+<section class="hero home-hero photo-hero" style="--hero:url(../img/h-group.webp)"><div class="wrap"><div>
+<div class="crumbs"><a href="../">Home</a> › Host a Group Trip</div>
+<span class="kicker">✨ New · Host a Group Trip</span>
+<h1>Trip pe jaana hai, par group nahi mil raha? Make your own.</h1>
+<p>Post your trip – where, when, how many people and your budget. Our team checks it, it goes live, and travellers ask to join your group. We then book flights or trains, hotels and sightseeing for everyone together.</p>
+<div class="btns"><a class="btn gold" href="#host">＋ Host a trip – free</a><a class="btn ghost" href="#trips">🔎 Join an open trip</a></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="gt-head"><span class="kicker">How it works</span><h2>Host your own group trip in 4 steps</h2></div>
+<div class="gt-steps">
+<div class="gt-step"><span class="n">1</span><b>Sign up free</b><p>Create your free account with Google or email – takes a few seconds.</p></div>
+<div class="gt-step"><span class="n">2</span><b>Tap “Host a trip”</b><p>On this page or in our app under “Group Trip”.</p></div>
+<div class="gt-step"><span class="n">3</span><b>Add your trip details</b><p>Destination, dates, group size, who can join, budget and a rough plan.</p></div>
+<div class="gt-step"><span class="n">4</span><b>Go live &amp; meet your group</b><p>We check your trip, it goes live, people ask to join – you choose who comes along.</p></div>
+</div>
+<div class="gt-safe"><span>🛡️ Every trip checked by our team</span><span>🔒 Phone numbers never shown publicly</span><span>✅ You approve who joins</span><span>🧳 One booking for the whole group</span><span>🏢 Since 1981, Mulund West</span></div>
+</div></section>
+
+<section class="alt" id="trips"><div class="wrap">
+<div class="gt-head"><span class="kicker">Open trips</span><h2>Join a group that's already going</h2><p class="lead">Pick a trip, tap “Request to join”, and the host gets your request.</p></div>
+<div class="gt-bar"><input type="search" id="gtQ" placeholder="Search destination, e.g. Goa, Manali, Dubai…" aria-label="Search trips"><select id="gtType" aria-label="Who can join"><option value="">Anyone can join</option><option>Women only</option><option>Families</option><option>Students</option><option>Senior citizens</option><option>Couples</option></select></div>
+<div id="gtList" class="gt-list"><div class="gt-empty">Loading open trips…</div></div>
+</div></section>
+
+<section id="host"><div class="wrap" style="max-width:860px">
+<div class="gt-head"><span class="kicker">Host a trip</span><h2>Don't wait for a plan. Make one.</h2><p class="lead">Takes about a minute. Our team checks every trip before it goes live – usually the same day.</p></div>
+<div id="gtLogin" class="gt-login" hidden><b style="font-size:19px;color:var(--wine)">Step 1: Sign up free</b><p class="meta" style="margin:0">Log in or create a free account to host a trip or ask to join one. It also keeps your details ready for bookings.</p><button type="button" class="btn gold" id="gtGoLogin">👤 Log in / Sign up free</button></div>
+<form id="gtForm" class="vform" novalidate hidden>
+<div><div class="gt-prog"><i class="on"></i><i></i><i></i></div><span class="gt-pt" id="gtPt">Step 1 of 3 · Where and when</span></div>
+<div data-s="1" class="gt-sec" style="display:grid;gap:14px">
+<label>Trip name*<input name="title" required minlength="5" maxlength="80" placeholder="e.g. New Year 2027 in Goa – friends trip"></label>
+<label>Destination*<input name="destination" required maxlength="120" placeholder="e.g. Manali, Kerala, Dubai, Thailand"></label>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Start date*<input name="start_date" type="date" required></label><label>Number of days*<input name="days" type="number" min="1" max="45" value="5" required></label></div>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Departing from<input name="departing_from" maxlength="60" value="Mumbai"></label><label>Travel by<select name="travel_by"><option>Not decided</option><option>Flight</option><option>Train</option><option>Road</option></select></label></div>
+</div>
+<div data-s="2" class="gt-sec" style="display:grid;gap:14px" hidden>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Total group size (incl. you)*<input name="group_size" type="number" min="2" max="60" value="8" required></label><label>Who can join<select name="group_type"><option>Anyone</option><option>Women only</option><option>Families</option><option>Students</option><option>Senior citizens</option><option>Couples</option></select></label></div>
+<label>Budget per person<select name="budget"><option value="">Not sure yet</option><option>Under ₹15,000</option><option>₹15,000 – ₹30,000</option><option>₹30,000 – ₹60,000</option><option>₹60,000 – ₹1 lakh</option><option>Above ₹1 lakh</option></select></label>
+<label>Rough plan <small>(optional – places, activities, the vibe)</small><textarea name="itinerary" rows="4" maxlength="2000" placeholder="e.g. Day 1 Baga beach & New Year party, Day 2 North Goa forts, Day 3 South Goa beaches…"></textarea></label>
+</div>
+<div data-s="3" class="gt-sec" style="display:grid;gap:14px" hidden>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Your name*<input name="host_name" required maxlength="60" autocomplete="name"></label><label>Your city<input name="host_city" maxlength="60" autocomplete="address-level2"></label></div>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Mobile*<input name="phone" required inputmode="tel" maxlength="15" autocomplete="tel"></label><label>Email<input name="email" type="email" maxlength="160" autocomplete="email"></label></div>
+<p class="meta" style="margin:0;font-size:13.5px">🔒 Only your first name and city are shown on the trip. Your mobile and email are seen only by our team, to help you book.</p>
+<label class="chk"><input type="checkbox" name="agree"><span>I agree that The Real Tours and Travels checks my trip before it goes live, and I'll only accept people I'm comfortable travelling with. <a href="../terms/">Terms</a></span></label>
+</div>
+<div class="gt-nav"><button type="button" class="btn outline" id="gtBack" hidden>← Back</button><button type="button" class="btn gold" id="gtNext">Continue →</button><button type="submit" class="btn gold" id="gtSubmit" hidden>🚀 Publish my trip</button></div>
+<p class="vmsg" role="status" aria-live="polite"></p>
+</form>
+<div id="gtDone" class="gt-done" hidden><div class="ok">✅</div><h3 style="margin:6px 0;color:var(--wine)">Trip submitted!</h3><p>Our team will check it and make it live – usually the same day. We may call you to confirm a few details. Once it's live you'll see join requests below under <b>My group trips</b>.</p><div class="btns" style="justify-content:center"><a class="btn outline" href="#mine">See my trips</a><button type="button" class="btn gold" id="gtAnother">＋ Host another trip</button></div></div>
+</div></section>
+
+<section class="alt" id="mine" hidden><div class="wrap" style="max-width:860px">
+<div class="gt-head"><span class="kicker">My account</span><h2>My group trips</h2></div>
+<div id="gtMine" class="gt-mine"></div>
+<h3 style="margin:26px 0 10px;color:var(--wine)">Trips I asked to join</h3><div id="gtMyReq" class="gt-mine"></div>
+</div></section>
+
+<section><div class="wrap two"><div><h2>Why host with us?</h2><ul class="ticks"><li>Real travel agency since 1981 – not just an app</li><li>We check every trip before it goes live</li><li>Group rates on flights, trains, hotels and buses</li><li>One coordinator and one plan for the whole group</li><li>Jain and vegetarian food, senior-friendly pace on request</li></ul></div>
+<div><h2>Travel safe</h2><p>Only first names and cities are public. Chat and plan through our team, meet your group before the trip if you can, and tell your family your plans. Questions? Call or WhatsApp <a href="tel:+919843121212">+91 98431 21212</a>.</p><p><a class="btn red" href="#host">＋ Host a trip</a></p></div></div></section>
+<section class="band"><div class="wrap"><span class="kicker">Since 1981</span><h2>Plan your next holiday with us</h2><p>Tell us where you want to go – we'll handle the rest. No obligation.</p>
+<div class="btns" style="justify-content:center"><a class="btn gold" href="https://wa.me/919843121212?text=Hi%20The%20Real%20Tours%20and%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a><a class="btn ghost" href="tel:+919843121212">📞 Call now</a></div></div></section>
+
+<div class="gt-sheet" id="gtSheet" hidden><div class="gt-pan">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:18px;color:var(--wine)" id="gtSheetT">Request to join</b><button type="button" class="trv-x" id="gtSheetX" aria-label="Close">✕</button></div>
+<p class="meta" id="gtSheetD" style="margin:4px 0 12px"></p>
+<form id="gtJoin" class="vform anoborder" novalidate>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Your name*<input name="name" required maxlength="60" autocomplete="name"></label><label>City<input name="city" maxlength="60"></label></div>
+<div class="row" style="grid-template-columns:1fr 1fr"><label>Mobile*<input name="phone" required inputmode="tel" maxlength="15" autocomplete="tel"></label><label>People joining (incl. you)<input name="travellers" type="number" min="1" max="10" value="1"></label></div>
+<label>Message to the host <small>(optional)</small><textarea name="message" rows="3" maxlength="500" placeholder="Say hi – a little about you and why this trip"></textarea></label>
+<p class="meta" style="margin:0;font-size:13.5px">🔒 The host sees only your first name, city and message. Your mobile is seen only by our team.</p>
+<button class="btn gold" type="submit">Send join request</button><p class="vmsg" role="status" aria-live="polite"></p>
+</form></div></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const msg=(f,t,cls)=>{const m=f.querySelector('.vmsg');m.className='vmsg'+(cls?' '+cls:'');m.textContent=t;};
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const notify=(s,t,r)=>{try{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:s,message:t,_replyto:r||'',_template:'table',_captcha:'false'})}).catch(()=>{});}catch(_){}};
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const F=$('#gtForm');F.start_date.min=today;
+let TRIPS=[],SESSION=null,C=null,joinTrip=null;
+const want=new URLSearchParams(location.search).get('trip');
+function card(t){
+ const left=Math.max(t.group_size-t.joined,0),pct=Math.min(100,Math.round(t.joined/t.group_size*100));
+ const end=new Date(new Date(t.start_date+'T00:00').getTime()+(t.days-1)*864e5);
+ return '<article class="gt-card'+(t.id===want?' hl':'')+'" id="trip-'+t.id+'"><div class="gt-dest">📍 '+E(t.destination)+'</div><h3>'+E(t.title)+'</h3>'
+ +'<div class="gt-meta"><span>📅 '+fd(t.start_date)+(t.days>1?' – '+end.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'')+'</span><span>🕒 '+t.days+' day'+(t.days>1?'s':'')+'</span><span>👥 '+E(t.group_type)+'</span>'+(t.budget?'<span>💰 '+E(t.budget)+'</span>':'')+(t.travel_by&&t.travel_by!=='Not decided'?'<span>'+(t.travel_by==='Flight'?'✈️':t.travel_by==='Train'?'🚆':'🚌')+' '+E(t.travel_by)+'</span>':'')+(t.departing_from?'<span>From '+E(t.departing_from)+'</span>':'')+'</div>'
+ +(t.itinerary?'<div class="gt-it">'+E(t.itinerary)+'</div>':'')
+ +'<div class="gt-spt"><span>'+t.joined+' of '+t.group_size+' in the group</span><b>'+(left?left+' spot'+(left>1?'s':'')+' left':'Group full')+'</b></div><div class="gt-spots"><i style="width:'+pct+'%"></i></div>'
+ +'<div class="gt-host"><span class="gt-av">'+E((t.host_name||'?')[0].toUpperCase())+'</span><span>Hosted by <b>'+E(t.host_name)+'</b>'+(t.host_city?' · '+E(t.host_city):'')+'</span></div>'
+ +'<div class="btns">'+(left?'<button type="button" class="btn gold" data-join="'+t.id+'">🙋 Request to join</button>':'')+'<a class="btn outline" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Join this group trip: '+t.title+' ('+t.destination+', '+fd(t.start_date)+') – https://www.therealtoursandtravels.com/group-trips/?trip='+t.id)+'">↗ Share</a></div></article>';
+}
+function render(){
+ const q=$('#gtQ').value.trim().toLowerCase(),ty=$('#gtType').value;
+ const L=TRIPS.filter(t=>(!ty||t.group_type===ty)&&(!q||(t.destination+' '+t.title+' '+(t.itinerary||'')).toLowerCase().includes(q)));
+ $('#gtList').innerHTML=L.length?L.map(card).join(''):'<div class="gt-empty" style="grid-column:1/-1">'+(TRIPS.length?'No trips match your search.':'No open trips right now – <b>be the first to host one!</b>')+'<br><a class="btn gold" href="#host" style="margin-top:12px">＋ Host a trip</a></div>';
+ if(want){const el=document.getElementById('trip-'+want);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),200);}
+}
+$('#gtQ').addEventListener('input',render);$('#gtType').addEventListener('change',render);
+function goLogin(){try{localStorage.setItem('rtt_next',location.pathname+location.search+'#host');}catch(_){}location.href='../account/#signup';}
+$('#gtGoLogin').onclick=goLogin;
+// Host form: 3 short steps
+let step=1;const PT=['Where and when','Your group','Your details'];
+function show(){F.querySelectorAll('.gt-sec').forEach(s=>s.hidden=+s.dataset.s!==step);F.querySelectorAll('.gt-prog i').forEach((i,k)=>i.classList.toggle('on',k<step));$('#gtPt').textContent='Step '+step+' of 3 · '+PT[step-1];$('#gtBack').hidden=step===1;$('#gtNext').hidden=step===3;$('#gtSubmit').hidden=step!==3;msg(F,'');}
+function check(s){
+ if(s===1){if(F.title.value.trim().length<5)return 'Please give your trip a name (at least 5 letters).';if(F.destination.value.trim().length<2)return 'Please enter the destination.';if(!F.start_date.value||F.start_date.value<today)return 'Please choose a start date from today onwards.';const d=+F.days.value;if(!(d>=1&&d<=45))return 'Number of days should be between 1 and 45.';}
+ if(s===2){const g=+F.group_size.value;if(!(g>=2&&g<=60))return 'Group size should be between 2 and 60.';}
+ if(s===3){if(F.host_name.value.trim().length<2)return 'Please enter your name.';const ph=F.phone.value.replace(/[^0-9]/g,'');if(ph.length<10||ph.length>13)return 'Please enter a valid 10-digit mobile number.';if(F.email.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email.value.trim()))return 'Please enter a valid email.';if(!F.agree.checked)return 'Please tick the box to agree.';}
+ return '';
+}
+$('#gtNext').onclick=()=>{const e=check(step);if(e)return msg(F,e,'err');step++;show();F.scrollIntoView({behavior:'smooth',block:'start'});};
+$('#gtBack').onclick=()=>{step--;show();};
+$('#gtAnother').onclick=()=>{F.reset();F.departing_from.value='Mumbai';prefill();step=1;show();F.hidden=false;$('#gtDone').hidden=true;};
+function prefill(){const p=window.RTT_PROFILE||{};if(p.name&&!F.host_name.value)F.host_name.value=p.name;if(p.phone&&!F.phone.value)F.phone.value=p.phone;if(SESSION&&!F.email.value)F.email.value=p.email||SESSION.user.email||'';const J=$('#gtJoin');if(p.name&&!J.name.value)J.name.value=p.name;if(p.phone&&!J.phone.value)J.phone.value=p.phone;}
+F.addEventListener('submit',async e=>{e.preventDefault();for(const s of [1,2,3]){const er=check(s);if(er){step=s;show();return msg(F,er,'err');}}
+ const b=$('#gtSubmit');b.disabled=true;msg(F,'Publishing…');
+ const row={title:F.title.value.trim(),destination:F.destination.value.trim(),start_date:F.start_date.value,days:+F.days.value,departing_from:F.departing_from.value.trim()||null,travel_by:F.travel_by.value,group_size:+F.group_size.value,group_type:F.group_type.value,budget:F.budget.value||null,itinerary:F.itinerary.value.trim()||null,host_name:F.host_name.value.trim(),host_city:F.host_city.value.trim()||null,phone:F.phone.value.replace(/[^0-9+]/g,''),email:F.email.value.trim()||null};
+ const {data,error}=await C.from('group_trips').insert(row).select('id').maybeSingle();b.disabled=false;
+ if(error){msg(F,/3 open/.test(error.message)?error.message:'Could not publish – please check the details and try again, or WhatsApp us.','err');return;}
+ notify('New group trip to check – '+row.title,'A customer wants to host a group trip. Approve or reject it in Office admin → Group trips.\n\nTrip: '+row.title+'\nDestination: '+row.destination+'\nStart: '+row.start_date+' · '+row.days+' days\nGroup size: '+row.group_size+' · '+row.group_type+'\nBudget: '+(row.budget||'-')+'\nHost: '+row.host_name+' ('+(row.host_city||'')+')\nMobile: '+row.phone+'\nEmail: '+(row.email||'')+'\n\nPlan: '+(row.itinerary||'-'),row.email);
+ F.hidden=true;$('#gtDone').hidden=false;$('#gtDone').scrollIntoView({behavior:'smooth',block:'center'});loadMine();});
+// Join request
+const S=$('#gtSheet'),J=$('#gtJoin');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;const t=TRIPS.find(x=>x.id===b.dataset.join);if(!t)return;
+ if(!SESSION){try{localStorage.setItem('rtt_next',location.pathname+'?trip='+t.id);}catch(_){}location.href='../account/#signup';return;}
+ joinTrip=t;$('#gtSheetT').textContent='Join: '+t.title;$('#gtSheetD').textContent='📍 '+t.destination+' · '+fd(t.start_date)+' · hosted by '+t.host_name;J.travellers.max=Math.max(1,Math.min(10,t.group_size-t.joined));msg(J,'');prefill();S.hidden=false;});
+$('#gtSheetX').onclick=()=>S.hidden=true;S.addEventListener('click',e=>{if(e.target===S)S.hidden=true;});
+J.addEventListener('submit',async e=>{e.preventDefault();const ph=J.phone.value.replace(/[^0-9]/g,'');
+ if(J.name.value.trim().length<2)return msg(J,'Please enter your name.','err');if(ph.length<10||ph.length>13)return msg(J,'Please enter a valid 10-digit mobile number.','err');
+ const row={trip_id:joinTrip.id,name:J.name.value.trim(),city:J.city.value.trim()||null,phone:J.phone.value.replace(/[^0-9+]/g,''),email:(SESSION&&SESSION.user.email)||null,travellers:Math.max(1,+J.travellers.value||1),message:J.message.value.trim()||null};
+ msg(J,'Sending…');const {error}=await C.from('group_trip_requests').insert(row);
+ if(error){msg(J,/duplicate|unique/i.test(error.message)?'You have already asked to join this trip – see “Trips I asked to join” below.':'Could not send – please try again, or WhatsApp us.','err');return;}
+ notify('Join request – '+joinTrip.title,'Someone wants to join a hosted group trip.\n\nTrip: '+joinTrip.title+' ('+joinTrip.destination+', '+joinTrip.start_date+')\nName: '+row.name+'\nCity: '+(row.city||'')+'\nMobile: '+row.phone+'\nEmail: '+(row.email||'')+'\nPeople: '+row.travellers+'\nMessage: '+(row.message||'-'),row.email);
+ msg(J,'✅ Request sent! The host will see it, and we\'ll WhatsApp you once you are in.','ok');J.message.value='';loadMine();setTimeout(()=>S.hidden=true,2200);});
+// My trips & requests
+const STL={pending:'Waiting for our check',approved:'Live',rejected:'Not approved',closed:'Closed',accepted:'Accepted 🎉',declined:'Declined',withdrawn:'Withdrawn'};
+async function loadMine(){if(!SESSION)return;$('#mine').hidden=false;
+ const [{data:T},{data:R},{data:M}]=await Promise.all([C.from('group_trips').select('*').order('created_at',{ascending:false}),C.rpc('my_group_trip_requests'),C.from('group_trip_requests').select('id,trip_id,travellers,status,created_at').order('created_at',{ascending:false})]);
+ const RQ=R||[];
+ $('#gtMine').innerHTML=(T&&T.length)?T.map(t=>{const rs=RQ.filter(r=>r.trip_id===t.id);return '<div class="gt-mt"><h4>'+E(t.title)+'</h4><span class="gt-st '+t.status+'">'+STL[t.status]+'</span> <small class="meta">📍 '+E(t.destination)+' · '+fd(t.start_date)+' · '+t.group_size+' people</small>'
+  +(t.status==='approved'?'<div style="margin-top:8px"><a class="btn outline" style="padding:6px 12px;font-size:13.5px" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('I am hosting a group trip – '+t.title+' ('+t.destination+', '+fd(t.start_date)+'). Join here: https://www.therealtoursandtravels.com/group-trips/?trip='+t.id)+'">↗ Share on WhatsApp</a></div>':'')
+  +(rs.length?rs.map(r=>'<div class="gt-rq"><div><b>'+E(r.name)+'</b>'+(r.city?' · '+E(r.city):'')+' · '+r.travellers+' '+(r.travellers>1?'people':'person')+(r.message?'<small>“'+E(r.message)+'”</small>':'')+'<small><span class="gt-st '+r.status+'">'+STL[r.status]+'</span></small></div>'+(r.status==='pending'?'<div style="display:flex;gap:6px"><button type="button" class="btn gold" data-acc="'+r.id+'">Accept</button><button type="button" class="btn outline" data-dec="'+r.id+'">Decline</button></div>':'')+'</div>').join(''):(t.status==='approved'?'<div class="gt-rq"><small>No join requests yet – share your trip to fill the group faster.</small></div>':''))
+  +(['pending','approved'].includes(t.status)?'<div style="margin-top:10px"><button type="button" class="linkbtn" data-close="'+t.id+'">Close this trip</button></div>':'')+'</div>';}).join(''):'<div class="gt-empty">You haven\'t hosted a trip yet. <a href="#host">Host one now →</a></div>';
+ const MM=M||[];let names={};TRIPS.forEach(t=>names[t.id]=t);
+ $('#gtMyReq').innerHTML=MM.length?MM.map(r=>{const t=names[r.trip_id];return '<div class="gt-mt"><h4>'+(t?E(t.title):'Group trip')+'</h4><span class="gt-st '+r.status+'">'+STL[r.status]+'</span> '+(t?'<small class="meta">📍 '+E(t.destination)+' · '+fd(t.start_date)+'</small>':'')+(['pending','accepted'].includes(r.status)?'<div style="margin-top:8px"><button type="button" class="linkbtn" data-wd="'+r.id+'">Withdraw my request</button></div>':'')+'</div>';}).join(''):'<div class="gt-empty">No requests yet. <a href="#trips">Browse open trips →</a></div>';
+}
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-acc],[data-dec]');if(a){a.disabled=true;const {error}=await C.rpc('respond_group_trip_request',{p_id:a.dataset.acc||a.dataset.dec,p_accept:!!a.dataset.acc});if(error)alert(error.message);else if(a.dataset.acc)notify('Host accepted a join request','A host accepted a join request. Please create the WhatsApp group and start the booking. See Office admin → Group trips.');loadMine();loadTrips();return;}
+ const c=e.target.closest('[data-close]');if(c&&c.closest('.gt-mt')){if(!c.dataset.sure){c.dataset.sure=1;c.textContent='Tap again to close this trip';return;}await C.rpc('close_group_trip',{p_id:c.dataset.close});loadMine();loadTrips();return;}
+ const w=e.target.closest('[data-wd]');if(w){if(!w.dataset.sure){w.dataset.sure=1;w.textContent='Tap again to withdraw';return;}await C.rpc('withdraw_group_trip_request',{p_id:w.dataset.wd});loadMine();}
+});
+async function loadTrips(){const {data,error}=await C.rpc('list_group_trips');if(error){$('#gtList').innerHTML='<div class="gt-empty" style="grid-column:1/-1">Could not load trips right now. Please refresh, or WhatsApp us on <a href="https://wa.me/919843121212?text=Hi%20The%20Real%20Tours%20and%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip" target="_blank" rel="noopener">+91 98431 21212</a>.</div>';return;}TRIPS=data||[];render();}
+window.rttClient().then(async c=>{C=c;const {data:{session}}=await c.auth.getSession();SESSION=session;
+ loadTrips();
+ if(session){F.hidden=false;$('#gtLogin').hidden=true;let n=0;const iv=setInterval(()=>{prefill();if(window.RTT_PROFILE||++n>20)clearInterval(iv);},250);loadMine();}else{$('#gtLogin').hidden=false;}
+ show();
+}).catch(()=>{$('#gtList').innerHTML='<div class="gt-empty" style="grid-column:1/-1">Could not load trips. Please check your internet connection and refresh.</div>';$('#gtLogin').hidden=false;});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<div><a class="brand" href="../" ><span><b>The Real Tours and Travels</b><small>Crafting Journeys Since 1981</small></span></a>
+<p>Trusted travel agency since 1981 for family holidays, international tours, visas, yatras and Jain tours.</p>
+<p>204, B10, Rachana Building<br>Govardhan Nagar, Lal Bahadur Shastri Marg<br>Mulund West, Mumbai 400080<br><span class="gst">GSTIN: 27AMUPK4723E1ZU</span></p>
+<ul class="fsoc">
+<li><a href="tel:+919843121212" aria-label="Call +91 98431 21212"><span class="fic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+91 98431 21212</a></li>
+<li><a href="mailto:info@therealtoursandtravels.com" aria-label="Email info@therealtoursandtravels.com"><span class="fic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>info@therealtoursandtravels.com</a></li></ul>
+<p class="fsoh">Our profiles in social media</p>
+<div class="fsq"><a href="https://www.facebook.com/657186054138837" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/></svg></a><a href="https://www.instagram.com/therealtoursandtravels/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/919843121212" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></a><a href="https://www.youtube.com/@therealtoursandtravels" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a></div></div>
+<div><h4>Our Services</h4><ul><li><a href="../domestic-holiday-packages/">Domestic Holidays</a></li><li><a href="../international-holiday-packages/">International Holidays</a></li><li><a href="../passport-visa-services/">Passport & Visa</a></li><li><a href="../travel-insurance/">Travel Insurance</a></li><li><a href="../yatra-tours/">Yatra Tours</a></li><li><a href="../group-tours/">Group Tours</a></li><li><a href="../wildlife-safari-tours/">Wildlife Safaris</a></li><li><a href="../women-only-group-tours/">Women-only Tours</a></li><li><a href="../adventure-trekking-tours/">Adventure & Trekking</a></li><li><a href="../honeymoon-packages/">Honeymoon</a></li><li><a href="../fit-mice-tours/">FIT & MICE</a></li><li><a href="../airport-transfers-outstation-cabs/">Airport Transfers & Cabs</a></li><li><a href="../weekend-getaways/">Weekend Getaways</a></li><li><a href="../senior-citizen-tours/">Senior Citizen Tours</a></li><li><a href="../destination-weddings-family-functions/">Destination Weddings</a></li><li><a href="../school-college-educational-tours/">Educational Tours</a></li><li><a href="../jain-yatra-tours-with-maharaj/">Jain Yatra with Maharaj</a></li><li><a href="../customize-your-package/">Customized Packages</a></li></ul></div>
+<div><h4>Visit Us</h4><ul><li><a href="https://maps.google.com/maps?cid=6174258107225017089" target="_blank" rel="noopener">Get directions on Google Maps</a></li><li><a href="https://search.google.com/local/writereview?placeid=ChIJn8v1TlS45zsRAQu5MAlfr1U" target="_blank" rel="noopener">⭐ Review us on Google</a></li><li><a href="../flights-hotels/">✈️ Flights, hotels &amp; cruise</a></li><li><a href="../customize-your-package/">✨ Customized Packages</a></li><li><a href="../group-trips/">🧑‍🤝‍🧑 Host a Group Trip</a></li><li><a href="../visa/">Visa documents &amp; upload</a></li><li><a href="../passport/">Passport services</a></li><li><a href="../insurance/">Travel insurance quote</a></li><li><a href="../forex/">Forex card &amp; currency</a></li><li><a href="../car-rental/">🚗 Car rental – India &amp; abroad</a></li><li><a href="../blog/">Travel guides &amp; tips</a></li><li><a href="../account/">👤 My account / Login</a></li><li><a href="../about/">About us</a></li><li><a href="../contact/">Contact us</a></li></ul>
+</div>
+ </div><div class="topbar"><div class="wrap"><span>📍 Serving travellers across India &amp; abroad</span><span><a href="tel:+919843121212">📞 +91 98431 21212</a> · <a href="mailto:info@therealtoursandtravels.com">✉️ info@therealtoursandtravels.com</a></span></div></div><div class="copy">© 2026 The Real Tours and Travels · GSTIN 27AMUPK4723E1ZU · All rights reserved.<br><a href="../terms/">Terms &amp; Conditions</a> · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a></div></footer>
+<a class="float-wa" href="https://wa.me/919843121212?text=Hi%20The%20Real%20Tours%20and%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<script>(function(){const w=document.querySelector('.float-wa');if(!w)return;let q=0;
+function chk(){q=0;w.style.pointerEvents='none';const r=w.getBoundingClientRect(),m=r.left+r.width/2,c=r.top+r.height/2;
+const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top+r.height*fy])).some(([x,y])=>{const e=document.elementFromPoint(x,y);return e&&e!==w&&e.closest('a,button,input,select,textarea,label,summary');});
+w.style.pointerEvents='';w.classList.toggle('tuck',hit);} /* hide the WhatsApp bubble while it would cover a button or form field */
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(chk);},{passive:true});addEventListener('resize',chk);addEventListener('load',chk);chk();})();</script>
+<div class="jpop" id="jpop" role="dialog" aria-modal="false" aria-labelledby="jpopT" hidden>
+<button type="button" class="jpx" aria-label="Close">✕</button>
+<img src="../img/jain.webp" alt="Jain tirth yatra" width="320" height="180" loading="lazy">
+<div class="jpb"><span class="kicker">🙏 Jain Yatra with Maharaj</span><b id="jpopT">Tirth yatras with pure Jain food cooked fresh every day</b>
+<p>Palitana, Sammed Shikharji, Girnar and more – senior-friendly pacing, chovihar timings respected.</p>
+<div class="btns"><a class="btn gold" href="../jain-yatra-tours-with-maharaj/">Explore Jain Yatras</a><a class="btn outline" href="../jain-yatra-tours-with-maharaj/#upcoming">Upcoming group yatras</a></div></div></div>
+<nav class="appbar" aria-label="App">
+<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M3 11 12 4l9 7'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg>Home</a><a href="/flights-hotels/#flights"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/></svg>Book</a><a class="ab-plan" href="/customize-your-package/"><b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z'/><path d='M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'/></svg></b>Plan Trip</a><a href="https://wa.me/919843121212" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z'/><path d='M8.5 9.5c.3 2.6 2.4 4.7 5 5l1.2-1.3 2 .9-.4 1.6c-3.8.4-8.6-4.3-8.2-8.2l1.6-.4.9 2z'/></svg>Chat</a><a href="/account/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='8' r='4'/><path d='M4 21c.8-4 4-6 8-6s7.2 2 8 6'/></svg>Account</a></nav>
+<button type="button" class="app-install" id="appInstall" hidden>📲 Install app</button>
+<div class="ios-tip" id="iosTip" hidden role="dialog" aria-label="Install on iPhone"><button type="button" class="ios-x" aria-label="Close">✕</button>
+<b>Install The Real Tours and Travels app</b><ol class="ios-steps" id="iosSteps"><li>Tap <b>•••</b> at the bottom-right of Safari, then tap <span class="ios-share">⬆︎</span> <b>Share</b>. (Older iPhones: tap the <span class="ios-share">⬆︎</span> Share button in the bottom bar.)</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Keep <b>Open as Web App</b> switched on if you see it, then tap <b>Add</b>.</li></ol><p class="ios-inapp" id="iosInapp" hidden>You are inside the Instagram / Facebook / WhatsApp browser. Tap <b>•••</b> and choose <b>Open in Safari</b> (or Open in browser) first, then follow the steps.</p></div>
+<div class="ios-arrow" id="iosArrow" hidden aria-hidden="true">⬇</div>
+<script>
+(function(){
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+ const btn=document.getElementById('appInstall'),tip=document.getElementById('iosTip');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone){document.documentElement.classList.add('is-app');
+  if(location.pathname!=='/'){const r=document.querySelector('header.site .hrow');if(r){const k=document.createElement('button');k.type='button';k.className='app-back';k.setAttribute('aria-label','Back');k.textContent='‹';k.onclick=()=>{if(history.length>1&&document.referrer.indexOf(location.host)>-1)history.back();else location.href='/';};r.prepend(k);}}
+  const here=location.pathname;document.querySelectorAll('.appbar a').forEach(a=>{const h=new URL(a.href,location).pathname;if(h===here||(h!=='/'&&here.startsWith(h)))a.classList.add('on');});return;}
+ let dismissed=false;try{dismissed=localStorage.getItem('rtt_app_x')==='1';}catch(_){}
+ let ev=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hidden=false;});
+ btn.addEventListener('click',async e=>{e.stopPropagation();if(ev){ev.prompt();await ev.userChoice;ev=null;btn.hidden=true;}else{tip.hidden=!tip.hidden;btn.classList.toggle('open',!tip.hidden);const ar=document.getElementById('iosArrow');if(ar&&ios&&!inapp)ar.hidden=tip.hidden;}});
+ document.addEventListener('click',e=>{if(!tip.hidden&&!tip.contains(e.target)&&e.target!==btn){tip.hidden=true;btn.classList.remove('open');const ar=document.getElementById('iosArrow');if(ar)ar.hidden=true;}});
+ const ua=navigator.userAgent;
+ const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const inapp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat/i.test(ua);
+ const iv=+((ua.match(/Version\/(\d+)/)||[])[1]||0);if(ios&&iv&&iv<26)document.getElementById('iosArrow').classList.add('mid');
+ if(ios){btn.hidden=false;document.getElementById('iosInapp').hidden=!inapp;
+  if(/crios|edgios|fxios/i.test(ua))document.getElementById('iosSteps').firstElementChild.innerHTML='Tap the <span class="ios-share">⬆︎</span> <b>Share</b> button at the top-right, next to the address bar.';}
+ tip.querySelector('.ios-x').addEventListener('click',()=>{tip.hidden=true;document.getElementById('iosArrow').hidden=true;btn.hidden=true;try{localStorage.setItem('rtt_app_x',String(Date.now()));}catch(_){}});
+ // a dismissed button comes back after 7 days
+ try{const t=+localStorage.getItem('rtt_app_x');dismissed=t>1&&Date.now()-t<7*864e5;}catch(_){}
+ if(dismissed&&ios)btn.hidden=true;
+ addEventListener('appinstalled',()=>{btn.hidden=true;});
+})();
+</script>
+
+<script>
+(function(){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // 3D scroll reveal
+ const sel='.card,.review,.gtile,.yexp>div,.head,.ticks li,.iday,.vpanel:not([hidden]),.sform,.fbar,.trust>div,.yd,.ynone';
+ const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.jpop,.vpanel,.vtabs'));
+ if(!reduce&&'IntersectionObserver' in window){
+  els.forEach((e,i)=>{e.classList.add('rv3');e.style.setProperty('--d',(i%4)*70+'ms');});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(e=>io.observe(e));
+  // gentle hero parallax
+  const hero=document.querySelector('.hero');
+  if(hero){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=Math.min(scrollY,700);hero.style.setProperty('--py',(y*0.25)+'px');hero.style.setProperty('--ps',(1+y/4000));});},{passive:true});}
+  // 3D tilt on gallery tiles and cards (pointer devices only)
+  if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.gtile,.card').forEach(t=>{
+   t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--rx',(-y*7)+'deg');t.style.setProperty('--ry',(x*9)+'deg');t.classList.add('tilt');});
+   t.addEventListener('pointerleave',()=>{t.classList.remove('tilt');t.style.removeProperty('--rx');t.style.removeProperty('--ry');});});}
+ }
+ // reviews carousel: auto-rotates, pauses on hover/touch
+ document.querySelectorAll('[data-rcar]').forEach(c=>{const tr=c.querySelector('.rtrack');if(!tr)return;
+  const step=d=>{const card=tr.querySelector('.review');const w=card?card.getBoundingClientRect().width+18:300;const end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;
+   if(d>0&&end)tr.scrollTo({left:0,behavior:reduce?'auto':'smooth'});else if(d<0&&tr.scrollLeft<8)tr.scrollTo({left:tr.scrollWidth,behavior:reduce?'auto':'smooth'});else tr.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'});};
+  c.querySelector('.rnext').onclick=()=>step(1);c.querySelector('.rprev').onclick=()=>step(-1);
+  let pause=false;['pointerenter','touchstart','focusin'].forEach(ev=>c.addEventListener(ev,()=>pause=true,{passive:true}));['pointerleave','focusout'].forEach(ev=>c.addEventListener(ev,()=>pause=false));
+  if(!reduce)setInterval(()=>{if(!pause&&!document.hidden)step(1);},5500);});
+ // Jain Yatra pop-up: once per visit, after 8 s or half-way down the page
+ const jp=document.getElementById('jpop');
+ if(jp&&!/jain-yatra|^\/(visa|passport)\//.test(location.pathname)&&!document.documentElement.classList.contains('is-app')){
+  let seen=false;try{seen=sessionStorage.getItem('rtt_jpop')==='1';}catch(_){}
+  if(!seen){let shown=false;const show=()=>{if(shown)return;shown=true;jp.hidden=false;requestAnimationFrame(()=>jp.classList.add('on'));try{sessionStorage.setItem('rtt_jpop','1');}catch(_){}};
+   const close=()=>{jp.classList.remove('on');setTimeout(()=>jp.hidden=true,300);};
+   setTimeout(show,8000);addEventListener('scroll',()=>{if(scrollY>document.body.scrollHeight*0.45)show();},{passive:true});
+   jp.querySelector('.jpx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!jp.hidden)close();});}
+ }
+})();
+</script>
+</body></html>

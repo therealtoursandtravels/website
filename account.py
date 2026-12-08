@@ -101,7 +101,7 @@ def account_page(PHONE, PHONE_RAW, EMAIL, WA, seal, cta_band):
 <div id="a_in" hidden>
 <div class="acct-top"><div><h1 style="margin:0;font-size:clamp(28px,4vw,38px);color:var(--wine)">Hello, <span id="a_name">traveller</span> 👋</h1><p class="meta" id="a_email"></p></div>
 <button class="btn ghost" type="button" id="logout">Log out</button></div>
-<div class="acct-quick"><a href="../flights-hotels/#flights">✈️ Flights</a><a href="../flights-hotels/#hotels">🏨 Hotels</a><a href="../flights-hotels/#cruise">🛳️ Cruise</a><a href="../visa/">🛂 Visa</a><a href="../passport/">📘 Passport</a><a href="../insurance/">🛡️ Insurance</a><a href="../customize-your-package/">✨ Packages</a></div>
+<div class="acct-quick"><a href="../flights-hotels/#flights">✈️ Flights</a><a href="../flights-hotels/#hotels">🏨 Hotels</a><a href="../flights-hotels/#cruise">🛳️ Cruise</a><a href="../visa/">🛂 Visa</a><a href="../passport/">📘 Passport</a><a href="../insurance/">🛡️ Insurance</a><a href="../customize-your-package/">✨ Packages</a><a href="../group-trips/#mine">🧑‍🤝‍🧑 My group trips</a></div>
 <div class="acct-grid">
 <form id="f_profile" class="vform acct-card" novalidate><h2 style="margin:0">My details</h2>
 <p class="meta" style="margin:0">Saved details are filled in automatically when you book.</p>
@@ -157,6 +157,8 @@ window.rttClient().then(async c=>{{
   if(recovering&&session){{show('#a_out',false);show('#a_in',false);show('#f_reset',true);return;}}
   show('#f_reset',false);
   if(!session){{show('#a_out',true);show('#a_in',false);return;}}
+  let nx=null;try{{nx=localStorage.getItem('rtt_next');localStorage.removeItem('rtt_next');}}catch(_){{}}
+  if(nx&&/^\\/[^\\/]/.test(nx)){{location.replace(nx);return;}}
   show('#a_out',false);show('#a_in',true);
   const u=session.user;$('#a_email').textContent=u.email;
   let {{data:p}}=await c.from('profiles').select('*').eq('id',u.id).maybeSingle();
