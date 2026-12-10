@@ -166,7 +166,7 @@ def html(root=""):
 <input id="ahQ" type="search" autocomplete="off" placeholder="Try “Dubai”, “visa”, “Jain yatra”…" aria-label="Search"><ul id="ahList" hidden></ul></form></div>
 <div class="ah-sec"><h3>How can we help?</h3></div>
 <div class="ah-stamps">{stamps}</div>
-<a class="ah-gt" href="{root}group-trips/"><span class="ah-gt-e">🧑‍🤝‍🧑</span><span><em>New</em><b>Host a Group Trip</b><small>Trip pe jaana hai, par group nahi mil raha? Make your own.</small></span><i>›</i></a>
+<a class="ah-gt" href="{root}group-trips/"><span class="ah-gt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="16.8" cy="9" r="2.5"/><path d="M16.2 13.9c2.7.2 4.8 2.2 4.8 5"/></svg></span><span class="ah-gt-t"><em>New</em><b>Host a Group Trip</b><small>Trip pe jaana hai, par group nahi mil raha? Make your own.</small></span><span class="ah-gt-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
 <div class="ah-trust"><div><b>Your travel partner since 1981</b><small>★ {rating} on Google · 24×7 support · Jain food tours with Maharaj</small></div></div>
 <div class="ah-sec"><h3>This season</h3><a href="{root}offers/">All offers ›</a></div>
 <div class="ah-prog" id="ahProg"></div>

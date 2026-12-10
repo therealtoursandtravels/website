@@ -205,7 +205,10 @@ window.rttClient().then(async c=>{{C=c;const {{data:{{session}}}}=await c.auth.g
 </script>"""
 
 GT_CSS += """
-.ah-gt{display:flex;align-items:center;gap:12px;margin:14px 16px 4px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#9d0b22,#c8102e 60%,#d9862c);box-shadow:0 10px 24px rgba(157,11,34,.25)}
-.ah-gt-e{font-size:30px;line-height:1}.ah-gt span{display:grid;gap:2px;flex:1}.ah-gt em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:#fff;color:#9d0b22;border-radius:99px;padding:1px 8px;justify-self:start}
-.ah-gt b{font-size:17px}.ah-gt small{font-size:13px;opacity:.92}.ah-gt i{font-style:normal;font-size:26px;opacity:.9}
+.ah-gt{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 14px 14px 12px;border-radius:16px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #ecdcdd;border-left:4px solid #8f1d24;box-shadow:0 4px 14px rgba(143,29,36,.07);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.ah-gt:active{transform:scale(.98)}.ah-gt:hover{box-shadow:0 8px 20px rgba(143,29,36,.12)}
+.ah-gt-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px dashed #cfa9ac;color:#8f1d24;background:radial-gradient(circle,#fff 58%,#fbf4f4 59%)}.ah-gt-ic svg{width:24px;height:24px}
+.ah-gt-t{display:grid;gap:3px;flex:1;min-width:0}.ah-gt em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8f1d24;background:#f8eced;border-radius:99px;padding:2px 8px;justify-self:start}
+.ah-gt b{font-size:16px;color:#3a2a2b;line-height:1.25}.ah-gt small{font-size:12.5px;color:#7a6a6b;line-height:1.4}
+.ah-gt-go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#8f1d24;color:#fff}.ah-gt-go svg{width:18px;height:18px}
 """
