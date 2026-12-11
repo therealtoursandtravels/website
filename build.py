@@ -61,6 +61,7 @@ IG = "https://www.instagram.com/therealtoursandtravels/"
 FB = "https://www.facebook.com/657186054138837"
 MAPS = "https://maps.google.com/maps?cid=6174258107225017089"
 REVIEW = "https://search.google.com/local/writereview?placeid=ChIJn8v1TlS45zsRAQu5MAlfr1U"
+MUMBAI_AREAS = ["Mulund West","Mulund East","Nahur","Bhandup","Vikhroli","Ghatkopar","Powai","Chandivali","Thane","Airoli","Sion","Matunga","Breach Candy","Masjid Bunder","CST","Bandra","Andheri","Goregaon","Malad","Kandivali"]
 ADDR = ["204, B10, Rachana Building", "Govardhan Nagar, Lal Bahadur Shastri Marg", "Mulund West, Mumbai 400080"]
 GST = "27AMUPK4723E1ZU"
 TODAY = datetime.date.today().isoformat()
@@ -384,7 +385,7 @@ def jsonld_org():
       "image":SITE+"/img/logo-512.png","telephone":PHONE_RAW,"email":EMAILS["info"],"foundingDate":"1981","taxID":GST,"vatID":GST,
       "address":{"@type":"PostalAddress","streetAddress":"204, B10, Rachana Building, Govardhan Nagar, Lal Bahadur Shastri Marg","addressLocality":"Mulund West, Mumbai","addressRegion":"Maharashtra","postalCode":"400080","addressCountry":"IN"},
       "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],
-      "areaServed":[{"@type":"Country","name":"India"},{"@type":"Place","name":"Worldwide"}],
+      "areaServed":[{"@type":"Country","name":"India"},{"@type":"Place","name":"Worldwide"},{"@type":"City","name":"Mumbai"},{"@type":"City","name":"Thane"}]+[{"@type":"Place","name":a+", Mumbai"} for a in MUMBAI_AREAS],
       "slogan":"Crafting Journeys Since 1981","alternateName":["Real Tours and Travels","The Real Tours & Travels","The Real Tours and Travels India"],
       "priceRange":"₹₹","currenciesAccepted":"INR","paymentAccepted":"Cash, UPI, Credit Card, Debit Card, Net Banking",
       "knowsLanguage":["en","hi","gu","mr"],
@@ -645,11 +646,48 @@ def build():
 <script>(function(){{const s=document.getElementById('deptsel'),o=document.getElementById('deptout'),a=document.getElementById('deptmail'),c=document.getElementById('deptcopy');s.addEventListener('change',()=>{{o.hidden=!s.value;a.textContent=s.value;a.href='mailto:'+s.value+'?subject='+encodeURIComponent(s.options[s.selectedIndex].text);c.textContent='Copy';}});c.addEventListener('click',()=>{{navigator.clipboard&&navigator.clipboard.writeText(s.value).then(()=>{{c.textContent='Copied ✓';}});}});}})();</script>
 <p><b>Address:</b><br>{'<br>'.join(ADDR)}</p>
 <p><b>GSTIN:</b> {GST}</p>
+<p><a href="../travel-agent-mulund-west-mumbai/">Areas we serve in Mumbai &amp; Thane →</a></p>
 <p><b>Instagram:</b> <a href="{IG}" target="_blank" rel="noopener">@therealtoursandtravels</a></p>
 <div class="btns"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn outline" href="{MAPS}" target="_blank" rel="noopener">📍 Directions</a></div></div>
 <iframe class="map" loading="lazy" title="Map to The Real Tours and Travels, Mulund West" src="https://www.google.com/maps?cid=6174258107225017089&output=embed"></iframe>
 </div></section>{cta_band()}"""
     write("/contact/", page("/contact/", "Contact | The Real Tours and Travels", "Contact The Real Tours and Travels – serving travellers across India. Call/WhatsApp 98431 21212, email info@therealtoursandtravels.com.", contact))
+
+    # Local area page – travel agent in Mulund West serving nearby areas
+    groups = [
+      ("Near our office – Central suburbs", ["Mulund West","Mulund East","Nahur","Bhandup","Vikhroli","Ghatkopar","Powai","Chandivali"],
+       "Our office is right here in Mulund West, so families from Mulund, Nahur, Bhandup, Vikhroli, Ghatkopar, Powai and Chandivali can simply drop in to plan a holiday, hand over visa or passport documents, or collect tickets and vouchers."),
+      ("Thane and Airoli", ["Thane","Airoli"],
+       "Thane and Airoli are next door to Mulund. Plan on WhatsApp or over a call, and visit the office only when you want to – many Thane families plan their whole trip with us without leaving home."),
+      ("South and Central Mumbai", ["Sion","Matunga","Breach Candy","Masjid Bunder","CST"],
+       "For travellers in Sion, Matunga, Breach Candy, Masjid Bunder and the CST area, we work fully on phone, WhatsApp and email. Visa and passport documents can be uploaded securely on our website."),
+      ("Western suburbs", ["Bandra","Andheri","Goregaon","Malad","Kandivali"],
+       "From Bandra and Andheri to Goregaon, Malad and Kandivali, we plan complete holidays, flights, hotels and visas remotely, with one point of contact on call 24x7 throughout your trip."),
+    ]
+    gsec = "".join(f'<div class="card"><h3>{g}</h3><p>{txt}</p><p class="areas"><b>Areas:</b> {", ".join(a)}</p></div>' for g, a, txt in groups)
+    area_faqs = [
+      ("Where is The Real Tours and Travels located?", "Our office is at 204, B10, Rachana Building, Govardhan Nagar, Lal Bahadur Shastri Marg, Mulund West, Mumbai 400080. We have been serving travellers since 1981."),
+      ("Do I need to visit your Mulund West office to book?", "No. You can plan and book everything on call, WhatsApp (98431 21212) or email, and upload visa and passport documents securely on our website. You are always welcome to visit the office too."),
+      ("Which areas of Mumbai do you serve?", "We serve travellers across Mumbai – Mulund, Nahur, Bhandup, Vikhroli, Ghatkopar, Powai, Chandivali, Thane, Airoli, Sion, Matunga, Breach Candy, Masjid Bunder, CST, Bandra, Andheri, Goregaon, Malad and Kandivali – and clients all over India and abroad."),
+      ("What services do you offer?", "Domestic and international holiday packages, honeymoon packages, group tours, customised tours, FIT and MICE tours, yatras including Jain yatras with our own Maharaj, flights, hotels, cruises, visas, passports, travel insurance, forex and car rentals."),
+      ("Are you open on weekends?", "Yes. We are available 24x7, all year, on call and WhatsApp."),
+    ]
+    area_faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in area_faqs]}
+    area_crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"Travel Agent in Mulund West","item":SITE+"/travel-agent-mulund-west-mumbai/"}]}
+    svc_links = "".join(f'<li><a href="../{x["slug"]}/">{x["h1"]}</a></li>' for x in SERVICES)
+    area_body = f"""
+<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="../">Home</a> › Travel Agent in Mulund West</div>
+<span class="kicker">Since 1981 · Mulund West, Mumbai</span><h1>Travel Agent in Mulund West, Mumbai</h1><p>Holidays, flights, hotels, visas and passports for families across Mumbai and Thane – planned by a family-run travel agency trusted since 1981.</p>
+<div class="btns"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a><a class="btn outline" href="{MAPS}" target="_blank" rel="noopener">📍 Get directions</a></div></div>{seal("../")}</div>{RIDGE}</section>
+<section><div class="wrap two"><div><h2>Your local travel agency, with 45 years of experience</h2>
+<p>The Real Tours and Travels was founded in 1981 by Mr. Deepak Devji Kotak and is led today by Mr. Pratik Deepak Kotak. From our office on LBS Marg in Mulund West we plan trips for families, couples, senior citizens, school and corporate groups – and for travellers across India and abroad.</p>
+<p>Whether you live around the corner in Mulund or across the city in Andheri or Breach Candy, you get the same thing: one person who knows your trip, answers your call and stays on WhatsApp until you are home.</p>
+<p><b>Address:</b><br>{'<br>'.join(ADDR)}<br><b>Call / WhatsApp:</b> <a href="tel:{PHONE_RAW}">{PHONE}</a> (24x7)<br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<iframe class="map" loading="lazy" title="Map to The Real Tours and Travels, Mulund West" src="https://www.google.com/maps?cid=6174258107225017089&output=embed"></iframe></div></section>
+<section><div class="wrap"><div class="head"><h2>Areas we serve in Mumbai and Thane</h2></div><div class="grid">{gsec}</div></div></section>
+<section><div class="wrap"><div class="head"><h2>What we can plan for you</h2></div><ul class="cols" style="columns:2 260px;padding-left:20px;line-height:1.9">{svc_links}<li><a href="../visa/">Visa services</a></li><li><a href="../passport/">Passport services</a></li><li><a href="../flights-hotels/">Flights, hotels &amp; cruises</a></li><li><a href="../insurance/">Travel insurance</a></li><li><a href="../forex/">Forex</a></li><li><a href="../car-rental/">Car rental</a></li></ul></div></section>
+<section><div class="wrap faq"><h2>Frequently asked questions</h2>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in area_faqs)}</div></section>{cta_band()}"""
+    write("/travel-agent-mulund-west-mumbai/", page("/travel-agent-mulund-west-mumbai/", "Travel Agent in Mulund West, Mumbai – Since 1981 | The Real Tours and Travels", "Travel agent in Mulund West, Mumbai since 1981 – holidays, flights, hotels, visas and passports for Mulund, Thane, Bhandup, Ghatkopar, Powai, Andheri, Bandra and all of Mumbai. Call/WhatsApp 98431 21212.", area_body, [area_faq_ld, area_crumbs]))
     # 404
     open(os.path.join(root, "404.html"), "w").write(page("/404.html", "Page not found | The Real Tours and Travels", "Page not found.", f'<section><div class="wrap"><h1>Page not found</h1><p><a href="/">Go to the home page</a> or WhatsApp us on 98431 21212.</p></div></section>').replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex">'))
     # Blog
@@ -811,7 +849,7 @@ def build():
     for old_p, new_p in {"/weekend-getaways-from-mumbai/": "/weekend-getaways/", "/blog/best-december-holidays-from-mumbai/": "/blog/best-december-family-holidays/", "/police-clearance-certificate-pcc-document-services/": "/passport/", "/review/": "https://search.google.com/local/writereview?placeid=ChIJn8v1TlS45zsRAQu5MAlfr1U"}.items():
         write(old_p, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{new_p if new_p.startswith('http') else SITE+new_p}"><meta http-equiv="refresh" content="0; url={new_p}"><title>Moved</title></head><body><a href="{new_p}">This page has moved</a></body></html>')
     # sitemap / robots / CNAME
-    urls = ["/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/blog/", "/visa/", "/passport/", "/insurance/", "/about/", "/flights-hotels/", "/customize-your-package/", "/group-trips/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/"] + TOUR_URLS + [u for u, _, _ in VISA_URLS] + [f"/blog/{a['slug']}/" for a in ARTICLES] + ["/contact/", "/terms/", "/privacy-policy/", "/cancellation-refund-policy/"]
+    urls = ["/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/blog/", "/visa/", "/passport/", "/insurance/", "/about/", "/flights-hotels/", "/customize-your-package/", "/group-trips/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/"] + TOUR_URLS + [u for u, _, _ in VISA_URLS] + [f"/blog/{a['slug']}/" for a in ARTICLES] + ["/contact/", "/travel-agent-mulund-west-mumbai/", "/terms/", "/privacy-policy/", "/cancellation-refund-policy/"]
     def _img(u):
         k = "hero-travel.jpg" if u == "/" else (f"h-{PAGE_PHOTO[u]}.jpg" if u in PAGE_PHOTO else None)
         return f"<image:image><image:loc>{SITE}/img/{k}</image:loc></image:image>" if k else ""
