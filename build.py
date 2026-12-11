@@ -27,7 +27,7 @@ PHONE_RAW = "+919843121212"
 EMAIL = "enquiry@therealtoursandtravels.com"   # quotes & enquiry forms
 _D = "@therealtoursandtravels.com"
 EMAILS = {  # department mailboxes
-    "info": "info"+_D, "enquiry": "enquiry"+_D, "bookings": "bookings"+_D, "hotels": "hotels"+_D,
+    "info": "info"+_D, "enquiry": "enquiry"+_D, "bookings": "booking"+_D, "hotels": "hotels"+_D,
     "domestic": "domestic"+_D, "international": "international"+_D, "operations": "operations"+_D,
     "refund": "refund"+_D, "transfers": "transfers"+_D,
 }
