@@ -90,19 +90,8 @@ _NOTES = [  # (flag, headline, details) – visa updates for Indian travellers, 
    'Since <b>10 April 2026</b>, all Schengen countries record your fingerprints and photo at the border on your first entry (children under 12 are not fingerprinted). '
    'Keep extra time at immigration. Indian travellers still need a Schengen visa before travel.', "Europe trip"),
 ]
-_WA = "https://wa.me/919843121212?text="
-MY_BANNER = ('<section style="padding:6px 0 10px"><div class="wrap"><div class="vnotes" role="region" aria-label="Visa updates">'
-  + "".join(
-    f'<details class="mynote"{"" if k == 0 else " hidden"}><summary>{fl} <b>{h.split(" – ")[0]}</b> – {h.split(" – ")[1]} <span class="rd">· Read</span></summary>'
-    f'<p>{d} <a href="{_WA}{_U.quote("Hi The Real Tours and Travels, I am planning a " + t + ". Please help me with the visa.\nTravellers: \nTravel date: ")}" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></details>'
-    for k, (fl, h, d, t) in enumerate(_NOTES))
-  + '</div></div></section>'
-  '<style>.mynote{background:#f6f7f8;border:1px solid #e3e7ea;border-radius:999px;padding:0 16px;font-size:14px;color:#3a4652;animation:vnIn .45s ease}'
-  '.mynote summary{cursor:pointer;list-style:none;padding:9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mynote summary::-webkit-details-marker{display:none}'
-  '.mynote .rd{color:#8f1d24;font-weight:600}.mynote p{margin:0 0 10px;line-height:1.55}.mynote a{color:#8f1d24;font-weight:600}'
-  '.mynote[open]{border-radius:14px}.mynote[open] summary{white-space:normal}@keyframes vnIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}</style>'
-  '<script>(function(){var n=[].slice.call(document.querySelectorAll(".vnotes .mynote")),i=0;if(n.length<2)return;'
-  'setInterval(function(){if(n.some(function(x){return x.open;})||document.hidden)return;n[i].hidden=true;i=(i+1)%n.length;n[i].hidden=false;},4500);})();</script>')
+import notes as _N
+MY_BANNER = _N.strip([(fl, h.split(" – ")[0], h.split(" – ")[1], d, True) for (fl, h, d, t) in _NOTES] + _N.GOVT[:2], "Visa updates")
 
 def passport_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band):
     return visa_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band, mode="passport")

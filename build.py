@@ -20,6 +20,7 @@ import cars as carp
 import fx
 import grouptrips as gtp
 import voice
+import notes
 import contactpage as cpg
 import uifix
 
@@ -452,6 +453,11 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
         hero_img = f"h-{_ph}.jpg"
     if path in ("/visa/", "/passport/", "/insurance/", "/customize-your-package/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/") or path.startswith("/tours/") or (path.startswith("/visa/") and path != "/visa/"):
         body = re.sub(r'(<section class="hero[^"]*"[^>]*>\s*<div class="wrap)(")', r'\1 fhwrap cpt\2', body, count=1)
+    _nt = {"/flights-hotels/": notes.FLIGHT + notes.GOVT[3:], "/passport/": notes.PASSPORT, "/forex/": notes.GOVT}.get(path)
+    if _nt:
+        _parts = body.split("</section>")
+        _at = 2 if len(_parts) > 3 else 1
+        body = "</section>".join(_parts[:_at] + [notes.strip(_nt) + _parts[_at]] + _parts[_at+1:])
     lds = [jsonld_org()] + (extra_ld or [])
     if path == "/":
         lds.append({"@context":"https://schema.org","@type":"WebSite","@id":SITE+"/#website","name":NAME,"alternateName":["Real Tours and Travels","The Real Tours & Travels"],"url":SITE+"/","publisher":{"@id":SITE+"/#agency"},"inLanguage":"en-IN"})
@@ -519,6 +525,8 @@ const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top
 w.style.pointerEvents='';w.classList.toggle('tuck',hit);}} /* hide the WhatsApp bubble while it would cover a button or form field */
 addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(chk);}},{{passive:true}});addEventListener('resize',chk);addEventListener('load',chk);chk();}})();</script>
 <script src="{root}js/voice.js?v={VXV}" defer></script>
+{notes.STYLE}
+{notes.cash_js()}
 {uifix.JS}
 {fx.jain_popup(root)}
 {pwa.BODY}
