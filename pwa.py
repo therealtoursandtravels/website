@@ -1,7 +1,7 @@
 """Installable app (PWA): manifest, service worker, install button and offline page."""
 import json
 
-VERSION = "rtt-v20"
+VERSION = "rtt-v21"
 
 def manifest(NAME):
     return json.dumps({
@@ -42,7 +42,7 @@ self.addEventListener('fetch',e=>{{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET'||u.origin!==location.origin)return; // never touch Supabase, Razorpay, WhatsApp or form submissions
   if(r.mode==='navigate'||u.pathname.startsWith('/js/')){{ // pages and scripts: network first (always the latest version), fall back to cache, then offline page
-    e.respondWith(fetch(r).then(res=>{{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));return res;}})
+    e.respondWith(fetch(r,{{cache:'no-cache'}}).then(res=>{{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));return res;}})
       .catch(()=>caches.match(r,{{ignoreSearch:true}}).then(m=>m||caches.match('/offline/'))));return;
   }}
   e.respondWith(caches.match(r).then(m=>{{const net=fetch(r).then(res=>{{if(res.ok){{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}}return res;}}).catch(()=>m);return m||net;}}));
