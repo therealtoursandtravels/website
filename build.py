@@ -20,6 +20,7 @@ import cars as carp
 import fx
 import grouptrips as gtp
 import voice
+import contactpage as cpg
 
 SITE = "https://www.therealtoursandtravels.com"
 NAME = "The Real Tours and Travels"
@@ -552,11 +553,12 @@ def cta_band():
 
 CSSV = "0"
 VXV = "0"
+HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!important;font-size:clamp(13px,4.1vw,17px)!important;letter-spacing:0}header.site .brand small{letter-spacing:1.4px!important;font-size:clamp(8.5px,2.5vw,11px)!important;white-space:nowrap}}\n"
 
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS
+    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
@@ -643,20 +645,7 @@ def build():
     contact = f"""
 <section class="hero"><div class="wrap"><div><div class="crumbs"><a href="../">Home</a> › Contact</div>
 <span class="kicker">Visit · Call · WhatsApp</span><h1>Contact The Real Tours and Travels</h1><p>Call, WhatsApp, email or visit our office.</p></div>{seal("../")}</div>{RIDGE}</section>
-<section><div class="wrap contact-grid"><div class="info">
-<h2>Get in touch</h2>
-<p><b>Phone / WhatsApp:</b> <a href="tel:{PHONE_RAW}">{PHONE}</a></p>
-<p><b>Email:</b> <a href="mailto:{EMAILS['info']}">{EMAILS['info']}</a></p>
-<div class="deptpick"><label for="deptsel"><b>Email the right team</b></label><select id="deptsel"><option value="">Select the reason for your email</option>{''.join(f'<option value="{EMAILS[k]}">{lbl}</option>' for k, lbl in DEPT_LABELS)}</select>
-<div class="deptout" id="deptout" hidden><span>Write to</span><a id="deptmail" href="#"></a><button type="button" class="btn outline" id="deptcopy">Copy</button></div></div>
-<script>(function(){{const s=document.getElementById('deptsel'),o=document.getElementById('deptout'),a=document.getElementById('deptmail'),c=document.getElementById('deptcopy');s.addEventListener('change',()=>{{o.hidden=!s.value;a.textContent=s.value;a.href='mailto:'+s.value+'?subject='+encodeURIComponent(s.options[s.selectedIndex].text);c.textContent='Copy';}});c.addEventListener('click',()=>{{navigator.clipboard&&navigator.clipboard.writeText(s.value).then(()=>{{c.textContent='Copied ✓';}});}});}})();</script>
-<p><b>Address:</b><br>{'<br>'.join(ADDR)}</p>
-<p><b>GSTIN:</b> {GST}</p>
-<p><a href="../travel-agent-mulund-west-mumbai/">Areas we serve in Mumbai &amp; Thane →</a></p>
-<p><b>Instagram:</b> <a href="{IG}" target="_blank" rel="noopener">@therealtoursandtravels</a></p>
-<div class="btns"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn outline" href="{MAPS}" target="_blank" rel="noopener">📍 Directions</a></div></div>
-<iframe class="map" loading="lazy" title="Map to The Real Tours and Travels, Mulund West" src="https://www.google.com/maps?cid=6174258107225017089&output=embed"></iframe>
-</div></section>{cta_band()}"""
+{cpg.section(EMAILS['info'], PHONE, PHONE_RAW, WA, IG, MAPS, ADDR, GST, EMAILS, DEPT_LABELS)}{cta_band()}"""
     write("/contact/", page("/contact/", "Contact | The Real Tours and Travels", "Contact The Real Tours and Travels – serving travellers across India. Call/WhatsApp 98431 21212, email info@therealtoursandtravels.com.", contact))
 
     # Local area page – travel agent in Mulund West serving nearby areas

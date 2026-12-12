@@ -166,24 +166,33 @@ var log=pan.querySelector('.vx-log'),chips=pan.querySelector('.vx-ch'),stat=pan.
  form=pan.querySelector('form'),inp=pan.querySelector('.vx-in'),mic=pan.querySelector('.vx-mc'),mu=pan.querySelector('.vx-mu');
 CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=c;b.onclick=function(){handle(c);};chips.appendChild(b);});
 
-/* ---------- speech out (free browser voices) ---------- */
+/* ---------- speech out (free browser voices, Indian accent first) ---------- */
 var TTS='speechSynthesis' in window,muted=false,voice=null;
 try{muted=localStorage.getItem('rtt_vx_mute')==='1';}catch(_){}
 function setMu(){mu.innerHTML=muted?I.mute:I.snd;mu.setAttribute('aria-label',muted?'Turn voice replies on':'Turn voice replies off');}
 setMu();
-function pickVoice(){if(!TTS)return;var v=speechSynthesis.getVoices();if(!v.length)return;
- var pref=[/en-IN/i,/en-GB/i,/en-US/i,/^en/i];var good=/natural|neural|online|neerja|veena|heera|google|samantha|serena|sonia|libby/i,fem=/female|neerja|veena|heera|samantha|serena|sonia|libby|zira|aria|jenny|kalpana|swara/i;
- for(var i=0;i<pref.length&&!voice;i++){var c=v.filter(function(x){return pref[i].test(x.lang);});if(!c.length)continue;
-  voice=c.find(function(x){return good.test(x.name)&&fem.test(x.name);})||c.find(function(x){return good.test(x.name);})||c.find(function(x){return fem.test(x.name);})||c[0];}}
+function pickVoice(){if(!TTS||voice)return;var v=speechSynthesis.getVoices();if(!v.length)return;
+ var nat=/natural|neural|online|premium|enhanced/i,fem=/female|neerja|swara|veena|heera|kalpana|lekha|aditi|raveena|priya|ananya|kajal/i,
+  inE=function(x){return /en[-_]IN/i.test(x.lang);},inH=function(x){return /hi[-_]IN/i.test(x.lang);},
+  tiers=[function(x){return inE(x)&&nat.test(x.name)&&fem.test(x.name);},function(x){return inE(x)&&nat.test(x.name);},
+   function(x){return inH(x)&&nat.test(x.name)&&fem.test(x.name);},function(x){return inE(x)&&/google/i.test(x.name);},
+   function(x){return inE(x)&&fem.test(x.name);},inE,
+   function(x){return inH(x)&&/google/i.test(x.name);},function(x){return inH(x)&&fem.test(x.name);},inH,
+   function(x){return /^en/i.test(x.lang)&&nat.test(x.name);},function(x){return /^en/i.test(x.lang);}];
+ for(var i=0;i<tiers.length&&!voice;i++)voice=v.find(tiers[i])||null;}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-var speaking=false;
+var speaking=false,talkT=0;
 function live(on,txt){stat.classList.toggle('live',on);sx.textContent=txt||'';}
-function stopTalk(){if(TTS){speechSynthesis.cancel();}speaking=false;if(!listening)live(false);}
-function say(text){if(!TTS||muted)return;stopTalk();pickVoice();
- var clean=text.replace(/@/g,' at ').replace(/www\./g,'').replace(/98431 21212/g,'9 8 4 3 1, 2 1 2 1 2').replace(/[•–]/g,', ');
- var parts=clean.match(/[^.!?]+[.!?]*/g)||[clean];speaking=true;live(true,'Speaking…');
- parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-IN';u.rate=1;u.pitch=1.02;
-  if(i===parts.length-1)u.onend=u.onerror=function(){speaking=false;if(!listening)live(false);};speechSynthesis.speak(u);});}
+function stopTalk(){clearTimeout(talkT);if(TTS){speechSynthesis.cancel();}speaking=false;if(!listening)live(false);}
+function spoken(t){return t.replace(/@/g,' at ').replace(/www\./g,'').replace(/98431 21212/g,'9 8 4 3 1, 2 1 2 1 2')
+ .replace(/\bFIT\b/g,'F I T').replace(/\bMICE\b/g,'mice').replace(/\bPCC\b/g,'P C C').replace(/VA-([A-Z0-9]+)/g,function(_,c){return 'V A '+c.split('').join(' ');})
+ .replace(/[•–→]/g,', ').replace(/\n+/g,'. ');}
+function say(text,done){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
+ var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,'Speaking…');
+ function end(){if(fin)return;fin=true;clearTimeout(talkT);speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
+ parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-IN';u.rate=.96;u.pitch=1;
+  if(i===parts.length-1){u.onend=end;u.onerror=end;}try{speechSynthesis.speak(u);}catch(_){end();}});
+ talkT=setTimeout(end,1500+spoken(text).length*85);} /* some browsers never fire onend */
 
 /* ---------- messages ---------- */
 function scroll(){log.scrollTop=log.scrollHeight;}
@@ -192,27 +201,45 @@ function addB(t,links,extra){var m=el('div','vx-m vx-b');m.appendChild(d.createT
  if(links&&links.length){var w=el('div','vx-ln');links.forEach(function(x){var a=el('a');a.href=x.h;a.textContent=x.t+' →';w.appendChild(a);});m.appendChild(w);}
  if(extra)m.appendChild(extra);log.appendChild(m);scroll();}
 function bot(t,links,extra){var ty=el('div','vx-ty','<i></i><i></i><i></i>');log.appendChild(ty);scroll();
- setTimeout(function(){ty.remove();addB(t,links,extra);say(t);},420);}
+ setTimeout(function(){ty.remove();addB(t,links,extra);say(t,afterBot);},420);}
 
-/* ---------- understanding ---------- */
+/* ---------- understanding (tolerant of accents and spelling) ---------- */
 function norm(s){return (' '+String(s).toLowerCase().replace(/[^\wऀ-ॿ\s-]/g,' ').replace(/\s+/g,' ')+' ');}
-function hit(t,k){if(/[ऀ-ॿ]/.test(k))return t.indexOf(k)>-1;return t.indexOf(' '+k+' ')>-1||(k.length>4&&t.indexOf(' '+k)>-1);}
-function match(q){var t=norm(q),best=null,sc=0;
- KB.forEach(function(it){var s=0;it.k.forEach(function(k){if(hit(t,k))s+=k.length+3;});if(s>sc){sc=s;best=it;}});return best;}
-var YES=/^\s*(yes|yeah|yep|ya|haan|han|ha|sure|ok|okay|please|हाँ|हां|जी)\b/i,
- TEAM=/\b(team|agent|human|person|executive|call me|call back|callback|book|booking|enquir|enquiry|inquiry|interested|talk to|speak to|contact me)\b/i,
- CANCEL=/^\s*(cancel|stop|no|nahi|nahin|skip|later|नहीं)\b/i;
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+ for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];}
+function hit(t,k,toks){if(/[ऀ-ॿ]/.test(k))return t.indexOf(k)>-1?2:0;
+ if(t.indexOf(' '+k+' ')>-1||(k.length>4&&t.indexOf(' '+k)>-1))return 2;
+ if(k.length>=5&&k.indexOf(' ')<0){var lim=k.length>=8?2:1;for(var i=0;i<toks.length;i++)if(toks[i].length>=4&&lev(toks[i],k)<=lim)return 1;}return 0;}
+function scoreOf(q){var t=norm(q),toks=t.trim().split(' '),best=null,sc=0;
+ KB.forEach(function(it){var s=0;it.k.forEach(function(k){var h=hit(t,k,toks);if(h)s+=(k.length+3)*(h===2?1:.7);});if(s>sc){sc=s;best=it;}});return {it:best,s:sc};}
+function match(q){return scoreOf(q).it;}
+var YES=/^\s*(yes|yeah|yep|ya|yah|haan|haa|han|ha|hanji|haanji|ji|ji haan|sure|ok|okay|please|of course|definitely|हाँ|हां|हा|जी|हांजी)\b/i,
+ TEAM=/\b(team|agent|human|person|executive|call me|call back|callback|book|booking|enquir|enquiry|inquiry|interested|talk to|speak to|contact me|baat karni|baat karo|call karo|phone karo)\b/i,
+ CANCEL=/^\s*(cancel|stop|no|nope|nahi|nahin|nai|na|skip|later|नहीं|ना)\b/i;
+/* spoken numbers -> digits: "nine eight double four", "नौ आठ", "nau aath" */
+var NUM={zero:0,oh:0,o:0,shunya:0,sunya:0,one:1,won:1,ek:1,two:2,to:2,too:2,do:2,three:3,tree:3,teen:3,tin:3,four:4,for:4,char:4,chaar:4,five:5,paanch:5,panch:5,six:6,chhe:6,che:6,chheh:6,seven:7,saat:7,sat:7,eight:8,ate:8,aath:8,aat:8,nine:9,nau:9,no:9,
+ 'शून्य':0,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'छः':6,'सात':7,'आठ':8,'नौ':9};
+function digits(s){s=String(s).replace(/[०-९]/g,function(c){return String(c.charCodeAt(0)-0x966);}).toLowerCase();
+ var out='',rep=1,w=s.replace(/([0-9])/g,' $1 ').replace(/[^\wऀ-ॿ+]+/g,' ').trim().split(/\s+/);
+ for(var i=0;i<w.length;i++){var x=w[i];if(x==='double'||x==='dabal'||x==='डबल'){rep=2;continue;}if(x==='triple'||x==='tripal'||x==='ट्रिपल'){rep=3;continue;}
+  var dgt=/^\d$/.test(x)?x:(x in NUM?String(NUM[x]):(/^\d+$/.test(x)?x:''));if(dgt){out+=dgt.length===1?new Array(rep+1).join(dgt):dgt;rep=1;}}
+ return out;}
 
 /* ---------- lead capture ---------- */
 var lead=null;
-function startLead(){lead={s:'name'};bot('Sure! I will pass your request to our travel team. May I know your name?');}
+function startLead(){lead={s:'name'};bot('Sure ji! I will pass your request to our travel team. May I know your good name?');}
 function leadStep(q){var v=q.trim();
- if(CANCEL.test(v)&&lead.s!=='need'){lead=null;return bot('No problem. Ask me anything else, or call us on '+PHONE+'.');}
- if(lead.s==='name'){lead.name=v.replace(/^(my name is|i am|this is|main|mera naam)\s+/i,'').slice(0,60);lead.s='phone';return bot('Thank you, '+lead.name.split(' ')[0]+'. What is your mobile number?');}
- if(lead.s==='phone'){var dg=v.replace(/[^0-9+]/g,''),n=dg.replace(/\D/g,'');var ok=dg.charAt(0)==='+'?n.length>=8&&n.length<=15:n.length>=10&&n.length<=13;
-  if(!ok)return bot('Please share a valid 10-digit mobile number. Outside India, start with your country code.');lead.phone=n;lead.s='need';return bot('Got it. Where would you like to go, or which service do you need?');}
+ if(CANCEL.test(v)&&(lead.s==='name'||lead.s==='phone')){lead=null;return bot('No problem. Ask me anything else, or call us on '+PHONE+'.');}
+ if(lead.s==='name'){lead.name=v.replace(/^(hi|hello|ji|sir)\s+/i,'').replace(/^(my name is|my name|name is|i am|i'm|this is|it's|mera naam|main|mai)\s+/i,'').replace(/\s+(hai|he|here|speaking)$/i,'').replace(/[.,!?]+$/,'').slice(0,60);lead.s='phone';lead.part='';return bot('Thank you, '+lead.name.split(' ')[0]+' ji. Please tell me your 10-digit mobile number.');}
+ if(lead.s==='phone'){var plus=/^\s*(\+|plus)/i.test(v),n=(lead.part||'')+digits(v);if(n.length>10&&!plus&&/^91/.test(n)&&n.length===12)n=n.slice(2);if(n.length>10&&!plus&&n.charAt(0)==='0')n=n.slice(1);
+  var ok=plus?n.length>=8&&n.length<=15:n.length===10&&/^[6-9]/.test(n);
+  if(!ok&&!plus&&n.length>0&&n.length<10){lead.part=n;return bot('I got '+n.split('').join(' ')+'. Please say the remaining '+(10-n.length)+' digits.');}
+  if(!ok){lead.part='';return bot('Sorry, that did not sound like a 10-digit mobile number. Please say it again slowly, or type it below.');}
+  lead.part='';lead.phone=n;lead.s='confirm';return bot('Your number is '+n.replace(/(\d{5})(\d+)/,'$1 $2')+'. Is that correct?');}
+ if(lead.s==='confirm'){if(CANCEL.test(v)||/wrong|galat|incorrect/i.test(v)){lead.s='phone';return bot('No problem, please tell me your mobile number again.');}
+  lead.s='need';return bot('Thank you ji. Where would you like to go, or which service do you need?');}
  if(lead.s==='need'){lead.need=v.slice(0,200);lead.s='pax';return bot('How many people are travelling?');}
- if(lead.s==='pax'){var w={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,ek:1,do:2,teen:3,char:4,paanch:5},m=v.match(/\d+/),p=m?parseInt(m[0]):(w[v.toLowerCase().split(' ')[0]]||0);
+ if(lead.s==='pax'){var w={ten:10,das:10,eleven:11,twelve:12,fifteen:15,twenty:20,bees:20},m=v.match(/\d+/),f=v.toLowerCase().trim().split(/\s+/)[0],p=m?parseInt(m[0]):(w[f]||parseInt(digits(f))||0);
   lead.pax=p>0&&p<1000?p:null;return submit();}}
 function submit(){var x=lead;lead=null;
  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c=='x'?r:(r&3|8)).toString(16);});
@@ -222,34 +249,50 @@ function submit(){var x=lead;lead=null;
  fetch(SB+'/rest/v1/service_enquiries',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+(window.RTT_TOKEN||KEY),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(function(){});
  try{fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New voice assistant enquiry '+ref+' – '+x.name,message:lines.join('\n'),_template:'table',_captcha:'false',source:location.href})}).catch(function(){});}catch(_){}
  var a=el('a','vx-ok','💬 Also send on WhatsApp');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));a.target='_blank';a.rel='noopener';
- bot('Thank you, '+x.name.split(' ')[0]+'! Your request is received (reference '+ref+'). Our team will call you shortly.',null,a);}
+ bot('Thank you, '+x.name.split(' ')[0]+' ji! Your request is received (reference '+ref+'). Our team will call you shortly.',null,a);}
 
 /* ---------- main handler ---------- */
-var awaitYes=false;
-function handle(q){q=String(q||'').trim();if(!q)return;stopTalk();addU(q);inp.value='';
+var awaitYes=false,misses=0;
+function handle(q,alts){q=String(q||'').trim();if(!q)return;stopTalk();
+ /* pick the best of the recogniser's guesses */
+ if(alts&&alts.length>1){if(lead&&lead.s==='phone'){alts.forEach(function(a){if(digits(a).length>digits(q).length)q=a;});}
+  else if(!lead){var b=scoreOf(q).s;alts.forEach(function(a){var s=scoreOf(a).s;if(s>b){b=s;q=a;}});}}
+ addU(q);inp.value='';
  if(lead)return leadStep(q);
- if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();}
+ if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();if(CANCEL.test(q))return bot('Okay ji. Ask me anything else about your travel plans.');}
  if(/talk to our team/i.test(q)||TEAM.test(q))return startLead();
  var it=match(q);
- if(!it)return bot('Sorry, I did not quite get that. You can ask me about holidays, flights and hotels, visas, passports, insurance or yatras. Or say "talk to team" and we will call you back.');
+ if(!it){misses++;if(misses>=2){misses=0;awaitYes=true;return bot('Sorry, I could not catch that properly. Shall I ask our travel expert to call you? Just say yes.');}
+  return bot('Sorry, I did not catch that. Please say it once more, for example "Dubai holiday", "visa", "passport" or "Jain yatra".');}
+ misses=0;
  if(it.lead){awaitYes=true;return bot(it.a,it.l);}
  if(it.id==='ty'||it.id==='hi')return bot(it.a,it.l);
  awaitYes=true;bot(it.a+'\n\nWould you like our team to call you? Just say yes.',it.l);}
 
-/* ---------- speech in (free browser recognition) ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,heard='';
+/* ---------- speech in (free browser recognition, Indian English) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,heard='',heardAlts=[],handsFree=false,quiet=0,gotFinal=false;
 function stopListen(){listening=false;mic.classList.remove('on');mic.setAttribute('aria-label','Speak');if(!speaking)live(false);}
-if(SR){try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
- rec.onresult=function(e){var t='',fin=false;for(var i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true;}
-  heard=t;inp.value=t;if(fin){heard='';stopListen();handle(t);}};
- rec.onend=function(){var h=heard;heard='';stopListen();if(h)handle(h);};
- rec.onerror=function(e){stopListen();if(e.error==='not-allowed'||e.error==='service-not-allowed'){sx.textContent='Microphone blocked – please allow it, or type your question.';}
-  else if(e.error==='no-speech'){sx.textContent='I didn\'t hear anything. Tap the mic and try again.';}else{sx.textContent='Please type your question.';}};
+function listen(){if(!rec||listening||!opened)return;stopTalk();heard='';heardAlts=[];gotFinal=false;
+ try{rec.start();listening=true;mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');live(true,lead&&lead.s==='phone'?'Listening… say your number slowly':'Listening… speak now');}catch(_){stopListen();}}
+if(SR){try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
+ rec.onresult=function(e){var t='',fin=false,alts=[];for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;
+   if(e.results[i].isFinal){fin=true;for(var a=0;a<e.results[i].length;a++)alts.push(e.results[i][a].transcript);}}
+  heard=t;heardAlts=alts;inp.value=t;if(fin)gotFinal=true;};
+ rec.onend=function(){var h=heard.trim(),al=heardAlts;heard='';heardAlts=[];stopListen();
+  if(h){quiet=0;handle(h,al);}else if(handsFree){quiet++;if(quiet>=2){handsFree=false;quiet=0;sx.textContent='Tap the mic when you are ready to speak.';}else setTimeout(listen,250);}};
+ rec.onerror=function(e){if(e.error==='aborted')return;
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'){handsFree=false;stopListen();sx.textContent='Microphone is blocked – please allow it in your browser, or type.';}
+  else if(e.error==='no-speech'){sx.textContent='I didn\'t hear anything.';}
+  else if(e.error==='network'){handsFree=false;stopListen();sx.textContent='Voice needs internet – please type, or try again.';}
+  else if(e.error==='audio-capture'){handsFree=false;stopListen();sx.textContent='No microphone found – please type.';}};
 }catch(_){rec=null;}}
+/* after a voice reply, keep listening automatically so the customer can just talk */
+function afterBot(){if(handsFree&&opened&&!listening)listen();}
 mic.onclick=function(){
  if(!rec){sx.textContent='Voice input isn\'t supported in this browser – please type.';inp.focus();return;}
- if(listening){try{rec.stop();}catch(_){}return;}
- stopTalk();try{rec.start();listening=true;mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');live(true,'Listening…');}catch(_){stopListen();}};
+ if(listening){handsFree=false;try{rec.stop();}catch(_){}return;}
+ handsFree=true;quiet=0;listen();};
+inp.addEventListener('focus',function(){handsFree=false;if(listening&&rec){try{rec.abort();}catch(_){}stopListen();}});
 
 /* ---------- open / close ---------- */
 var opened=false,greeted=false,small=function(){return matchMedia('(max-width:700px)').matches;};
@@ -257,10 +300,10 @@ function open(){opened=true;pan.classList.add('on');fab.classList.add('hide');ti
  if(small()){back.classList.add('on');d.body.classList.add('vx-lock');}
  var jp=d.getElementById('jpop');if(jp&&!jp.hidden){var jx=jp.querySelector('.jpx');if(jx)jx.click();}
  if(!greeted){greeted=true;var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  bot(g+'! Welcome to The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.');}
+  bot('Namaste, '+g.toLowerCase()+'! Welcome to The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.');}
  else if(!small())setTimeout(function(){inp.focus();},250);}
 function close(){opened=false;pan.classList.remove('on');back.classList.remove('on');d.body.classList.remove('vx-lock');fab.classList.remove('hide');
- stopTalk();if(listening&&rec){try{rec.abort();}catch(_){}}stopListen();}
+ handsFree=false;stopTalk();if(listening&&rec){try{rec.abort();}catch(_){}}stopListen();}
 fab.onclick=open;pan.querySelector('.vx-cl').onclick=close;back.onclick=close;
 mu.onclick=function(){muted=!muted;try{localStorage.setItem('rtt_vx_mute',muted?'1':'0');}catch(_){}setMu();if(muted)stopTalk();};
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&opened)close();});
