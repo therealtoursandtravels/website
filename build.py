@@ -19,6 +19,7 @@ import forex as fxp
 import cars as carp
 import fx
 import grouptrips as gtp
+import voice
 
 SITE = "https://www.therealtoursandtravels.com"
 NAME = "The Real Tours and Travels"
@@ -515,6 +516,7 @@ function chk(){{q=0;w.style.pointerEvents='none';const r=w.getBoundingClientRect
 const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top+r.height*fy])).some(([x,y])=>{{const e=document.elementFromPoint(x,y);return e&&e!==w&&e.closest('a,button,input,select,textarea,label,summary');}});
 w.style.pointerEvents='';w.classList.toggle('tuck',hit);}} /* hide the WhatsApp bubble while it would cover a button or form field */
 addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(chk);}},{{passive:true}});addEventListener('resize',chk);addEventListener('load',chk);chk();}})();</script>
+<script src="{root}js/voice.js?v={VXV}" defer></script>
 {fx.jain_popup(root)}
 {pwa.BODY}
 {apphome.BODY_JS}
@@ -549,6 +551,7 @@ def cta_band():
 <div class="btns" style="justify-content:center"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a><a class="btn ghost" href="tel:{PHONE_RAW}">📞 Call now</a></div></div></section>"""
 
 CSSV = "0"
+VXV = "0"
 
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
@@ -556,6 +559,9 @@ def build():
     css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
+    global VXV
+    voice.write(root)
+    VXV = __import__("hashlib").md5(open(os.path.join(root, "js", "voice.js"),"rb").read()).hexdigest()[:8]
     imgs = set(os.listdir(os.path.join(root, "img")))
     # Home
     cards = "".join(f'<a class="card pcard" href="{s["slug"]}/"><img class="cimg" src="img/c-{SVC_PHOTO.get(s["slug"],"swiss")}.jpg" alt="{s["short"]} – The Real Tours and Travels" loading="lazy" width="640" height="420"><div class="ic">{s["icon"]}</div><h3>{s["h1"]}</h3><p>{s["desc"][:120].rsplit(" ",1)[0]}…</p><span class="more">Explore →</span></a>' for s in SERVICES)
