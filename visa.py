@@ -76,13 +76,33 @@ COUNTRIES = [(c, f, n, UPDATES[c][0] if c in UPDATES else how,
 
 # Notice banner on /visa/ – Malaysia visa rule for Indians from 1 Jan 2027 (added 28 Nov 2026; remove once outdated)
 import urllib.parse as _U
-MY_BANNER = ('<section style="padding:6px 0 10px"><div class="wrap"><details class="mynote" style="background:#f6f7f8;border:1px solid #e3e7ea;padding:0 16px;font-size:14px;color:#3a4652">'
-  '<summary>🇲🇾 <b>Update from Malaysia</b> – visa rules change from 1 Jan 2027 <span style="color:#8f1d24;font-weight:600">· Read</span></summary>'
-  '<p style="margin:0 0 10px;line-height:1.55">Visa-free entry to Malaysia for Indian passport holders is available until <b>31 December 2026</b>. '
-  'For travel on or after <b>1 January 2027</b>, a Malaysia visa is needed before you travel. Applications open from 1 December 2026 – '
-  'apply at least 3–4 weeks before travel. <a style="color:#8f1d24;font-weight:600" href="https://wa.me/919843121212?text=' + _U.quote("Hi The Real Tours and Travels, I am planning a Malaysia trip in 2027. Please help me with the Malaysia visa.\nTravellers: \nTravel date: ") +
-  '" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></details></div></section>'
-  '<style>.mynote{border-radius:999px}.mynote summary{cursor:pointer;list-style:none;padding:9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mynote[open]{border-radius:14px}.mynote summary::-webkit-details-marker{display:none}.mynote[open] summary{white-space:normal}</style>')
+_NOTES = [  # (flag, headline, details) – visa updates for Indian travellers, reviewed 12 Dec 2026; remove once outdated
+  ("🇲🇾", "Update from Malaysia – visa needed from 1 Jan 2027",
+   'Indian passport holders can enter Malaysia without a visa only until <b>31 December 2026</b>. For travel on or after <b>1 January 2027</b>, '
+   'a Malaysia visa is needed before you travel. Applications open from 1 December 2026 – apply at least 3–4 weeks before travel.', "Malaysia trip in 2027"),
+  ("🇹🇭", "Update from Thailand – tourist stay now up to 30 days",
+   'Since <b>15 September 2026</b>, Indian passport holders visiting Thailand for tourism can stay up to <b>30 days</b> without a visa (earlier 60 days). '
+   'For a longer stay, or for business or study, a Thailand visa is needed before you travel. The Thailand Digital Arrival Card must be completed before arrival.', "Thailand trip"),
+  ("🇩🇪", "Update from Germany & France – no transit visa for layovers",
+   'Indian passport holders changing flights at airports in <b>France</b> (from 10 April 2026) and <b>Germany</b> (from 3 June 2026) no longer need an airport transit visa, '
+   'as long as they stay in the airport transit area. To leave the airport or travel within Europe, a Schengen visa is still needed.', "flight with a layover in Europe"),
+  ("🇪🇺", "Update from Europe – fingerprints & photo at the border",
+   'Since <b>10 April 2026</b>, all Schengen countries record your fingerprints and photo at the border on your first entry (children under 12 are not fingerprinted). '
+   'Keep extra time at immigration. Indian travellers still need a Schengen visa before travel.', "Europe trip"),
+]
+_WA = "https://wa.me/919843121212?text="
+MY_BANNER = ('<section style="padding:6px 0 10px"><div class="wrap"><div class="vnotes" role="region" aria-label="Visa updates">'
+  + "".join(
+    f'<details class="mynote"{"" if k == 0 else " hidden"}><summary>{fl} <b>{h.split(" – ")[0]}</b> – {h.split(" – ")[1]} <span class="rd">· Read</span></summary>'
+    f'<p>{d} <a href="{_WA}{_U.quote("Hi The Real Tours and Travels, I am planning a " + t + ". Please help me with the visa.\nTravellers: \nTravel date: ")}" target="_blank" rel="noopener">Enquire on WhatsApp</a></p></details>'
+    for k, (fl, h, d, t) in enumerate(_NOTES))
+  + '</div></div></section>'
+  '<style>.mynote{background:#f6f7f8;border:1px solid #e3e7ea;border-radius:999px;padding:0 16px;font-size:14px;color:#3a4652;animation:vnIn .45s ease}'
+  '.mynote summary{cursor:pointer;list-style:none;padding:9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mynote summary::-webkit-details-marker{display:none}'
+  '.mynote .rd{color:#8f1d24;font-weight:600}.mynote p{margin:0 0 10px;line-height:1.55}.mynote a{color:#8f1d24;font-weight:600}'
+  '.mynote[open]{border-radius:14px}.mynote[open] summary{white-space:normal}@keyframes vnIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}</style>'
+  '<script>(function(){var n=[].slice.call(document.querySelectorAll(".vnotes .mynote")),i=0;if(n.length<2)return;'
+  'setInterval(function(){if(n.some(function(x){return x.open;})||document.hidden)return;n[i].hidden=true;i=(i+1)%n.length;n[i].hidden=false;},4500);})();</script>')
 
 def passport_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band):
     return visa_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band, mode="passport")
