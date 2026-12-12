@@ -21,6 +21,7 @@ import fx
 import grouptrips as gtp
 import voice
 import contactpage as cpg
+import uifix
 
 SITE = "https://www.therealtoursandtravels.com"
 NAME = "The Real Tours and Travels"
@@ -518,6 +519,7 @@ const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top
 w.style.pointerEvents='';w.classList.toggle('tuck',hit);}} /* hide the WhatsApp bubble while it would cover a button or form field */
 addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(chk);}},{{passive:true}});addEventListener('resize',chk);addEventListener('load',chk);chk();}})();</script>
 <script src="{root}js/voice.js?v={VXV}" defer></script>
+{uifix.JS}
 {fx.jain_popup(root)}
 {pwa.BODY}
 {apphome.BODY_JS}
@@ -558,7 +560,7 @@ HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!impor
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX
+    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
