@@ -453,7 +453,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
         hero_img = f"h-{_ph}.jpg"
     if path in ("/visa/", "/passport/", "/insurance/", "/customize-your-package/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/") or path.startswith("/tours/") or (path.startswith("/visa/") and path != "/visa/"):
         body = re.sub(r'(<section class="hero[^"]*"[^>]*>\s*<div class="wrap)(")', r'\1 fhwrap cpt\2', body, count=1)
-    _nt = {"/flights-hotels/": notes.FLIGHT + notes.GOVT[3:], "/passport/": notes.PASSPORT, "/forex/": notes.GOVT}.get(path)
+    _nt = {"/passport/": notes.PASSPORT, "/forex/": notes.GOVT}.get(path)
     if _nt:
         _parts = body.split("</section>")
         _at = 2 if len(_parts) > 3 else 1
