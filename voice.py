@@ -86,14 +86,14 @@ var KB=[
 {id:'svc',k:['services','service','what do you do','what do you offer','offer','help me','options','सर्विस'],
  a:'We take care of all your travel needs: domestic and international holidays, flights, hotels and cruises, passport and visa assistance, travel insurance, forex cards, cabs and transfers, yatras including Jain yatras with Maharaj, group tours, honeymoons, customised tours, and FIT and MICE tours.',
  l:[L('Holiday packages','/holiday-packages/'),L('Customise a trip','/customize-your-package/')]},
-{id:'dom',k:['domestic','india','kashmir','kerala','goa','manali','shimla','himachal','rajasthan','ladakh','leh','andaman','sikkim','darjeeling','gangtok','meghalaya','uttarakhand','mussoorie','nainital','ooty','coorg','munnar','mountain','mountains','hill station','hills','beach','beaches','north east','gujarat','kutch','कश्मीर','केरल','गोवा'],
- a:'We plan holidays all over India, from mountain escapes like Kashmir, Himachal and Sikkim to Kerala, Goa and Rajasthan, all with family-friendly hotels and private transfers. Tell me your destination, dates and number of travellers and our team will plan it for you.',
+{id:'dom',k:['domestic','india','within india','mountain','mountains','hill station','hills','beach','beaches','north east','घूमना'],
+ a:'We plan holidays all over India, with family-friendly hotels and private transfers. Which place do you have in mind?',
  l:[L('Domestic holidays','/domestic-holiday-packages/'),L('Weekend getaways','/weekend-getaways/')]},
-{id:'intl',k:['international','abroad','foreign','overseas','dubai','thailand','bangkok','phuket','bali','singapore','malaysia','europe','switzerland','paris','london','uk','maldives','vietnam','japan','australia','new zealand','sri lanka','nepal','bhutan','turkey','egypt','mauritius','usa','america','canada','africa','kenya','विदेश','दुबई'],
- a:'We plan international holidays worldwide: Dubai, Thailand, Bali, Singapore, Europe, the Maldives, Vietnam, Japan and more. Share your destination, travel month and number of travellers and we will create an itinerary for you.',
+{id:'intl',k:['international','abroad','foreign','overseas','outside india','विदेश'],
+ a:'We plan international holidays all over the world. Which country would you like to visit?',
  l:[L('International holidays','/international-holiday-packages/'),L('Ready packages','/holiday-packages/')]},
 {id:'visa',k:['visa','visas','schengen','documents for','document list','biometric','biometrics','वीज़ा','वीजा'],
- a:'For most tourist visas you will need a passport valid for at least 6 months after your return, recent photographs, the last few months of bank statements, income tax returns, a cover letter, and your flight and hotel details. Apply around 4 to 8 weeks before you travel, and many countries also need you to give biometrics in person. Choose your country on our visa page to see its exact document list and upload your documents.',
+ a:'Sure. For which country do you need the visa?',wantC:1,
  l:[L('Visa documents & upload','/visa/')]},
 {id:'pp',k:['passport','renew','renewal','tatkal','tatkaal','pcc','police clearance','पासपोर्ट'],
  a:'We assist with fresh passports, renewals, Tatkaal, minor passports, and lost or damaged passports, as well as police clearance certificates. Keep your address proof, date of birth proof and your old passport, for renewals, ready. You can see the charges and apply on our passport page.',
@@ -225,6 +225,25 @@ function digits(s){s=String(s).replace(/[०-९]/g,function(c){return String(c.
   var dgt=/^\d$/.test(x)?x:(x in NUM?String(NUM[x]):(/^\d+$/.test(x)?x:''));if(dgt){out+=dgt.length===1?new Array(rep+1).join(dgt):dgt;rep=1;}}
  return out;}
 
+
+/* ---------- destinations (answer only about the place asked) ---------- */
+var DESTS=__DESTS__;
+var VISA_RX=/\b(visa|visas|vija|viza|document|documents|docs|biometric|biometrics|apply)\b|वीज़ा|वीजा/i,
+ BEST_RX=/\b(best time|when to go|when should|season|weather|climate|month)\b|मौसम/i;
+function findDest(q){var t=norm(q),toks=t.trim().split(' '),best=null,sc=0;
+ DESTS.forEach(function(x){x.a.forEach(function(k){var h=hit(t,k,toks);if(h){var s=(k.length+3)*(h===2?1:.7);if(s>sc){sc=s;best=x;}}});});return best;}
+function low(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+function destAnswer(x,q){
+ if(VISA_RX.test(q)){
+  if(!x.v)return {a:x.i?'No visa is needed for '+x.n+', as it is within India. Just carry a valid photo ID such as an Aadhaar card. Would you like a '+x.n+' holiday plan?':'Our team will share the exact document list for '+x.n+'. Shall I ask them to call you?',l:[L(x.n+' holidays',x.u)]};
+  var v=x.v,a='For '+v.n+', keep these documents ready: '+v.d.map(low).join('; ')+'.';
+  if(v.w)a+=' Apply '+v.w.replace(/\s*\(.*\)$/,'')+'.';
+  if(/^required/i.test(v.b))a+=' Biometrics are required in person.';
+  return {a:a,l:[L(v.n+' visa documents',v.u)]};}
+ if(BEST_RX.test(q)&&x.bt)return {a:'The best time to visit '+x.n+' is '+x.bt+'.',l:[L(x.n+' package',x.u)]};
+ if(x.p)return {a:'Our '+x.n+' package is '+x.p.replace(' / ',' and ')+'. Highlights: '+x.h.join(', ')+'.'+(x.bt?' Best time to go: '+x.bt+'.':'')+' We can customise the dates and hotels for you.',l:[L(x.n+' package',x.u)]};
+ return {a:'Yes, we plan '+x.n+' holidays, customised to your dates, budget and hotel choice.',l:[L(x.i?'Domestic holidays':'International holidays',x.u)]};}
+
 /* ---------- lead capture ---------- */
 var lead=null;
 function startLead(){lead={s:'name'};bot('Sure ji! I will pass your request to our travel team. May I know your good name?');}
@@ -252,21 +271,24 @@ function submit(){var x=lead;lead=null;
  bot('Thank you, '+x.name.split(' ')[0]+' ji! Your request is received (reference '+ref+'). Our team will call you shortly.',null,a);}
 
 /* ---------- main handler ---------- */
-var awaitYes=false,misses=0;
+var awaitYes=false,misses=0,wantVisa=false;
 function handle(q,alts){q=String(q||'').trim();if(!q)return;stopTalk();
  /* pick the best of the recogniser's guesses */
  if(alts&&alts.length>1){if(lead&&lead.s==='phone'){alts.forEach(function(a){if(digits(a).length>digits(q).length)q=a;});}
-  else if(!lead){var b=scoreOf(q).s;alts.forEach(function(a){var s=scoreOf(a).s;if(s>b){b=s;q=a;}});}}
+  else if(!lead){var sc2=function(z){return scoreOf(z).s+(findDest(z)?20:0);},b=sc2(q);alts.forEach(function(a){var s=sc2(a);if(s>b){b=s;q=a;}});}}
  addU(q);inp.value='';
  if(lead)return leadStep(q);
  if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();if(CANCEL.test(q))return bot('Okay ji. Ask me anything else about your travel plans.');}
  if(/talk to our team/i.test(q)||TEAM.test(q))return startLead();
+ var x=findDest(q);
+ if(x){misses=0;var r=destAnswer(x,wantVisa&&!VISA_RX.test(q)?q+' visa':q);wantVisa=false;awaitYes=true;return bot(r.a+'\n\nWould you like our team to call you? Just say yes.',r.l);}
  var it=match(q);
  if(!it){misses++;if(misses>=2){misses=0;awaitYes=true;return bot('Sorry, I could not catch that properly. Shall I ask our travel expert to call you? Just say yes.');}
   return bot('Sorry, I did not catch that. Please say it once more, for example "Dubai holiday", "visa", "passport" or "Jain yatra".');}
  misses=0;
+ if(it.wantC){wantVisa=true;return bot(it.a,it.l);}
  if(it.lead){awaitYes=true;return bot(it.a,it.l);}
- if(it.id==='ty'||it.id==='hi')return bot(it.a,it.l);
+ if(it.id==='ty'||it.id==='hi'||it.id==='dom'||it.id==='intl')return bot(it.a,it.l);
  awaitYes=true;bot(it.a+'\n\nWould you like our team to call you? Just say yes.',it.l);}
 
 /* ---------- speech in (free browser recognition, Indian English) ---------- */
@@ -330,9 +352,61 @@ addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(chk);},{passi
 })();
 """
 
+ALIASES = {
+ "uae":["dubai","uae","abu dhabi","emirates","दुबई"],"thailand":["thailand","bangkok","phuket","pattaya","krabi","थाईलैंड"],
+ "singapore":["singapore","सिंगापुर"],"malaysia":["malaysia","kuala lumpur","langkawi","मलेशिया"],"vietnam":["vietnam","hanoi","ho chi minh","da nang","वियतनाम"],
+ "schengen":["europe","schengen","switzerland","swiss","paris","france","italy","germany","यूरोप"],"uk":["uk","london","england","united kingdom","britain","लंदन"],
+ "usa":["usa","america","united states","new york","अमेरिका"],"canada":["canada","toronto","vancouver","कनाडा"],"australia":["australia","sydney","melbourne","ऑस्ट्रेलिया"],
+ "japan":["japan","tokyo","जापान"],"srilanka":["sri lanka","srilanka","colombo","श्रीलंका"],"maldives":["maldives","maldive","मालदीव"],"nepal":["nepal","kathmandu","pokhara","नेपाल"],
+ "bhutan":["bhutan","thimphu","paro","भूटान"],"mauritius":["mauritius","मॉरीशस"],"seychelles":["seychelles"],"indonesia":["bali","indonesia","बाली"],
+ "hongkong":["hong kong","hongkong"],"philippines":["philippines","manila"],"qatar":["qatar","doha"],"turkey":["turkey","turkiye","istanbul","cappadocia","तुर्की"],
+ "georgia":["georgia","tbilisi"],"azerbaijan":["azerbaijan","baku"],"kenya":["kenya","masai mara","nairobi"],"oman":["oman","muscat"],
+ "southkorea":["south korea","korea","seoul"],"newzealand":["new zealand","auckland","queenstown"],"egypt":["egypt","cairo","मिस्र"],
+ "kashmir-tour-package":["kashmir","srinagar","gulmarg","pahalgam","sonmarg","कश्मीर"],"kerala-tour-package":["kerala","munnar","alleppey","alappuzha","thekkady","केरल"],
+ "manali-tour-package":["manali","kullu","solang","मनाली"],"leh-ladakh-tour-package":["leh","ladakh","pangong","लद्दाख"],"goa-tour-package":["goa","गोवा"],
+ "rajasthan-tour-package":["rajasthan","jaipur","udaipur","jodhpur","jaisalmer","राजस्थान"],"andaman-tour-package":["andaman","port blair","havelock","अंडमान"],
+ "char-dham-yatra-package":["char dham","chardham","kedarnath","badrinath","yamunotri","gangotri","चार धाम","केदारनाथ"],
+}
+TOUR_VISA = {"dubai-tour-package":"uae","thailand-tour-package":"thailand","bali-tour-package":"indonesia","singapore-tour-package":"singapore",
+ "maldives-tour-package":"maldives","europe-tour-package":"schengen","sri-lanka-tour-package":"srilanka"}
+EXTRA_IN = [("Shimla",["shimla","kufri","शिमला"]),("Sikkim",["sikkim","gangtok","सिक्किम"]),("Darjeeling",["darjeeling","दार्जिलिंग"]),("Ooty",["ooty"]),
+ ("Coorg",["coorg"]),("Meghalaya",["meghalaya","shillong"]),("Mussoorie",["mussoorie"]),("Nainital",["nainital"]),("Rishikesh",["rishikesh","haridwar"]),
+ ("Varanasi",["varanasi","kashi","banaras"]),("Ayodhya",["ayodhya"]),("Kutch",["kutch","rann of kutch"]),("Mahabaleshwar",["mahabaleshwar"]),("Lonavala",["lonavala"]),
+ ("Vaishno Devi",["vaishno devi","vaishno"]),("Tirupati",["tirupati"]),("Gujarat",["gujarat","dwarka","somnath"]),("Himachal",["himachal","dharamshala","dalhousie"])]
+
+def dests():
+    import re, tours, visa
+    bad = re.compile(r"on arrival|e-visa|evisa|online|free|vfs|a visa is needed", re.I)
+    adm = re.compile(r"visa|permit|acclimat|card|registration|booked|help|included", re.I)
+    vis = {}
+    for c in visa.COUNTRIES:
+        k, name, docs = c[0], c[2], c[4]
+        slug = tours.VISA_SLUG.get(k, k if k != "indonesia" else "indonesia-bali")
+        import os
+        url = f"/visa/{slug}/" if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visa", slug)) else "/visa/"
+        vis[k] = {"n": name.replace(" / UAE", "").replace(" (Schengen)", "").replace(" (Bali)", ""), "u": url,
+                  "d": [d for d in visa.clean_docs(docs) if not bad.search(d)][:4],
+                  "w": visa.WHEN.get(k) or "", "b": visa.BIOMETRICS.get(k) or ""}
+    out, used = [], set()
+    for t in tours.DEST:
+        if t["type"] == "Yatra" and "jain" in t["slug"]: continue
+        vk = TOUR_VISA.get(t["slug"])
+        e = {"n": t["name"].replace(" (Switzerland & Paris)", ""), "a": ALIASES.get(t["slug"], []) + (ALIASES.get(vk, []) if vk else []),
+             "i": t["type"] == "India" or t["type"] == "Yatra", "p": t["nights"], "h": [h for h in t["hl"] if not adm.search(h)][:3],
+             "bt": t["best"].split(";")[0], "u": f"/tours/{t['slug']}/"}
+        if vk: e["v"] = vis[vk]; used.add(vk)
+        out.append(e)
+    for k, v in vis.items():
+        if k in used: continue
+        out.append({"n": v["n"], "a": ALIASES.get(k, [v["n"].lower()]), "i": False, "u": "/international-holiday-packages/", "v": v})
+    for n, a in EXTRA_IN:
+        out.append({"n": n, "a": a, "i": True, "u": "/domestic-holiday-packages/"})
+    return out
+
 def write(root):
     import os
-    js = JS.replace("__SB__", SB_URL).replace("__KEY__", SB_KEY)
+    import json
+    js = JS.replace("__DESTS__", json.dumps(dests(), ensure_ascii=False)).replace("__SB__", SB_URL).replace("__KEY__", SB_KEY)
     os.makedirs(os.path.join(root, "js"), exist_ok=True)
     with open(os.path.join(root, "js", "voice.js"), "w") as f:
         f.write(js)
