@@ -164,7 +164,10 @@ pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class=
 d.body.appendChild(back);d.body.appendChild(pan);d.body.appendChild(tip);d.body.appendChild(fab);
 var log=pan.querySelector('.vx-log'),chips=pan.querySelector('.vx-ch'),stat=pan.querySelector('.vx-st'),sx=pan.querySelector('.vx-sx'),
  form=pan.querySelector('form'),inp=pan.querySelector('.vx-in'),mic=pan.querySelector('.vx-mc'),mu=pan.querySelector('.vx-mu');
-CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=c;b.onclick=function(){handle(c);};chips.appendChild(b);});
+CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=c;b.onclick=function(){chipTap(c);};chips.appendChild(b);});
+/* a chip always switches to its own topic, even in the middle of taking details */
+function chipTap(c){if(/talk to our team/i.test(c)&&lead){addU(c);var Q={name:'May I know your good name?',phone:'Please tell me your 10-digit mobile number.',confirm:'Is your number correct?',need:'Where would you like to go, or which service do you need?',pax:'How many people are travelling?'};return bot(Q[lead.s]||'Please continue.');}
+ lead=null;awaitYes=false;wantVisa=false;handle(c);}
 
 /* ---------- speech out (free browser voices, Indian accent first) ---------- */
 var TTS='speechSynthesis' in window,muted=false,voice=null;
@@ -277,6 +280,8 @@ function handle(q,alts){q=String(q||'').trim();if(!q)return;stopTalk();
  if(alts&&alts.length>1){if(lead&&lead.s==='phone'){alts.forEach(function(a){if(digits(a).length>digits(q).length)q=a;});}
   else if(!lead){var sc2=function(z){return scoreOf(z).s+(findDest(z)?20:0);},b=sc2(q);alts.forEach(function(a){var s=sc2(a);if(s>b){b=s;q=a;}});}}
  addU(q);inp.value='';
+ /* a topic said/typed instead of a name or number: leave the form and answer the topic */
+ if(lead&&(lead.s==='name'||(lead.s==='phone'&&!digits(q)))&&(findDest(q)||match(q))&&!/^(my name|name is|i am|i'm|this is|mera naam)/i.test(q)){lead=null;awaitYes=false;}
  if(lead)return leadStep(q);
  if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();if(CANCEL.test(q))return bot('Okay ji. Ask me anything else about your travel plans.');}
  if(/talk to our team/i.test(q)||TEAM.test(q))return startLead();

@@ -206,7 +206,7 @@ function chk(){q=0;w.style.pointerEvents='none';const r=w.getBoundingClientRect(
 const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top+r.height*fy])).some(([x,y])=>{const e=document.elementFromPoint(x,y);return e&&e!==w&&e.closest('a,button,input,select,textarea,label,summary');});
 w.style.pointerEvents='';w.classList.toggle('tuck',hit);} /* hide the WhatsApp bubble while it would cover a button or form field */
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(chk);},{passive:true});addEventListener('resize',chk);addEventListener('load',chk);chk();})();</script>
-<script src="../js/voice.js?v=f4c2e27c" defer></script>
+<script src="../js/voice.js?v=a5dd5a80" defer></script>
 <script>(function(){var d=document.documentElement,h=document.querySelector('header.site');
 function hdr(){if(h)d.style.setProperty('--hdr',Math.round(h.getBoundingClientRect().height)+'px');}
 function fit(){var b=document.querySelector('header.site .brand b');if(!b)return;b.style.removeProperty('font-size');
