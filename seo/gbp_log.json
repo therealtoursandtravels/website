@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-12",
+    "weekday": "Saturday",
+    "period": "last_30d",
+    "impressions": 340,
+    "call_clicks": 8,
+    "website_clicks": 6,
+    "direction_requests": 44,
+    "top_keywords": [
+      {"keyword": "real", "users": 72},
+      {"keyword": "the real tours and travels", "users": "<threshold"},
+      {"keyword": "real tours and travels", "users": "<threshold"},
+      {"keyword": "travel agency near me", "users": "<threshold"},
+      {"keyword": "real mumbai tours", "users": "<threshold"},
+      {"keyword": "attractions", "users": "<threshold"}
+    ],
+    "reviews_replied_today": 0,
+    "reviews_in_last_30d": 6,
+    "health": {
+      "voice_of_merchant": true,
+      "pending_edits": false,
+      "google_updated": false,
+      "title_ok": true,
+      "phone_ok": true,
+      "website_ok": true,
+      "description_ok": true
+    },
+    "improvement_type": "Saturday – post quality",
+    "changes_today": "None needed. All 6 GBP posts from 6–11 Dec 2026 are LIVE (none rejected). All reviews in the last 30 days already had replies. First log entry."
+  }
+]
