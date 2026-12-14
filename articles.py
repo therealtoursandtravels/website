@@ -4,6 +4,95 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "char-dham-yatra-registration-guide",
+"img": "c-yatra.jpg",
+"img_alt": "Pilgrims on the Himalayan route of the Char Dham Yatra in Uttarakhand",
+"date": "2026-12-14",
+"title": "Char Dham Yatra Registration Guide: Step-by-Step for Pilgrims from India",
+"h1": "Char Dham Yatra Registration: A Simple Step-by-Step Guide",
+"desc": "How to register for the Char Dham Yatra – the official Uttarakhand portal, Tourist Care app, WhatsApp and offline counters, ID needed, health checks, helicopter booking rules and when to plan for the 2027 season.",
+"intro": "Every year lakhs of devotees from across India travel to Yamunotri, Gangotri, Kedarnath and Badrinath in the Garhwal Himalaya. Registration with the Uttarakhand government is compulsory for every pilgrim, and your registration letter is checked along the route and at the shrines. The process is simple once you know the steps. This guide explains how Char Dham Yatra registration works, what you need, and how to plan well ahead of the next season, which usually begins in late April or May.",
+"body": """
+<h2>Is Char Dham Yatra registration compulsory?</h2>
+<p>Yes. The Uttarakhand Tourism Development Board makes registration <b>compulsory for all pilgrims</b> visiting the four dhams (and Hemkund Sahib). The official portal asks pilgrims to keep the registration letter ready at verification points and to verify themselves on reaching each shrine. Pilgrims without registration can be stopped at check points, so treat it as the first step of your planning, before you lock hotels or cabs.</p>
+<p>Registration is a free exercise on the official portal. Be careful of unofficial websites or people offering to "register" you for a charge – always use the government channels listed below.</p>
+
+<h2>Four ways to register</h2>
+<ul class="ticks">
+<li><b>Official website:</b> registrationandtouristcare.uk.gov.in – the Uttarakhand Tourist Care portal for Char Dham and Hemkund Sahib registration.</li>
+<li><b>Mobile app:</b> "Tourist Care Uttarakhand", available on Android and iPhone.</li>
+<li><b>WhatsApp:</b> send "Yatra" to the official number <b>8394833833</b> and follow the step-by-step questions. Up to five pilgrims can be registered from one WhatsApp number.</li>
+<li><b>Offline counters:</b> physical registration points are set up during the season at places such as Haridwar and Rishikesh, and at points on the yatra route. These are useful for elders who are not comfortable with phones, but queues can be long in the peak weeks, so online registration is better wherever possible.</li>
+</ul>
+<p>The official toll-free tourist helpline is <b>1364</b>, which you can call for registration questions during the season.</p>
+
+<h2>Step-by-step online registration</h2>
+<ol>
+<li><b>Create an account</b> on the portal or app with your name and mobile number, and verify it with the OTP.</li>
+<li><b>Add each pilgrim</b> travelling with you – name, age, gender, address and ID details. For Indian pilgrims, Aadhaar is commonly used for identity verification.</li>
+<li><b>Choose the dhams and dates</b> you plan to visit – all four, Do Dham (usually Kedarnath and Badrinath) or a single dham. Keep a realistic gap between dhams; the WhatsApp guide mentions a two-day gap between two dhams.</li>
+<li><b>Answer the health questions</b> honestly – the form asks whether you have heart conditions, asthma, diabetes or any other serious illness.</li>
+<li><b>Download the Yatra Registration Letter</b> with its QR code. Keep a printout and a copy on your phone for every member of the group.</li>
+</ol>
+<p>Make sure the dates you register match the plan you actually follow. If your plan changes, update or re-register for the new dates rather than travelling on an old letter.</p>
+
+<h2>Documents to carry on the yatra</h2>
+<ul class="ticks">
+<li>Yatra Registration Letter with QR code (printed and on your phone) for each pilgrim.</li>
+<li>Original government photo ID used during registration – Aadhaar, passport or voter ID.</li>
+<li>Darshan slot tokens where they are issued at the dham.</li>
+<li>A list of your regular medicines and recent medical reports, especially for senior citizens and anyone with a heart, lung, sugar or blood pressure condition.</li>
+<li>Hotel confirmations and emergency contact numbers written on paper, as the mobile network can be weak in the mountains.</li>
+</ul>
+
+<h2>Helicopter booking for Kedarnath</h2>
+<p>Many families and senior citizens prefer the helicopter to Kedarnath instead of the long trek from Gaurikund. The official portal states that heli services can be booked <b>only through IRCTC</b> (heliyatra.irctc.co.in), and a valid yatra registration is needed to book. The name and ID on the ticket must match the traveller. Helicopter seats get booked out within minutes when slots open, so watch the announcements closely and keep your registration ready in advance. Ignore social media pages or callers selling "confirmed" helicopter tickets – these are a common scam every season.</p>
+
+<h2>Health and fitness: prepare early</h2>
+<p>Kedarnath stands at about 3,580 metres and Yamunotri also involves a steep trek. The weather can change within hours, and nights are cold even in May and June. Pilgrims above 55 and those with heart disease, asthma, diabetes or high blood pressure should get a medical check-up before travelling, and health screening may be carried out on the route.</p>
+<ul class="ticks">
+<li>Start daily walking and stair climbing six to eight weeks before the trip.</li>
+<li>Do not rush – spend a night at a lower place like Guptkashi or Sonprayag before Kedarnath.</li>
+<li>Carry warm layers, a rain jacket, good walking shoes and a small torch.</li>
+<li>Drink enough water and avoid heavy meals before the trek.</li>
+<li>Elders can use a pony, palki (doli) or pithoo on the trek routes – book only at official counters.</li>
+</ul>
+<p>Our <a href="/blog/senior-citizen-travel-tips/">senior citizen travel tips</a> have more ideas for comfortable travel with parents and grandparents.</p>
+
+<h2>When does the Char Dham Yatra open?</h2>
+<p>The shrines close for winter after Diwali and reopen in spring. Traditionally, the opening dates of Gangotri and Yamunotri follow Akshaya Tritiya, the Kedarnath date is announced on Mahashivratri and the Badrinath date on Basant Panchami. In 2026, Gangotri and Yamunotri opened on 19 April, Kedarnath on 22 April and Badrinath on 23 April, and online registration began in early March. For the 2027 season, expect a similar pattern – registration opening a few weeks before the shrines, with exact dates announced by the temple committees early in the year.</p>
+<h3>Best time to go</h3>
+<ul class="ticks">
+<li><b>May to June:</b> the busiest season, with school holidays and the biggest crowds. Plan and book early.</li>
+<li><b>July to August:</b> monsoon months with a higher risk of landslides and road closures. Best avoided, especially with elders.</li>
+<li><b>September to October:</b> clear skies, fewer crowds and lovely views – a very good choice for senior citizens.</li>
+</ul>
+
+<h2>How many days do you need?</h2>
+<ul class="ticks">
+<li><b>Char Dham (all four):</b> usually 10 to 12 days from Haridwar or Dehradun by road.</li>
+<li><b>Do Dham (Kedarnath and Badrinath):</b> about 6 to 7 days.</li>
+<li><b>Kedarnath only:</b> 4 to 5 days by road, fewer if you use the helicopter.</li>
+</ul>
+<p>Pilgrims fly or take a train to Dehradun or Haridwar from Mumbai, Delhi, Ahmedabad, Kolkata, Chennai, Bengaluru, Hyderabad and other cities, and the road journey begins from there. See our <a href="/tours/char-dham-yatra-package/">Char Dham Yatra package</a> for a sample day-by-day plan, or browse all <a href="/yatra-tours/">yatra tours</a>.</p>
+
+<h2>Food, stays and travel insurance</h2>
+<p>Pure vegetarian food is easy to find on the route, and Jain food can be arranged with advance planning – read our <a href="/blog/jain-yatra-guide-tirths-and-jain-food/">Jain yatra and food guide</a>. Hotels in Guptkashi, Sitapur, Barkot, Uttarkashi and Badrinath fill up fast in May and June, so book them along with your registration dates. Because mountain weather and road closures can delay plans, <a href="/insurance/">travel insurance</a> with medical and trip delay cover is a sensible addition for a Himalayan yatra.</p>
+
+<h2>Plan your Char Dham Yatra with The Real Tours and Travels</h2>
+<p>The Real Tours and Travels plans comfortable, well-paced Char Dham and Do Dham yatras for families, senior citizens, Jain and vegetarian groups and community groups from all over India – flights or trains, cabs, hotels, darshan planning and help with registration guidance in one plan. You can also <a href="/customize-your-package/">customise your package</a> to your dates and pace. Call or WhatsApp us on <b>98431 21212</b> to start planning your yatra.</p>
+""",
+"faqs": [
+["Is registration compulsory for the Char Dham Yatra?", "Yes. The Uttarakhand government requires every pilgrim to register for the Char Dham Yatra. The registration letter with QR code is checked along the route and at the shrines."],
+["How can I register for the Char Dham Yatra?", "Use the official portal registrationandtouristcare.uk.gov.in, the Tourist Care Uttarakhand app, the official WhatsApp number 8394833833, or offline counters at places such as Haridwar and Rishikesh during the season."],
+["Is there any fee for Char Dham Yatra registration?", "The official portal describes registration as a free exercise. Avoid unofficial websites or agents who ask for money to register you."],
+["How do I book a helicopter to Kedarnath?", "According to the official portal, helicopter tickets for Kedarnath can be booked only through IRCTC at heliyatra.irctc.co.in, and you need a valid yatra registration to book."],
+["When does Char Dham Yatra registration open?", "Online registration usually opens a few weeks before the shrines reopen in spring. In 2026 it began in early March, and the shrines opened between 19 and 23 April."]
+],
+"related": ["yatra-tours", "senior-citizen-tours", "jain-yatra-tours-with-maharaj"]
+},
+
+{
 "slug": "best-time-to-visit-kashmir",
 "img": "c-kashmir.jpg",
 "img_alt": "Snow-capped mountains and valley in Kashmir",
