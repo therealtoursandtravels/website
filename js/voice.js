@@ -138,21 +138,23 @@ var KB=[
 {id:'ct',k:['contact','phone number','number','call','email','mail','whatsapp','address','office','where are you','location','timing','timings','open','नंबर','पता'],
  a:'You can call or WhatsApp us on '+PHONE+', or email '+EMAIL+'. We are available 24 hours a day, all year round. Our office is in Mulund West, Mumbai, and we serve travellers across India and abroad.',
  l:[L('Contact us','/contact/')]},
-{id:'about',k:['about','who are you','since','history','company','trust','experience'],
+{id:'me',k:['your name','who are you','what is your name','who is this','are you a robot','are you human','jaya','aapka naam','tumhara naam','kaun ho','आपका नाम','जया'],
+ a:'I am Jaya, the travel assistant of The Real Tours and Travels. I can answer your travel questions any time, and for bookings our team will call you back. How can I help you today?'},
+{id:'about',k:['about','since','history','company','trust','experience'],
  a:'The Real Tours and Travels has been crafting journeys since 1981. Thousands of families have travelled with us for holidays, yatras and visas.',
  l:[L('About us','/about/')]},
 {id:'ty',k:['thank you','thanks','thank','ok thanks','bye','goodbye','dhanyavad','shukriya','धन्यवाद','शुक्रिया'],
- a:'Thank you for talking to The Real Tours and Travels. Have a wonderful day, and happy travels!'}
+ a:'Thank you for talking to Jaya at The Real Tours and Travels. Have a wonderful day, and happy travels!'}
 ];
 var CHIPS=['Our services','Visa documents','International holidays','Jain yatra with Maharaj','Honeymoon','Talk to our team'];
 
 /* ---------- build UI ---------- */
 function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
-var fab=el('button','vx-fab',I.mic);fab.type='button';fab.setAttribute('aria-label','Talk to us – voice assistant');
-var tip=el('div','vx-tip','🎙️ Talk to us');
+var fab=el('button','vx-fab',I.mic);fab.type='button';fab.setAttribute('aria-label','Talk to Jaya – travel assistant');
+var tip=el('div','vx-tip','🎙️ Talk to Jaya');
 var back=el('div','vx-back');
-var pan=el('div','vx-pan');pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Voice assistant');pan.setAttribute('aria-modal','false');
-pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class="vx-tt"><b>Travel Assistant</b><small><i></i>The Real Tours and Travels · Online 24/7</small></div>'+
+var pan=el('div','vx-pan');pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Jaya – travel assistant');pan.setAttribute('aria-modal','false');
+pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class="vx-tt"><b>Jaya</b><small><i></i>Travel assistant · Online 24/7</small></div>'+
 '<button type="button" class="vx-ib vx-mu" aria-label="Turn voice replies off">'+I.snd+'</button><button type="button" class="vx-ib vx-cl" aria-label="Close">'+I.x+'</button></div>'+
 '<div class="vx-log" aria-live="polite"></div><div class="vx-ch"></div><div class="vx-st"><span class="vx-eq"><i></i><i></i><i></i><i></i></span><span class="vx-sx"></span></div>'+
 '<form class="vx-ft" autocomplete="off"><input class="vx-in" type="text" placeholder="Type or tap the mic…" aria-label="Your message" maxlength="300" enterkeyhint="send">'+
@@ -323,7 +325,7 @@ function open(){opened=true;pan.classList.add('on');fab.classList.add('hide');ti
  if(small()){back.classList.add('on');d.body.classList.add('vx-lock');}
  var jp=d.getElementById('jpop');if(jp&&!jp.hidden){var jx=jp.querySelector('.jpx');if(jx)jx.click();}
  if(!greeted){greeted=true;var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  bot('Namaste, '+g.toLowerCase()+'! Welcome to The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.');}
+  bot('Namaste, '+g.toLowerCase()+'! I am Jaya, your travel assistant at The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.');}
  else if(!small())setTimeout(function(){inp.focus();},250);}
 function close(){opened=false;pan.classList.remove('on');back.classList.remove('on');d.body.classList.remove('vx-lock');fab.classList.remove('hide');
  handsFree=false;stopTalk();if(listening&&rec){try{rec.abort();}catch(_){}}stopListen();}
