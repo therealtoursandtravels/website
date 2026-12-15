@@ -33,7 +33,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 .rwf{display:flex;flex-wrap:wrap;gap:8px}.rwf input,.rwf select{padding:9px;border:1px solid var(--line);border-radius:10px;flex:1 1 160px}#rwDrawer h3{margin:22px 0 6px}#rwDrawer table{width:100%}
 </style></head><body>
 <header><img src="/img/logo.png" alt="The Real Tours and Travels logo"><div><b>The Real Tours and Travels</b><small>Office admin – staff only</small></div><span class="sp"></span>
-<span id="who" class="msg"></span><button class="btn o s" id="btnGroups" hidden>🧑‍🤝‍🧑 Group trips</button><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
+<span id="who" class="msg"></span><button class="btn o s" id="btnGroups" hidden>🧑‍🤝‍🧑 Group trips</button><button class="btn o s" id="btnAgents" hidden>🤝 Agents</button><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
 <main>
 <div id="vLoading" class="empty">Loading…</div>
 
@@ -95,7 +95,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <script src="/js/supabase.js"></script>
 <script>
 (function(){
-const c=supabase.createClient("https://byvytpxqqgjschknqpms.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA",{auth:{persistSession:true,autoRefreshToken:true}});
+const c=supabase.createClient("https://byvytpxqqgjschknqpms.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA",{auth:{persistSession:true,autoRefreshToken:true}});window.rttAdminClient=()=>Promise.resolve(c);
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]);
 const views=['vLoading','vLogin','vDenied','vApp'];const view=v=>views.forEach(x=>$('#'+x).hidden=x!==v);
 const STAT=['new','quoted','confirmed','completed','cancelled'];
@@ -281,5 +281,43 @@ $('#fAdd').addEventListener('submit',async e=>{e.preventDefault();const em=e.tar
  const {data,error}=await c.rpc('add_admin',{p_email:em});$('#admMsg').textContent=error?error.message:data;if(!error){e.target.reset();admins();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.drawer').forEach(d=>d.hidden=true);});
 start();
+})();
+</script><div class="drawer" id="agDrawer" hidden><div class="panel" style="width:min(820px,100%)">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>🤝 B2B travel agents</h2><button class="btn o s" id="agClose">Close</button></div>
+<p class="msg">Approve agents, set commission and credit limit, add wallet recharges and confirm agent bookings (the net amount is debited from their wallet).</p>
+<h3>Agents</h3><div style="overflow:auto"><table><thead><tr><th>Agency</th><th>Contact</th><th>Status</th><th>Comm.</th><th>Wallet</th><th></th></tr></thead><tbody id="agRows"></tbody></table></div>
+<div id="agEdit" hidden class="card" style="margin-top:14px"><h3 style="margin-top:0" id="agEt"></h3><div class="kv" id="agKv"></div>
+<div class="rwf"><select id="agSt"><option value="pending">pending</option><option value="approved">approved</option><option value="rejected">rejected</option><option value="suspended">suspended</option></select>
+<input id="agCom" type="number" min="0" max="50" step="0.5" placeholder="Commission %"><input id="agLim" type="number" min="0" step="1000" placeholder="Credit limit ₹"></div>
+<label>Notes<textarea id="agNotes" maxlength="500"></textarea></label><button class="btn" id="agSave" style="margin-top:8px">Save agent</button>
+<h3>Wallet entry</h3><div class="rwf"><select id="agWw"><option value="cash">Agent wallet</option><option value="credit">Credit wallet</option></select>
+<select id="agWk"><option value="recharge">Recharge (+)</option><option value="refund">Refund (+)</option><option value="credit_repay">Credit repaid (+)</option><option value="adjust">Adjustment (+/−)</option></select>
+<input id="agWa" type="number" step="0.01" placeholder="Amount ₹"><input id="agWr" placeholder="Ref (Razorpay payment ID)"><input id="agWn" placeholder="Note"></div>
+<button class="btn" id="agWadd" style="margin-top:8px">Add entry</button><p class="msg" id="agMsg"></p>
+<h3>Booking requests</h3><div id="agBk"></div></div></div></div><script>
+(function(){
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const btn=$('#btnAgents');if(!btn)return;
+const wait=setInterval(()=>{if(!$('#vApp').hidden){btn.hidden=false;clearInterval(wait);}},800);
+let C=null,cur=null;
+async function client(){if(!C)C=await window.rttAdminClient();return C;}
+async function list(){const c=await client();const {data}=await c.from('agents').select('*').order('created_at',{ascending:false});
+ const rows=[];for(const a of (data||[])){const {data:w}=await c.rpc('agent_wallets',{p_agent:a.user_id});a._w=w;rows.push(a);}
+ $('#agRows').innerHTML=rows.length?rows.map(a=>'<tr class="r" data-id="'+a.user_id+'"><td><b>'+E(a.company)+'</b><br><small>'+E(a.city||'')+'</small></td><td>'+E(a.contact_name)+'<br><small>'+E(a.phone)+' · '+E(a.email)+'</small></td><td><span class="st '+(a.status==='approved'?'confirmed':a.status==='pending'?'new':'cancelled')+'">'+a.status+'</span></td><td>'+Number(a.commission_pct)+'%</td><td>'+(a._w?inr(a._w.cash)+'<br><small>credit '+inr(a._w.credit_used)+' / '+inr(a._w.credit_limit)+'</small>':'')+'</td><td>›</td></tr>').join(''):'<tr><td colspan="6" class="empty">No agents yet.</td></tr>';
+ document.querySelectorAll('#agRows tr[data-id]').forEach(r=>r.onclick=()=>open(rows.find(x=>x.user_id===r.dataset.id)));}
+async function open(a){cur=a;$('#agEdit').hidden=false;$('#agEt').textContent=a.company;
+ $('#agKv').innerHTML=[['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['City',a.city],['GSTIN',a.gstin],['PAN',a.pan],['IATA / reg.',a.iata],['Registered',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
+ $('#agSt').value=a.status;$('#agCom').value=a.commission_pct;$('#agLim').value=a.credit_limit;$('#agNotes').value=a.admin_notes||'';$('#agMsg').textContent='';
+ const c=await client();const {data:bk}=await c.from('agent_bookings').select('*').eq('agent_id',a.user_id).order('created_at',{ascending:false});
+ $('#agBk').innerHTML=(bk||[]).length?bk.map(b=>'<div class="card" style="margin:8px 0"><b>AB-'+b.id.slice(0,6).toUpperCase()+'</b> · '+E(b.service)+' · '+E(b.travel_date||'')+' · '+E(b.pax||'')+' pax · <span class="st '+(b.status==='confirmed'?'confirmed':'new')+'">'+b.status+'</span><p style="white-space:pre-wrap;margin:6px 0">'+E(b.details)+'</p>'+(b.status==='confirmed'?'<small>Net '+inr(b.net_amount)+' from '+b.paid_from+' wallet</small>':'<div class="rwf"><input type="number" step="0.01" placeholder="Net amount ₹" data-n="'+b.id+'"><select data-f="'+b.id+'"><option value="cash">Agent wallet</option><option value="credit">Credit wallet</option></select><button class="btn s" data-c="'+b.id+'">Confirm &amp; debit</button><select data-s="'+b.id+'"><option value="">Set status…</option><option>quoted</option><option>cancelled</option><option>completed</option></select></div>')+'</div>').join(''):'<p class="msg">No booking requests.</p>';
+ document.querySelectorAll('[data-c]').forEach(x=>x.onclick=async()=>{const id=x.dataset.c;const {error}=await c.rpc('admin_agent_confirm',{p_booking:id,p_net:parseFloat(document.querySelector('[data-n="'+id+'"]').value),p_from:document.querySelector('[data-f="'+id+'"]').value,p_notes:null});$('#agMsg').textContent=error?error.message:'Booking confirmed and wallet debited.';$('#agMsg').className='msg'+(error?' err':'');await list();open(cur);});
+ document.querySelectorAll('[data-s]').forEach(x=>x.onchange=async()=>{if(!x.value)return;const {error}=await c.from('agent_bookings').update({status:x.value,updated_at:new Date().toISOString()}).eq('id',x.dataset.s);$('#agMsg').textContent=error?error.message:'Status updated.';open(cur);});}
+$('#agSave').onclick=async()=>{const c=await client();const {error}=await c.rpc('admin_agent_update',{p_agent:cur.user_id,p_status:$('#agSt').value,p_commission:parseFloat($('#agCom').value)||0,p_credit_limit:parseFloat($('#agLim').value)||0,p_notes:$('#agNotes').value});$('#agMsg').textContent=error?error.message:'Saved.';$('#agMsg').className='msg'+(error?' err':'');list();};
+$('#agWadd').onclick=async()=>{const c=await client();const k=$('#agWk').value;let a=parseFloat($('#agWa').value);if(!a){$('#agMsg').textContent='Enter an amount.';return;}if(k!=='adjust')a=Math.abs(a);
+ const {error}=await c.rpc('admin_agent_wallet',{p_agent:cur.user_id,p_wallet:$('#agWw').value,p_amount:a,p_kind:k,p_ref:$('#agWr').value.trim()||null,p_note:$('#agWn').value.trim()||null});
+ $('#agMsg').textContent=error?error.message:'Entry added.';$('#agMsg').className='msg'+(error?' err':'');if(!error){$('#agWa').value='';$('#agWr').value='';$('#agWn').value='';}list();};
+btn.onclick=()=>{$('#agDrawer').hidden=false;$('#agEdit').hidden=true;list();};
+$('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();
 </script></body></html>

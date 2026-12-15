@@ -914,3 +914,15 @@ header.site .brand b{display:block;white-space:nowrap}
 .vrates{min-width:min(280px,100%)!important;max-width:100%;box-sizing:border-box}.vhead>*{min-width:0;max-width:100%}
 /* tracking field shows its full hint */
 #trk_ref{width:100%;max-width:340px;box-sizing:border-box;text-transform:none}
+
+.ag-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
+.ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ag-stat b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--red)}.ag-stat span{color:var(--muted);font-size:14px}
+.ag-form{display:grid;gap:12px}.ag-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+.ag-form input,.ag-form select,.ag-form textarea{font:500 15.5px 'Jost',sans-serif;color:var(--ink);padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;min-width:0}
+.ag-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ag-form button{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+.ag-tbl{width:100%;border-collapse:collapse;font-size:14px}.ag-tbl th,.ag-tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.ag-tbl th{color:var(--muted);font-weight:600}
+.ag-tbl .neg{color:var(--red)}.ag-tbl .pos{color:#1b7f3b}
+.ag-msg{min-height:18px;font-size:14px}.ag-msg.err{color:var(--red)}.ag-msg.ok{color:#1b7f3b}
+.ag-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ag-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555}.ag-tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}

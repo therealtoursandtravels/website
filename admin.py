@@ -36,7 +36,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 .rwf{display:flex;flex-wrap:wrap;gap:8px}.rwf input,.rwf select{padding:9px;border:1px solid var(--line);border-radius:10px;flex:1 1 160px}#rwDrawer h3{margin:22px 0 6px}#rwDrawer table{width:100%}
 </style></head><body>
 <header><img src="/img/logo.png" alt="The Real Tours and Travels logo"><div><b>The Real Tours and Travels</b><small>Office admin – staff only</small></div><span class="sp"></span>
-<span id="who" class="msg"></span><button class="btn o s" id="btnGroups" hidden>🧑‍🤝‍🧑 Group trips</button><button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
+<span id="who" class="msg"></span><button class="btn o s" id="btnGroups" hidden>🧑‍🤝‍🧑 Group trips</button>__AGBTN__<button class="btn o s" id="btnRewards" hidden>🎁 Rewards</button><button class="btn o s" id="btnPay" hidden>💳 Payments</button><button class="btn o s" id="btnCars" hidden>🚗 Car quote</button><button class="btn o s" id="btnAdmins" hidden>👥 Admins</button><button class="btn o s" id="btnRefresh" hidden>⟳ Refresh</button><button class="btn s" id="btnOut" hidden>Log out</button></header>
 <main>
 <div id="vLoading" class="empty">Loading…</div>
 
@@ -98,7 +98,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <script src="/js/supabase.js"></script>
 <script>
 (function(){
-const c=supabase.createClient("__SB_URL__","__SB_KEY__",{auth:{persistSession:true,autoRefreshToken:true}});
+const c=supabase.createClient("__SB_URL__","__SB_KEY__",{auth:{persistSession:true,autoRefreshToken:true}});window.rttAdminClient=()=>Promise.resolve(c);
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]);
 const views=['vLoading','vLogin','vDenied','vApp'];const view=v=>views.forEach(x=>$('#'+x).hidden=x!==v);
 const STAT=['new','quoted','confirmed','completed','cancelled'];
@@ -288,4 +288,5 @@ start();
 </script></body></html>"""
 
 def admin_page():
-    return ADMIN_HTML.replace("__SB_URL__", SB_URL).replace("__SB_KEY__", SB_KEY)
+    import agent
+    return ADMIN_HTML.replace("__AGBTN__", agent.ADMIN_BTN).replace("</script></body></html>", "</script>" + agent.ADMIN_HTML + agent.ADMIN_JS + "</body></html>").replace("__SB_URL__", SB_URL).replace("__SB_KEY__", SB_KEY)
