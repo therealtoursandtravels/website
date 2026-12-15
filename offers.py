@@ -16,7 +16,7 @@ def offers_page(root, cta_band):
 <div class="ofcoup"><div class="ofhead" style="margin:0 0 12px"><h2 style="margin:0">Coupon codes</h2><p class="lead" style="margin:4px 0 0">Enter the code in the payment box before you pay online.</p></div>
 <div id="ofList" class="ofcodes"><p class="meta">Loading current offers…</p></div></div>
 <div id="points" class="oftable"><h2>Reward points per booking</h2><table><thead><tr><th>Service</th><th>You earn</th><th>Worth</th></tr></thead><tbody>{rows}</tbody></table>
-<ul class="ticks ofrules"><li>1 point = ₹1. Points can pay up to 10% of a booking.</li><li>Points are added after your booking is confirmed and paid, and are valid for 12 months.</li><li>Log in when you pay to use your points; coupon codes work for everyone.</li><li>Points and coupons have no cash value and cannot be transferred. The Real Tours and Travels may change or end offers at any time; bookings already made are not affected.</li></ul></div>
+<ul class="ticks ofrules"><li>1 point = ₹1. Points can pay up to 10% of a booking.</li><li>Points are added after your booking is confirmed and paid, and are valid for 12 months.</li><li>Welcome points are given once per account; referral points are given once, on your friend's first booking. Each booking earns points only once.</li><li>Log in when you pay to use your points; coupon codes work for everyone.</li><li>Points and coupons have no cash value and cannot be transferred. The Real Tours and Travels may change or end offers at any time; bookings already made are not affected.</li></ul></div>
 </div></section>
 {cta_band()}
 <script>(function(){{
