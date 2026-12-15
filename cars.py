@@ -20,7 +20,7 @@ def cars_page(root, svc_form, cta_band):
 <div id="cp_body" class="meta">Loading your quote…</div>
 <div id="cp_pay" class="paynow" hidden><button type="button" class="btn gold paybtn" id="cp_btn">🔒 Pay securely</button><p class="pdmsg" id="cp_msg" role="status" aria-live="polite"></p>
 <p style="font-size:13px;color:var(--muted);margin:6px 0 0">🔒 Secured by Razorpay · By paying you agree to our <a href="{root}terms/">Terms</a> and <a href="{root}cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div><div id="cp_done"></div></div></div></section>
-<script src="{root}js/pay.js?v=1" defer></script>
+<script src="{root}js/pay.js?v=2" defer></script>
 <script>(function(){{const ref=new URLSearchParams(location.search).get('pay');if(!ref)return;const sec=document.getElementById('carpay');sec.hidden=false;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[x]);const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{{maximumFractionDigits:2}});
 const enq=document.getElementById('enquire');if(enq)enq.hidden=true;setTimeout(()=>sec.scrollIntoView({{behavior:'smooth'}}),300);

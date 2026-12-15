@@ -81,8 +81,18 @@
     }).catch(fail);
   };
 
+  W.rttReceipt = function(v){
+    var w = W.open('', '_blank'); if (!w) return;
+    var d = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Receipt ' + esc(v.ref) + '</title><style>body{font:15px/1.5 Arial,sans-serif;color:#222;max-width:680px;margin:30px auto;padding:0 20px}.h{display:flex;gap:16px;align-items:center;border-bottom:2px solid #B3121A;padding-bottom:12px}.h b{color:#B3121A;font-size:20px;display:block}.h small{color:#666;display:block}table{width:100%;border-collapse:collapse;margin:20px 0}td{border:1px solid #e6e6e6;padding:8px 10px}td:first-child{background:#f7f4f4;font-weight:bold;width:38%}.f{color:#666;font-size:12px;border-top:1px solid #e6e6e6;padding-top:10px}@media print{button{display:none}}</style></head><body>' +
+      '<div class="h"><img src="' + location.origin + '/img/logo-permanent.png" width="80" height="80" alt="The Real Tours and Travels logo"><div><b>THE REAL TOURS AND TRAVELS</b><small>204, B10, Rachana Building, Govardhan Nagar, L.B.S. Marg, Mulund West, Mumbai – 400080</small><small>GSTIN 27AMUPK4723E1ZU · +91 98431 21212 · enquiry@therealtoursandtravels.com</small></div></div>' +
+      '<h2>Payment receipt</h2><table><tr><td>Reference</td><td>' + esc(v.ref) + '</td></tr><tr><td>Description</td><td>' + esc(v.description || '') + '</td></tr><tr><td>Amount paid</td><td>' + inr(v.amount) + '</td></tr><tr><td>Razorpay payment ID</td><td>' + esc(v.payment_id) + '</td></tr><tr><td>Date</td><td>' + d + '</td></tr><tr><td>Status</td><td>Paid</td></tr></table>' +
+      '<p class="f">This is a payment acknowledgement. Your tax invoice will be shared by our team. Cancellation &amp; refund policy: www.therealtoursandtravels.com/cancellation-refund-policy/</p><button onclick="print()">Print / Save as PDF</button></body></html>');
+    w.document.close();
+  };
+
   W.rttPaidHtml = function(v, after){
     return '<div class="paidok" role="status"><b>✅ Payment received – ' + inr(v.amount) + '</b><br>Reference <b>' + esc(v.ref) + '</b> · Payment ID ' + esc(v.payment_id) +
-      '<br>' + (after || 'Our team will contact you shortly.') + ' <a href="' + WA + encodeURIComponent('Hi The Real Tours and Travels, I have paid ' + inr(v.amount) + ' online for reference ' + v.ref + ' (payment ID ' + v.payment_id + ').') + '" target="_blank" rel="noopener">WhatsApp us</a> for any help.</div>';
+      '<br>' + (after || 'Our team will contact you shortly.') + ' <a href="' + WA + encodeURIComponent('Hi The Real Tours and Travels, I have paid ' + inr(v.amount) + ' online for reference ' + v.ref + ' (payment ID ' + v.payment_id + ').') + '" target="_blank" rel="noopener">WhatsApp us</a> for any help.<br><button type="button" class="btn outline" style="margin-top:10px" onclick=\'rttReceipt(' + esc(JSON.stringify(v)).replace(/'/g,'&#39;') + ')\'>🧾 Download receipt</button></div>';
   };
 })();
