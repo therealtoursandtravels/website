@@ -925,4 +925,5 @@ header.site .brand b{display:block;white-space:nowrap}
 .ag-tbl{width:100%;border-collapse:collapse;font-size:14px}.ag-tbl th,.ag-tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.ag-tbl th{color:var(--muted);font-weight:600}
 .ag-tbl .neg{color:var(--red)}.ag-tbl .pos{color:#1b7f3b}
 .ag-msg{min-height:18px;font-size:14px}.ag-msg.err{color:var(--red)}.ag-msg.ok{color:#1b7f3b}
+.ag-prev{border:1px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:16px}.ag-prev .ah{display:flex;gap:14px;align-items:center}.ag-prev .ah b{font-size:19px;display:block}.ag-prev .ah em,.ag-prev .ah small{display:block;color:var(--muted);font-size:13.5px}
 .ag-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ag-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555}.ag-tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
