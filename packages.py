@@ -26,14 +26,18 @@ def holiday_packages_page(root, wa_number, cta_band):
 <div class="hpimg"><img src="{root}img/{p["img"]}.jpg" alt="{e(p["name"])}" loading="lazy" width="600" height="400"><span class="hpdur">{p["nights"]}N / {days}D</span></div>
 <div class="hpbody"><h3>{e(p["name"])}</h3><p class="hproute">📍 {e(p["route"])}</p>
 <ul class="hpinc">{"".join(f"<li>{e(x)}</li>" for x in p["inc"])}</ul>
-<details class="hpdet"><summary>Highlights</summary><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in p["highlights"])}</ul></details>
-<div class="hpfoot">{price}<div class="hpbtn"><a class="btn gold" href="{wa}" target="_blank" rel="noopener">Book now</a><a class="btn outline" href="{root}customize-your-package/">Customise</a></div></div></div></article>''')
-    filters = [("all", "All packages"), ("india", "India"), ("international", "International"), ("honeymoon", "Honeymoon"), ("family", "Family"), ("yatra", "Yatra")]
+<dl class="hpfacts"><dt>Hotel</dt><dd>{e(p.get("hotel",""))}</dd><dt>Meals</dt><dd>{e(p.get("meals",""))}</dd><dt>Sightseeing</dt><dd>{e(p.get("sightseeing",""))}</dd><dt>Transfers</dt><dd>{e(p.get("transfers",""))}</dd><dt>Flights</dt><dd>{"✓ Included" if p.get("flights") else "✗ Not included"}</dd></dl>
+<details class="hpdet"><summary>Highlights &amp; day-wise plan</summary><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in p["highlights"])}</ul><ol class="hpdays">{"".join(f"<li><b>Day {i}</b> {e(x)}</li>" for i, x in enumerate(p.get("itinerary", []), 1))}</ol></details>
+<details class="hpdet"><summary>Inclusions &amp; exclusions</summary><div class="hpie"><div><b>Included</b><ul>{"".join(f"<li>{e(x)}</li>" for x in p["inc"])}</ul></div><div><b>Not included</b><ul>{"".join(f"<li>{e(x)}</li>" for x in p.get("exc", []))}</ul></div></div></details>
+<a class="hppdf" href="{root}itineraries/{p["id"]}.pdf" download>⬇ Download PDF itinerary</a>
+<div class="hpfoot">{price}<div class="hpbtn"><a class="btn gold" href="{wa}" target="_blank" rel="noopener">Book now</a><a class="btn outline" href="{root}contact/?dest={__import__("urllib.parse").parse.quote(p["name"]+" package")}#enquire">Enquire</a></div></div></div></article>''')
+    filters = [("all", "All packages"), ("india", "India"), ("international", "International"), ("honeymoon", "Honeymoon"), ("family", "Family"), ("yatra", "Yatra & pilgrimage"), ("jain", "Jain Yatra")]
     fb = "".join(f'<button type="button" class="hpf{" on" if k == "all" else ""}" data-f="{k}">{t}</button>' for k, t in filters)
-    return f"""<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="{root}">Home</a> › Holiday Packages</div><h1>Holiday Packages</h1><p>Ready-made holiday packages with fixed itineraries – pick one, choose your date and book. Want something different? Use Customized Packages.</p></div></div></section>
+    return f"""<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="{root}">Home</a> › Holiday Packages</div><h1>Holiday Packages</h1><p>Ready-made holiday packages with fixed itineraries – pick one, choose your date and book. Want something different? Use Customized Packages.</p><div class="btns"><a class="btn gold" href="{root}customize-your-package/">✨ Customised package enquiry</a></div></div></div></section>
 <section class="hpsec"><div class="wrap">
 <div class="hpfilters" role="tablist">{fb}</div>
 <div class="hpgrid">{"".join(cards)}</div>
+<div class="hpjain"><div><span class="kicker">Jain Yatra &amp; pilgrimage</span><h2>Jain Yatras with our own Maharaj</h2><p>Pure Jain food cooked fresh every day, dharamshala or hotel stays near the temples, and an escort with the group. Char Dham and other yatras are planned at a senior-friendly pace.</p></div><div class="btns"><a class="btn gold" href="{root}jain-yatra-tours-with-maharaj/">Jain yatra tours</a><a class="btn outline" href="{root}yatra-tours/">All yatras</a></div></div>
 <p class="meta hpnote">Prices are per person on twin sharing and depend on travel dates, hotel availability and flights (flights not included unless mentioned). Our team confirms the final price before you pay. GST and TCS as applicable.</p>
 </div></section>
 <section><div class="wrap"><h2>Destination guides</h2><div class="tlinks">{"".join(f'<a class="tlink" href="{root}tours/{d["slug"]}/">{d["name"]}</a>' for d in __import__("tours").DEST)}</div></div></section>
@@ -60,4 +64,9 @@ CSS = """
 .hpprice{display:grid}.hpprice small{font-size:12px;color:var(--muted)}.hpprice b{font-size:22px;color:var(--ink)}.hpprice b.hpreq{font-size:17px;color:var(--wine)}
 .hpbtn{display:flex;gap:8px}.hpbtn .btn{padding:9px 16px;font-size:14px}
 .hpnote{margin-top:18px;text-align:center}
+.hpfacts{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13.5px}.hpfacts dt{font-weight:600;color:var(--muted)}.hpfacts dd{margin:0;color:var(--ink)}
+.hpdays{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px}.hpdays li{margin:4px 0}.hpdays b{color:var(--wine);margin-right:4px}
+.hpie{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;margin-top:8px}.hpie ul{margin:4px 0 0;padding-left:16px}@media(max-width:480px){.hpie{grid-template-columns:1fr}}
+.hppdf{font-size:14px;font-weight:600;color:var(--red);text-decoration:none}
+.hpjain{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:22px}.hpjain h2{margin:4px 0 6px}.hpjain p{margin:0;max-width:640px;color:var(--muted)}
 """

@@ -1,15 +1,481 @@
 {
- "_about": "Ready / fixed-price holiday packages shown on /holiday-packages/. Set 'price' (INR per person, twin sharing) to publish a price; null shows 'Price on request'. 'type': india | international. 'tags' drive the filters.",
+ "_about": "Ready / fixed-price holiday packages shown on /holiday-packages/. Set 'price' (INR per person, twin sharing) to publish a price; null shows 'Price on request'. 'type': india | international. 'tags' drive the filters. 'flights': true if flights are included. 'exc' = exclusions. 'itinerary' = one line per day (used for the PDF itinerary).",
  "packages": [
-  {"id":"kashmir","name":"Kashmir Paradise","nights":5,"type":"india","tags":["family","honeymoon"],"img":"c-kashmir","route":"Srinagar · Gulmarg · Pahalgam · Sonmarg","highlights":["Shikara ride on Dal Lake","Gondola ride at Gulmarg (own cost)","Betaab Valley & Aru Valley at Pahalgam","Day trip to Sonmarg glacier","Houseboat night in Srinagar"],"inc":["Hotels & houseboat","Breakfast & dinner","Private cab","Sightseeing"],"price":null},
-  {"id":"kerala","name":"Kerala Backwaters & Hills","nights":5,"type":"india","tags":["family","honeymoon"],"img":"g-kerala","route":"Kochi · Munnar · Thekkady · Alleppey","highlights":["Tea gardens & Eravikulam National Park, Munnar","Spice plantation & Periyar boat ride, Thekkady","Overnight private houseboat in Alleppey","Fort Kochi walk & Kathakali show"],"inc":["Hotels & houseboat","Breakfast","Private cab","Sightseeing"],"price":null},
-  {"id":"ladakh","name":"Leh Ladakh Adventure","nights":6,"type":"india","tags":["adventure","family"],"img":"c-ladakh","route":"Leh · Nubra Valley · Pangong Lake","highlights":["Acclimatisation day in Leh","Khardung La pass & Nubra sand dunes","Camp stay by Pangong Lake","Monasteries – Thiksey, Hemis, Shey"],"inc":["Hotels & camps","Breakfast & dinner","Private SUV","Inner-line permits"],"price":null},
-  {"id":"golden-triangle","name":"Golden Triangle","nights":5,"type":"india","tags":["family","heritage"],"img":"g-jaipur","route":"Delhi · Agra · Jaipur","highlights":["Old & New Delhi city tour","Taj Mahal at sunrise and Agra Fort","Amber Fort, Hawa Mahal & City Palace, Jaipur","Fatehpur Sikri on the way"],"inc":["Hotels","Breakfast","Private cab","Sightseeing"],"price":null},
-  {"id":"char-dham","name":"Char Dham Yatra","nights":9,"type":"india","tags":["yatra"],"img":"c-yatra","route":"Haridwar · Yamunotri · Gangotri · Kedarnath · Badrinath","highlights":["Ganga aarti at Har Ki Pauri, Haridwar","Darshan at all four Dhams","Help with registration & helicopter / pony bookings","Senior-citizen friendly pace"],"inc":["Hotels","All meals (veg)","Private vehicle","Yatra registration help"],"price":null},
-  {"id":"jain-shikharji","name":"Shikharji Jain Yatra with Maharaj","nights":6,"type":"india","tags":["yatra","jain"],"img":"c-jain","route":"Kolkata · Shikharji (Madhuban) · Pawapuri · Rajgir","highlights":["Our own Maharaj travels with you – pure Jain food","Shikharji parvat vandana","Pawapuri Jal Mandir & Rajgir temples","Dharamshala / hotel stays near temples"],"inc":["Stays","All Jain meals","AC coach / cab","Tour escort"],"price":null},
-  {"id":"dubai","name":"Dubai Delight","nights":4,"type":"international","tags":["family"],"img":"g-dubai","route":"Dubai · Abu Dhabi","highlights":["Desert safari with BBQ dinner","Burj Khalifa 124th floor","Dhow cruise dinner at Marina","Abu Dhabi city tour & grand mosque"],"inc":["Hotel","Breakfast","Transfers","Tours","Visa assistance"],"price":null},
-  {"id":"bali","name":"Bali Escape","nights":5,"type":"international","tags":["honeymoon","family"],"img":"g-bali","route":"Kuta · Ubud · Nusa Penida","highlights":["Ubud rice terraces & temples","Kintamani volcano view","Full-day Nusa Penida island tour","Tanah Lot sunset"],"inc":["Hotels","Breakfast","Private transfers","Tours"],"price":null},
-  {"id":"maldives","name":"Maldives Island Stay","nights":4,"type":"international","tags":["honeymoon"],"img":"g-maldives","route":"Malé · resort island","highlights":["Beach or water villa options","Speedboat / seaplane transfers","Snorkelling & sunset cruise","Meal plans from breakfast to all-inclusive"],"inc":["Resort","Meal plan of your choice","Resort transfers"],"price":null},
-  {"id":"swiss-paris","name":"Swiss & Paris","nights":7,"type":"international","tags":["family","honeymoon"],"img":"g-swiss","route":"Paris · Interlaken · Lucerne · Zurich","highlights":["Eiffel Tower & Seine river cruise","Jungfraujoch – Top of Europe","Mt. Titlis & Lake Lucerne","Swiss Travel Pass included"],"inc":["Hotels","Breakfast","Swiss Travel Pass","Tours","Schengen visa assistance"],"price":null}
+  {
+   "id": "kashmir",
+   "name": "Kashmir Paradise",
+   "nights": 5,
+   "type": "india",
+   "tags": [
+    "family",
+    "honeymoon"
+   ],
+   "img": "c-kashmir",
+   "route": "Srinagar · Gulmarg · Pahalgam · Sonmarg",
+   "highlights": [
+    "Shikara ride on Dal Lake",
+    "Gondola ride at Gulmarg (own cost)",
+    "Betaab Valley & Aru Valley at Pahalgam",
+    "Day trip to Sonmarg glacier",
+    "Houseboat night in Srinagar"
+   ],
+   "inc": [
+    "Hotels & houseboat",
+    "Breakfast & dinner",
+    "Private cab",
+    "Sightseeing"
+   ],
+   "price": null,
+   "hotel": "3★ / 4★ hotels + 1 night deluxe houseboat",
+   "meals": "Breakfast & dinner",
+   "sightseeing": "As per itinerary by private cab",
+   "transfers": "Srinagar airport pick-up & drop",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable",
+    "Gondola ride at Gulmarg, pony rides, Aru/Chandanwari local union cabs"
+   ],
+   "itinerary": [
+    "Arrive Srinagar – transfer to houseboat, evening Shikara ride on Dal Lake",
+    "Srinagar – Mughal Gardens and local sightseeing; transfer to hotel",
+    "Day trip to Gulmarg – meadows and Gondola (own cost)",
+    "Srinagar to Pahalgam – Betaab Valley and Aru Valley",
+    "Day trip to Sonmarg – Thajiwas glacier; return to Srinagar",
+    "Departure – transfer to Srinagar airport"
+   ]
+  },
+  {
+   "id": "kerala",
+   "name": "Kerala Backwaters & Hills",
+   "nights": 5,
+   "type": "india",
+   "tags": [
+    "family",
+    "honeymoon"
+   ],
+   "img": "g-kerala",
+   "route": "Kochi · Munnar · Thekkady · Alleppey",
+   "highlights": [
+    "Tea gardens & Eravikulam National Park, Munnar",
+    "Spice plantation & Periyar boat ride, Thekkady",
+    "Overnight private houseboat in Alleppey",
+    "Fort Kochi walk & Kathakali show"
+   ],
+   "inc": [
+    "Hotels & houseboat",
+    "Breakfast",
+    "Private cab",
+    "Sightseeing"
+   ],
+   "price": null,
+   "hotel": "3★ / 4★ hotels + 1 night private houseboat",
+   "meals": "Breakfast (all meals on houseboat)",
+   "sightseeing": "As per itinerary by private cab",
+   "transfers": "Kochi airport pick-up & drop",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable"
+   ],
+   "itinerary": [
+    "Arrive Kochi – drive to Munnar, tea gardens en route",
+    "Munnar – Eravikulam National Park, Mattupetty Dam, Echo Point",
+    "Munnar to Thekkady – spice plantation and Periyar boat ride",
+    "Thekkady to Alleppey – check in to private houseboat, cruise the backwaters",
+    "Alleppey to Kochi – Fort Kochi walk and Kathakali show",
+    "Departure – transfer to Kochi airport"
+   ]
+  },
+  {
+   "id": "ladakh",
+   "name": "Leh Ladakh Adventure",
+   "nights": 6,
+   "type": "india",
+   "tags": [
+    "adventure",
+    "family"
+   ],
+   "img": "c-ladakh",
+   "route": "Leh · Nubra Valley · Pangong Lake",
+   "highlights": [
+    "Acclimatisation day in Leh",
+    "Khardung La pass & Nubra sand dunes",
+    "Camp stay by Pangong Lake",
+    "Monasteries – Thiksey, Hemis, Shey"
+   ],
+   "inc": [
+    "Hotels & camps",
+    "Breakfast & dinner",
+    "Private SUV",
+    "Inner-line permits"
+   ],
+   "price": null,
+   "hotel": "3★ hotels + Swiss camps at Nubra & Pangong",
+   "meals": "Breakfast & dinner",
+   "sightseeing": "As per itinerary by private SUV",
+   "transfers": "Leh airport pick-up & drop",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable",
+    "Oxygen cylinders and medical expenses",
+    "Camel safari and rafting"
+   ],
+   "itinerary": [
+    "Arrive Leh – full rest day to acclimatise",
+    "Leh – Shey, Thiksey and Hemis monasteries, Shanti Stupa",
+    "Leh to Nubra Valley via Khardung La – Hunder sand dunes",
+    "Nubra to Pangong Lake via Shyok – camp stay by the lake",
+    "Pangong to Leh via Chang La",
+    "Leh – Hall of Fame, Magnetic Hill, Sangam",
+    "Departure – transfer to Leh airport"
+   ]
+  },
+  {
+   "id": "golden-triangle",
+   "name": "Golden Triangle",
+   "nights": 5,
+   "type": "india",
+   "tags": [
+    "family",
+    "heritage"
+   ],
+   "img": "g-jaipur",
+   "route": "Delhi · Agra · Jaipur",
+   "highlights": [
+    "Old & New Delhi city tour",
+    "Taj Mahal at sunrise and Agra Fort",
+    "Amber Fort, Hawa Mahal & City Palace, Jaipur",
+    "Fatehpur Sikri on the way"
+   ],
+   "inc": [
+    "Hotels",
+    "Breakfast",
+    "Private cab",
+    "Sightseeing"
+   ],
+   "price": null,
+   "hotel": "3★ / 4★ hotels",
+   "meals": "Breakfast",
+   "sightseeing": "As per itinerary by private cab",
+   "transfers": "Delhi airport / station pick-up & drop",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable"
+   ],
+   "itinerary": [
+    "Arrive Delhi – check in, evening at leisure",
+    "Delhi – Old & New Delhi city tour",
+    "Delhi to Agra – Agra Fort and Mehtab Bagh",
+    "Taj Mahal at sunrise; drive to Jaipur via Fatehpur Sikri",
+    "Jaipur – Amber Fort, Hawa Mahal, City Palace, Jantar Mantar",
+    "Jaipur to Delhi – departure"
+   ]
+  },
+  {
+   "id": "char-dham",
+   "name": "Char Dham Yatra",
+   "nights": 9,
+   "type": "india",
+   "tags": [
+    "yatra"
+   ],
+   "img": "c-yatra",
+   "route": "Haridwar · Yamunotri · Gangotri · Kedarnath · Badrinath",
+   "highlights": [
+    "Ganga aarti at Har Ki Pauri, Haridwar",
+    "Darshan at all four Dhams",
+    "Help with registration & helicopter / pony bookings",
+    "Senior-citizen friendly pace"
+   ],
+   "inc": [
+    "Hotels",
+    "All meals (veg)",
+    "Private vehicle",
+    "Yatra registration help"
+   ],
+   "price": null,
+   "hotel": "Best available hotels / camps near the Dhams",
+   "meals": "All meals (pure veg)",
+   "sightseeing": "All four Dhams by private vehicle",
+   "transfers": "Haridwar / Dehradun pick-up & drop",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable",
+    "Helicopter, pony, palki and doli charges",
+    "Puja and VIP darshan charges"
+   ],
+   "itinerary": [
+    "Arrive Haridwar – Ganga aarti at Har Ki Pauri",
+    "Haridwar to Barkot",
+    "Yamunotri darshan (trek / pony); return to Barkot",
+    "Barkot to Uttarkashi",
+    "Gangotri darshan; return to Uttarkashi",
+    "Uttarkashi to Guptkashi / Sitapur",
+    "Kedarnath darshan (trek / helicopter)",
+    "Return from Kedarnath; drive to Badrinath area",
+    "Badrinath darshan, Mana village; drive towards Rudraprayag",
+    "Drive back to Haridwar / Dehradun – departure"
+   ]
+  },
+  {
+   "id": "jain-shikharji",
+   "name": "Shikharji Jain Yatra with Maharaj",
+   "nights": 6,
+   "type": "india",
+   "tags": [
+    "yatra",
+    "jain"
+   ],
+   "img": "c-jain",
+   "route": "Kolkata · Shikharji (Madhuban) · Pawapuri · Rajgir",
+   "highlights": [
+    "Our own Maharaj travels with you – pure Jain food",
+    "Shikharji parvat vandana",
+    "Pawapuri Jal Mandir & Rajgir temples",
+    "Dharamshala / hotel stays near temples"
+   ],
+   "inc": [
+    "Stays",
+    "All Jain meals",
+    "AC coach / cab",
+    "Tour escort"
+   ],
+   "price": null,
+   "hotel": "Dharamshala / hotel stays near the temples",
+   "meals": "All meals – pure Jain food by our own Maharaj",
+   "sightseeing": "All tirths as per itinerary",
+   "transfers": "Kolkata pick-up & drop by AC coach / cab",
+   "flights": false,
+   "exc": [
+    "Flights / train tickets (we can book them for you)",
+    "Entry tickets, ropeways and activities not mentioned",
+    "Personal expenses, tips and porterage",
+    "Travel insurance",
+    "GST as applicable",
+    "Doli / palki charges for Shikharji parvat"
+   ],
+   "itinerary": [
+    "Arrive Kolkata – Jain temples darshan",
+    "Kolkata to Madhuban (Shikharji)",
+    "Shikharji parvat vandana",
+    "Madhuban – darshan at the temples below the parvat",
+    "Madhuban to Pawapuri – Jal Mandir darshan",
+    "Pawapuri to Rajgir – temples and Vaibhar Giri",
+    "Departure from Patna / Kolkata"
+   ]
+  },
+  {
+   "id": "dubai",
+   "name": "Dubai Delight",
+   "nights": 4,
+   "type": "international",
+   "tags": [
+    "family"
+   ],
+   "img": "g-dubai",
+   "route": "Dubai · Abu Dhabi",
+   "highlights": [
+    "Desert safari with BBQ dinner",
+    "Burj Khalifa 124th floor",
+    "Dhow cruise dinner at Marina",
+    "Abu Dhabi city tour & grand mosque"
+   ],
+   "inc": [
+    "Hotel",
+    "Breakfast",
+    "Transfers",
+    "Tours",
+    "Visa assistance"
+   ],
+   "price": null,
+   "hotel": "3★ / 4★ hotel in Dubai",
+   "meals": "Breakfast + BBQ dinner (safari) + dinner (dhow cruise)",
+   "sightseeing": "Tours on sharing basis as per itinerary",
+   "transfers": "Dubai airport pick-up & drop",
+   "flights": false,
+   "exc": [
+    "International flights (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Optional tours and activities not mentioned",
+    "Personal expenses and tips",
+    "Travel insurance",
+    "GST and TCS as applicable",
+    "UAE visa fee (visa assistance included)",
+    "Tourism Dirham fee paid at the hotel"
+   ],
+   "itinerary": [
+    "Arrive Dubai – evening Dhow cruise dinner at Marina",
+    "Dubai city tour and Burj Khalifa 124th floor",
+    "Desert safari with BBQ dinner",
+    "Abu Dhabi city tour and Grand Mosque",
+    "Departure – transfer to Dubai airport"
+   ]
+  },
+  {
+   "id": "bali",
+   "name": "Bali Escape",
+   "nights": 5,
+   "type": "international",
+   "tags": [
+    "honeymoon",
+    "family"
+   ],
+   "img": "g-bali",
+   "route": "Kuta · Ubud · Nusa Penida",
+   "highlights": [
+    "Ubud rice terraces & temples",
+    "Kintamani volcano view",
+    "Full-day Nusa Penida island tour",
+    "Tanah Lot sunset"
+   ],
+   "inc": [
+    "Hotels",
+    "Breakfast",
+    "Private transfers",
+    "Tours"
+   ],
+   "price": null,
+   "hotel": "4★ hotels in Kuta and Ubud",
+   "meals": "Breakfast",
+   "sightseeing": "Private tours as per itinerary",
+   "transfers": "Bali airport pick-up & drop (private)",
+   "flights": false,
+   "exc": [
+    "International flights (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Optional tours and activities not mentioned",
+    "Personal expenses and tips",
+    "Travel insurance",
+    "GST and TCS as applicable",
+    "Bali tourist levy",
+    "Fast-boat fare for Nusa Penida if not mentioned"
+   ],
+   "itinerary": [
+    "Arrive Bali – transfer to Kuta hotel",
+    "Tanah Lot sunset tour",
+    "Full-day Nusa Penida island tour",
+    "Kintamani volcano view; transfer to Ubud",
+    "Ubud – rice terraces, temples and art market",
+    "Departure – transfer to Bali airport"
+   ]
+  },
+  {
+   "id": "maldives",
+   "name": "Maldives Island Stay",
+   "nights": 4,
+   "type": "international",
+   "tags": [
+    "honeymoon"
+   ],
+   "img": "g-maldives",
+   "route": "Malé · resort island",
+   "highlights": [
+    "Beach or water villa options",
+    "Speedboat / seaplane transfers",
+    "Snorkelling & sunset cruise",
+    "Meal plans from breakfast to all-inclusive"
+   ],
+   "inc": [
+    "Resort",
+    "Meal plan of your choice",
+    "Resort transfers"
+   ],
+   "price": null,
+   "hotel": "Resort – beach or water villa",
+   "meals": "Meal plan of your choice",
+   "sightseeing": "Resort activities; snorkelling & sunset cruise",
+   "transfers": "Speedboat / seaplane resort transfers",
+   "flights": false,
+   "exc": [
+    "International flights (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Optional tours and activities not mentioned",
+    "Personal expenses and tips",
+    "Travel insurance",
+    "GST and TCS as applicable",
+    "Green tax as levied by the resort"
+   ],
+   "itinerary": [
+    "Arrive Malé – speedboat / seaplane to your resort",
+    "At leisure – beach and snorkelling",
+    "Sunset cruise and resort activities",
+    "At leisure at the resort",
+    "Departure – transfer to Malé airport"
+   ]
+  },
+  {
+   "id": "swiss-paris",
+   "name": "Swiss & Paris",
+   "nights": 7,
+   "type": "international",
+   "tags": [
+    "family",
+    "honeymoon"
+   ],
+   "img": "g-swiss",
+   "route": "Paris · Interlaken · Lucerne · Zurich",
+   "highlights": [
+    "Eiffel Tower & Seine river cruise",
+    "Jungfraujoch – Top of Europe",
+    "Mt. Titlis & Lake Lucerne",
+    "Swiss Travel Pass included"
+   ],
+   "inc": [
+    "Hotels",
+    "Breakfast",
+    "Swiss Travel Pass",
+    "Tours",
+    "Schengen visa assistance"
+   ],
+   "price": null,
+   "hotel": "3★ / 4★ hotels",
+   "meals": "Breakfast",
+   "sightseeing": "As per itinerary; Swiss Travel Pass included",
+   "transfers": "Arrival & departure transfers",
+   "flights": false,
+   "exc": [
+    "International flights (we can book them for you)",
+    "Lunch and meals not mentioned",
+    "Optional tours and activities not mentioned",
+    "Personal expenses and tips",
+    "Travel insurance",
+    "GST and TCS as applicable",
+    "Schengen visa fee (visa assistance included)",
+    "City taxes paid at hotels"
+   ],
+   "itinerary": [
+    "Arrive Paris – evening at leisure",
+    "Paris – Eiffel Tower and Seine river cruise",
+    "Paris – Louvre and city tour",
+    "Train to Switzerland – Interlaken",
+    "Jungfraujoch – Top of Europe",
+    "Lucerne – Mt. Titlis and Lake Lucerne",
+    "Zurich – city at leisure",
+    "Departure from Zurich"
+   ]
+  }
  ]
 }

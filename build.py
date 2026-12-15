@@ -580,6 +580,10 @@ def build():
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
     voice.write(root)
+    try:
+        import pkpdf; pkpdf.main()
+    except Exception as _e:
+        print('itinerary PDFs skipped:', _e)
     VXV = __import__("hashlib").md5(open(os.path.join(root, "js", "voice.js"),"rb").read()).hexdigest()[:8]
     imgs = set(os.listdir(os.path.join(root, "img")))
     # Home

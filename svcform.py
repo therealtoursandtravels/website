@@ -117,6 +117,7 @@ const SB="{SB_URL}",KEY="{SB_KEY}";
 const notify=(s,t,r)=>{{try{{const o={{_subject:s,message:t,_replyto:r||'',_template:'table',_captcha:'false',source:location.href}};const m=(s.match(/(\\S+) – /)||[])[1]||'';if(r&&/@/.test(r)&&/^[A-Z0-9-]{{6,}}$/.test(m)){{o.email=r;o._autoresponse='Thank you for contacting The Real Tours and Travels. We have received your request (reference '+m+') and our team will get back to you shortly. Please quote this reference in any message to us. For anything urgent, call or WhatsApp +91 98431 21212. – The Real Tours and Travels · www.therealtoursandtravels.com';}}fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(o)}}).catch(()=>{{}});}}catch(_){{}}}};
 document.querySelectorAll('[data-yatra]').forEach(a=>a.addEventListener('click',()=>{{const f=document.querySelector('form.sform');if(!f)return;const cb=f.querySelector('input[name=x_notify]');if(cb)cb.checked=true;if(a.dataset.yatra)f.dest.value=a.dataset.yatra;}}));
 document.querySelectorAll('form.sform').forEach(f=>{{
+ try{{const q=new URLSearchParams(location.search).get('dest');if(q&&!f.dest.value)f.dest.value=q.slice(0,120);}}catch(_){{}}
  const m=f.querySelector('.sf-msg');const now=new Date(Date.now()+330*60000).toISOString();f.month.min=now.slice(0,7);
  f.addEventListener('submit',async e=>{{
   e.preventDefault();m.className='vmsg sf-msg';
