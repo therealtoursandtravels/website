@@ -868,7 +868,7 @@ def build():
     # Private GST quote tool (noindex, not in sitemap)
     write("/tools/gst-quote/", page("/tools/gst-quote/", "GST Quote & Invoice Maker | The Real Tours and Travels", "Internal tool.", gst_tool_page(NAME, ADDR, GST, PHONE, EMAIL)).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">'))
     # Private office admin panel (noindex, not in sitemap, access enforced by Supabase RLS)
-    write("/agent/", agp.agent_standalone_page(PHONE))
+    write("/agent/", page("/agent/", "Travel Agent (B2B) Login & Registration | The Real Tours and Travels", "B2B portal for travel agents – register with The Real Tours and Travels for agent net rates, commission, wallet and booking history on holidays, flights, hotels and visas.", agp.agent_page("../", WA, PHONE, cta_band)))
     write("/admin/", admin.admin_page())
     # Old addresses moved to new ones (redirect pages, not indexed)
     for old_p, new_p in {"/weekend-getaways-from-mumbai/": "/weekend-getaways/", "/blog/best-december-holidays-from-mumbai/": "/blog/best-december-family-holidays/", "/police-clearance-certificate-pcc-document-services/": "/passport/", "/review/": "https://search.google.com/local/writereview?placeid=ChIJn8v1TlS45zsRAQu5MAlfr1U"}.items():

@@ -135,7 +135,7 @@ window.rttClient().then(async c=>{{
   msg(f,'Sending…');const {{data,error}}=await c.from('agent_bookings').insert(row).select('id').single();if(error)return msg(f,'Could not send. Please try again.','err');
   const ref='AB-'+data.id.slice(0,6).toUpperCase();mail('Agent booking request '+ref+' – '+A.company,'Agent: '+A.company+' ('+A.phone+')\\nService: '+row.service+'\\nTravel: '+(row.travel_date||'')+'\\nPax: '+(row.pax||'')+'\\nClient: '+(row.client_name||'')+'\\n'+d);
   f.reset();msg(f,'✅ Request '+ref+' received – we will reply with the net rate shortly.','ok');load();}});
- $('#ag_rc').addEventListener('submit',e=>{{e.preventDefault();const a=parseInt(e.target.amt.value)||0;if(a<1000)return;window.open('https://wa.me/919843121212?text='+encodeURIComponent('Hi, please send a payment link to recharge my agent wallet with ₹'+a.toLocaleString('en-IN')+'. Agency: '+A.company+' ('+A.email+').'),'_blank','noopener');}});
+ $('#ag_rc').addEventListener('submit',e=>{{e.preventDefault();const a=parseInt(e.target.amt.value)||0;if(a<1000)return;window.open('https://wa.me/919843121212?text='+encodeURIComponent('Hi The Real Tours and Travels, please send a payment link to recharge my agent wallet with ₹'+a.toLocaleString('en-IN')+'. Agency: '+A.company+' ('+A.email+').'),'_blank','noopener');}});
  c.auth.onAuthStateChange(()=>render());render();
 }}).catch(()=>{{$('#ag_load').textContent='Could not load. Please refresh the page.';}});
 }})();
@@ -191,22 +191,3 @@ $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();
 </script>"""
 
-
-def agent_standalone_page(PHONE):
-    """Unbranded agent portal: no company name, logo, header, footer or assistant anywhere."""
-    from visa import SB_URL, SB_KEY
-    body = agent_page("/", "", PHONE, lambda: "")
-    body = body[body.index('<section><div class="wrap" style="max-width:1000px" id="ag">'):]
-    return """<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><title>Agent Portal</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23444'/%3E%3C/svg%3E">
-<style>:root{--red:#3d4b5c;--wine:#2b3540;--ink:#222;--muted:#666;--line:#e3e5e8;--bg:#f6f7f8}
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:15.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}section{padding:28px 0 60px}.meta{color:var(--muted)}h1,h2,h3{font-family:inherit}
-.btn{display:inline-block;border:1.5px solid var(--wine);background:var(--wine);color:#fff;border-radius:999px;padding:10px 20px;font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-.btn.outline{background:#fff;color:var(--wine)}.btn.gold{background:var(--wine)}
-.agtop{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px;text-align:center;font-weight:700;letter-spacing:.06em;color:var(--wine)}
-""" + AGENT_CSS.replace("'Jost',sans-serif", "inherit").replace("'Playfair Display',serif", "inherit") + """</style>
-<script>window.rttClient=function(){return window.__rttc||(window.__rttc=new Promise(function(ok,no){var go=function(){ok(supabase.createClient('""" + SB_URL + """','""" + SB_KEY + """',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));};if(window.supabase)return go();var s=document.createElement('script');s.src='/js/supabase.js';s.onload=go;s.onerror=no;document.head.appendChild(s);}));};</script>
-</head><body><div class="agtop">AGENT PORTAL</div>
-""" + body + "</body></html>"
