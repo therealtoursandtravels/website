@@ -51,7 +51,7 @@ self.addEventListener('fetch',e=>{{
 
 def offline_body(PHONE, PHONE_RAW, WA):
     return f"""<section style="padding:70px 0"><div class="wrap" style="max-width:640px;text-align:center">
-<img src="/img/logo.png" alt="" width="110" height="110" style="margin:0 auto 18px">
+<img src="/img/logo.png" alt="The Real Tours and Travels logo" width="110" height="110" style="margin:0 auto 18px">
 <h1 style="font-size:32px;color:var(--wine)">You're offline</h1>
 <p class="lead">Please check your internet connection and try again. You can still call or WhatsApp us.</p>
 <div class="btns" style="justify-content:center;margin-top:20px"><a class="btn gold" href="tel:{PHONE_RAW}">📞 Call {PHONE}</a><a class="btn ghost" href="{WA}">💬 WhatsApp</a><a class="btn outline" href="/">Try again</a></div>

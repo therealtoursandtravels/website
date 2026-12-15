@@ -80,7 +80,7 @@ def _offers(root):
     tabs = "".join(f'<button type="button" class="ah-tab{" on" if k == "all" else ""}" data-t="{k}">{n}</button>' for k, n in TABS)
     sl = ""
     for (t, tag, title, line, cta, link, ph, tint) in SLIDES:
-        sl += (f'<a class="ah-slide" data-t="{t}" href="{root}{link}" style="--tint:{tint}"><img src="{root}img/{ph}.jpg" alt="" loading="lazy">'
+        sl += (f'<a class="ah-slide" data-t="{t}" href="{root}{link}" style="--tint:{tint}"><img src="{root}img/{ph}.jpg" alt="{t} – The Real Tours and Travels" loading="lazy">'
                f'<span class="ah-sl-in"><em>{tag}</em><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>')
     return (f'<div class="ah-head"><h3>Offers for you</h3><a href="{root}offers/">View all ›</a></div>'
             f'<div class="ah-tabs" role="tablist">{tabs}</div>'
@@ -152,15 +152,15 @@ def html(root=""):
         sub = f'{n} nights · {"India" if p.get("type") == "india" else "Abroad"}' if n else ""
         tickets += (f'<a class="ah-tk" href="{root}holiday-packages/"><img src="{root}img/{img}.jpg" alt="{p["name"]}" loading="lazy" width="300" height="200">'
                     f'<span class="ah-tk-b"><b>{p["name"]}</b><small>{sub}</small><i>View plan ›</i></span></a>')
-    slides = "".join(f'<a class="ah-pc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="" loading="lazy"><em>{tag}</em>'
+    slides = "".join(f'<a class="ah-pc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{tag} holiday – The Real Tours and Travels" loading="lazy"><em>{tag}</em>'
                      f'<span><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>' for (_t, tag, title, line, cta, link, ph, _c) in SLIDES)
-    occ = "".join(f'<a class="ah-oc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="" loading="lazy" width="56" height="56"><span><b>{t}</b><small>{d}</small></span><i>›</i></a>'
+    occ = "".join(f'<a class="ah-oc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{t}" loading="lazy" width="56" height="56"><span><b>{t}</b><small>{d}</small></span><i>›</i></a>'
                   for t, d, link, ph in OCCASIONS if os.path.exists(os.path.join(HERE, "img", ph + ".jpg")))
     heroes = json.dumps([[f"{root}img/{h}.jpg", n] for h, n in HERO_PHOTOS if os.path.exists(os.path.join(HERE, "img", h + ".jpg"))])
     idx = json.dumps(_search_index(icons), ensure_ascii=False)
     from visa import SB_URL as SBU, SB_KEY as SBK
     return f"""<section class="app-home" aria-label="App home">
-<div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" src="{root}img/h-kashmir.jpg" alt=""></div>
+<div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" src="{root}img/h-kashmir.jpg" alt="Holiday destination photo"></div>
 <div class="ah-hero-t"><p class="ah-hi"><span id="ahHi">Namaste</span>, <span id="ahNm">traveller</span></p><h2>Where shall we take you next?</h2><p class="ah-pl" id="ahPl">📍 Kashmir</p></div>
 <form class="ah-search" id="ahSearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="ahQ" type="search" autocomplete="off" placeholder="Try “Dubai”, “visa”, “Jain yatra”…" aria-label="Search"><ul id="ahList" hidden></ul></form></div>
@@ -294,7 +294,7 @@ if(u.get('splash')==='1'||(app&&!sessionStorage.getItem('rtt_splash')))d.classLi
 # Runs right after <body>: shows the animation on the very first paint (no waiting for the page)
 SPLASH_EARLY = """<script>(function(){var d=document.documentElement;if(!d.classList.contains('splash-on'))return;try{sessionStorage.setItem('rtt_splash','1')}catch(e){}
 var s=document.createElement('div');s.id='splash';s.setAttribute('aria-hidden','true');
-s.innerHTML='<div class="sp-stage"><svg class="sp-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="100"/></svg><div class="sp-orbit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div class="sp-logo"><img src="/img/logo-512.png" alt="" width="118" height="118"></div></div><div class="sp-txt"><p class="sp-name">The Real Tours and Travels</p><p class="sp-tag">Estd. 1981 · All your travel needs</p><div class="sp-dots"><i></i><i></i><i></i></div></div>';
+s.innerHTML='<div class="sp-stage"><svg class="sp-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="100"/></svg><div class="sp-orbit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div class="sp-logo"><img src="/img/logo-512.png" alt="The Real Tours and Travels logo" width="118" height="118"></div></div><div class="sp-txt"><p class="sp-name">The Real Tours and Travels</p><p class="sp-tag">Estd. 1981 · All your travel needs</p><div class="sp-dots"><i></i><i></i><i></i></div></div>';
 document.body.appendChild(s);d.classList.remove('splash-on');
 var t0=Date.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
 function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove()},550);}
