@@ -59,7 +59,7 @@ def dept_email(path):
     if slug == "airport-transfers-outstation-cabs": return EMAILS["transfers"]
     if slug == "cancellation-refund-policy": return EMAILS["refund"]
     if slug in _ENQ: return EMAILS["enquiry"]
-    return EMAILS["info"]
+    return EMAILS["enquiry"]
 WA = "https://wa.me/919843121212?text=Hi%20The%20Real%20Tours%20and%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip"
 IG = "https://www.instagram.com/therealtoursandtravels/"
 FB = "https://www.facebook.com/657186054138837"
@@ -324,6 +324,13 @@ html,body{overflow-x:clip}
 .btn.red{background:var(--red);color:#fff}
 .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
 .btn.outline{border:1.5px solid var(--crimson);color:var(--crimson)}
+.legacy .lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
+.lcard>b{font-family:'Playfair Display',serif;font-size:30px;color:var(--red);font-weight:600}.lcard h3{font-size:19px;margin:6px 0 8px}.lcard p{margin:0;color:var(--muted)}
+.feat2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.fcard{position:relative;display:block;min-height:240px;border-radius:20px;overflow:hidden;padding:26px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72)),var(--fi) center/cover}
+.fcard span{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+.fcard h3{color:#fff;font-size:23px;margin:70px 0 8px}.fcard p{margin:0 0 10px;opacity:.92}.fcard em{font-style:normal;font-weight:600}
 .trust{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .trust b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--red);font-weight:600}
 section{padding:84px 0}section.alt{background:var(--bg)}
@@ -386,7 +393,7 @@ def jsonld_org():
     return {
       "@context":"https://schema.org","@type":"TravelAgency","@id":SITE+"/#agency",
       "name":NAME,"url":SITE+"/","logo":SITE+"/img/logo-512.png",
-      "image":SITE+"/img/logo-512.png","telephone":PHONE_RAW,"email":EMAILS["info"],"foundingDate":"1981","taxID":GST,"vatID":GST,
+      "image":SITE+"/img/logo-512.png","telephone":PHONE_RAW,"email":EMAILS["enquiry"],"foundingDate":"1981","taxID":GST,"vatID":GST,
       "address":{"@type":"PostalAddress","streetAddress":"204, B10, Rachana Building, Govardhan Nagar, Lal Bahadur Shastri Marg","addressLocality":"Mulund West, Mumbai","addressRegion":"Maharashtra","postalCode":"400080","addressCountry":"IN"},
       "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],
       "areaServed":[{"@type":"Country","name":"India"},{"@type":"Place","name":"Worldwide"},{"@type":"City","name":"Mumbai"},{"@type":"City","name":"Thane"}]+[{"@type":"Place","name":a+", Mumbai"} for a in MUMBAI_AREAS],
@@ -587,16 +594,23 @@ def build():
     side_html = f'<div class="photo"><img src="img/{side}" alt="Indian family holiday in Dubai planned by The Real Tours and Travels" loading="lazy" width="800" height="600"></div>' if side else '<div class="emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div>'
     home = apphome.html("") + f"""
 <section class="hero home-hero"{hero_style}><div class="wrap homecpt"><div>
-<span class="kicker">Trusted travel experts · Since 1981</span>
+<span class="kicker">45 Years of Trust. Generations of Memories.</span>
 <h1>Your Travel Agency for All Your Travel Needs – Across India &amp; Abroad</h1>
 <p>Domestic and international holiday packages, honeymoons, yatras, Jain tours with Maharaj, group tours, passport &amp; visa services and travel insurance – planned personally by The Real Tours and Travels.</p>
-<div class="btns"><a class="btn gold" href="customize-your-package/">✨ Customized Packages</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a></div>
+<div class="btns"><a class="btn gold" href="customize-your-package/">🗺️ Plan Your Holiday</a><a class="btn ghost" href="contact/#enquire">📝 Get a Free Quote</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a></div>
 <div class="trust"><div><b>45+ years</b>serving travellers since 1981</div><div><b>{RJ["rating"]} ★</b>rating on Google</div><div><b>10+</b>travel services under one roof</div></div>
 </div>{seal("")}</div>{RIDGE}</section>
 <section class="fsec"><div class="wrap">{flight_widget("")}
 <div class="htrust"><div><b>Since 1981</b><span>45+ years of trusted travel</span></div><div><b>{RJ["rating"]} ★ Google</b><span>rated by our travellers</span></div><div><b>24 x 7</b><span>support on call &amp; WhatsApp</span></div><div><b>Secure payments</b><span>UPI, cards &amp; net banking</span></div></div>
 <div class="hroutes"><span>Popular flights:</span><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Delhi (DEL)">Mumbai → Delhi</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Goa (GOI)">Mumbai → Goa</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bengaluru (BLR)">Mumbai → Bengaluru</button><button type="button" class="hroute" data-f="Delhi (DEL)" data-t="Mumbai (BOM)">Delhi → Mumbai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Dubai (DXB)">Mumbai → Dubai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bangkok (BKK)">Mumbai → Bangkok</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Singapore (SIN)">Mumbai → Singapore</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="London (LHR)">Mumbai → London</button></div>
 <script>document.querySelectorAll('.hroute').forEach(b=>b.addEventListener('click',()=>{{const t=document.querySelector('.ftab[data-k=flight]');if(t)t.click();const f=document.querySelector('form[data-kind=flight]');if(!f)return;[['from',b.dataset.f],['to',b.dataset.t]].forEach(([n,v])=>{{const i=f.querySelector('input[name='+n+']');if(i){{i.value=v;i.dispatchEvent(new Event('input',{{bubbles:true}}));i.dispatchEvent(new Event('change',{{bubbles:true}}));i.blur();}}}});document.querySelectorAll('.fac').forEach(d=>d.remove());const d=f.querySelector('input[name=depart]');document.getElementById('flight-search').scrollIntoView({{behavior:'smooth',block:'start'}});setTimeout(()=>{{if(d){{try{{d.showPicker()}}catch(_){{}}}}}},500);}}));</script></div></section>
+<section class="legacy"><div class="wrap"><div class="head"><span class="kicker">Since 1981</span><h2>45 Years of Trust. Generations of Memories.</h2><div class="btns" style="justify-content:center;margin-top:14px"><a class="btn gold" href="customize-your-package/">🗺️ Plan Your Holiday</a><a class="btn outline" href="contact/#enquire">📝 Get a Free Quote</a></div></div>
+<div class="lgrid"><div class="lcard"><b>1981</b><h3>Founded by Mr. Deepak Devji Kotak</h3><p>Started with one promise – a travel service families could rely on. That promise has carried travellers for over four decades.</p></div>
+<div class="lcard"><b>2015</b><h3>Led today by Mr. Pratik Deepak Kotak</h3><p>Under his leadership the company has grown into a full travel house – holidays, flights, hotels, cruises, visas, passports, insurance and forex – serving travellers across India and abroad.</p></div>
+<div class="lcard"><b>Today</b><h3>The same personal care</h3><p>One point of contact for your trip, 24×7 on call and WhatsApp – from the first idea until you are home. <a href="about/">Our story ›</a></p></div></div>
+<div class="feat2"><a class="fcard" href="jain-yatra-tours-with-maharaj/" style="--fi:url(img/h-jain.jpg)"><span>Jain Tours</span><h3>Jain Yatra with our own Maharaj</h3><p>Palitana, Sammed Shikharji, Girnar and more – pure Jain food cooked fresh every day.</p><em>View Jain yatras ›</em></a>
+<a class="fcard" href="group-tours/" style="--fi:url(img/h-group.jpg)"><span>Group Tours</span><h3>Group tours for families, societies &amp; friends</h3><p>Fixed departures or your own private group – we handle flights, hotels and sightseeing for everyone.</p><em>Explore group tours ›</em></a></div>
+</div></section>
 <section id="services"><div class="wrap">
 <div class="head"><span class="kicker">What we do</span><h2>Our Travel Services</h2><p class="lead">Everything you need for a stress-free trip – from the first idea to the day you return home.</p></div>
 <div class="grid">{cards}</div></div></section>
@@ -655,8 +669,8 @@ def build():
     contact = f"""
 <section class="hero"><div class="wrap"><div><div class="crumbs"><a href="../">Home</a> › Contact</div>
 <span class="kicker">Visit · Call · WhatsApp</span><h1>Contact The Real Tours and Travels</h1><p>Call, WhatsApp, email or visit our office.</p></div>{seal("../")}</div>{RIDGE}</section>
-{cpg.section(EMAILS['info'], PHONE, PHONE_RAW, WA, IG, MAPS, ADDR, GST, EMAILS, DEPT_LABELS)}{cta_band()}"""
-    write("/contact/", page("/contact/", "Contact | The Real Tours and Travels", "Contact The Real Tours and Travels – serving travellers across India. Call/WhatsApp 98431 21212, email info@therealtoursandtravels.com.", contact))
+{cpg.section(EMAILS['enquiry'], PHONE, PHONE_RAW, WA, IG, MAPS, ADDR, GST, EMAILS, DEPT_LABELS)}{svc_form('contact')}{cta_band()}"""
+    write("/contact/", page("/contact/", "Contact | The Real Tours and Travels", "Contact The Real Tours and Travels – serving travellers across India. Call/WhatsApp 98431 21212, email enquiry@therealtoursandtravels.com.", contact))
 
     # Local area page – travel agent in Mulund West serving nearby areas
     groups = [
@@ -802,7 +816,7 @@ def build():
 <p>We began with the vision of Mr. Deepak Devji Kotak. We continued through the determination and leadership of Mr. Pratik Deepak Kotak. Today, we stand committed to taking that legacy forward with renewed energy and a vision for tomorrow.</p>
 <p>We are grateful to every customer, associate, business partner and well-wisher who has been part of our journey. Your confidence has been our greatest strength and your satisfaction continues to be our greatest reward.</p>
 <p>As we look ahead, our promise remains unchanged: to serve with honesty, plan with care and make every journey worthwhile.</p>
-<div class="about-sign"><b>THE REAL TOURS AND TRAVELS</b><span>Crafting Journeys Since 1981</span><strong>45 Years of Trust. A Legacy That Moves Forward.</strong><em>We don't just carry people to destinations; we carry forward a legacy built on trust.</em></div>
+<div class="about-sign"><b>THE REAL TOURS AND TRAVELS</b><span>Crafting Journeys Since 1981</span><strong>45 Years of Trust. Generations of Memories.</strong><em>We don't just carry people to destinations; we carry forward a legacy built on trust.</em></div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="kicker">What we do</span><h2>Our services</h2></div>
 <div class="grid">
