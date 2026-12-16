@@ -167,20 +167,24 @@ CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=
 function chipTap(c){if(/talk to our team/i.test(c)&&lead){addU(c);var Q={name:'May I know your good name?',phone:'Please tell me your 10-digit mobile number.',confirm:'Is your number correct?',need:'Where would you like to go, or which service do you need?',pax:'How many people are travelling?'};return bot(Q[lead.s]||'Please continue.');}
  lead=null;awaitYes=false;wantVisa=false;handle(c);}
 
-/* ---------- speech out (free browser voices, Indian accent first) ---------- */
+/* ---------- speech out (free browser voices). Jaya is a woman: a male voice is NEVER used ---------- */
 var TTS='speechSynthesis' in window,muted=false,voice=null;
 try{muted=localStorage.getItem('rtt_vx_mute')==='1';}catch(_){}
 function setMu(){mu.innerHTML=muted?I.mute:I.snd;mu.setAttribute('aria-label',muted?'Turn voice replies on':'Turn voice replies off');}
 setMu();
-function pickVoice(){if(!TTS||voice)return;var v=speechSynthesis.getVoices();if(!v.length)return;
- var nat=/natural|neural|online|premium|enhanced/i,fem=/female|neerja|swara|veena|heera|kalpana|lekha|aditi|raveena|priya|ananya|kajal/i,
-  inE=function(x){return /en[-_]IN/i.test(x.lang);},inH=function(x){return /hi[-_]IN/i.test(x.lang);},
-  tiers=[function(x){return inE(x)&&nat.test(x.name)&&fem.test(x.name);},function(x){return inE(x)&&nat.test(x.name);},
-   function(x){return inH(x)&&nat.test(x.name)&&fem.test(x.name);},function(x){return inE(x)&&/google/i.test(x.name);},
-   function(x){return inE(x)&&fem.test(x.name);},inE,
-   function(x){return inH(x)&&/google/i.test(x.name);},function(x){return inH(x)&&fem.test(x.name);},inH,
-   function(x){return /^en/i.test(x.lang)&&nat.test(x.name);},function(x){return /^en/i.test(x.lang);}];
- for(var i=0;i<tiers.length&&!voice;i++)voice=v.find(tiers[i])||null;}
+var MALE=/\bmale\b|\bman\b|rishi|prabhat|ravi\b|hemant|madhur|aarav|kunal|rehaan|arjun|en-in-x-(end|ene)|hi-in-x-(hid|hie)/i,
+ FEM=/female|neerja|swara|veena|heera|kalpana|lekha|aditi|raveena|priya|ananya|kajal|aashi|kavya|isha|sangeeta|en-in-x-(ena|enc)|hi-in-x-(hia|hic)|google (हिन्दी|hindi|us english)|samantha|karen|moira|tessa|zira|jenny|aria|sonia|libby|hazel|susan|serena|victoria/i,
+ sure=false; /* sure = the voice is known to be a woman's */
+function pickVoice(){if(!TTS)return;var v=speechSynthesis.getVoices();if(!v.length)return;
+ var id=function(x){return x.name+' '+(x.voiceURI||'');},nat=/natural|neural|online|premium|enhanced/i,
+  ok=v.filter(function(x){return !MALE.test(id(x));}),w=function(x){return FEM.test(id(x));},
+  inE=function(x){return /en[-_]IN/i.test(x.lang);},inH=function(x){return /hi[-_]IN/i.test(x.lang);},en=function(x){return /^en/i.test(x.lang);},
+  tiers=[function(x){return inE(x)&&w(x)&&nat.test(x.name);},function(x){return inE(x)&&w(x);},
+   function(x){return inH(x)&&w(x)&&nat.test(x.name);},function(x){return inH(x)&&w(x);},
+   function(x){return en(x)&&w(x)&&nat.test(x.name);},function(x){return en(x)&&w(x);},
+   inE,inH]; /* last two: phone does not say who is speaking (e.g. Android "English India") */
+ voice=null;sure=false;
+ for(var i=0;i<tiers.length&&!voice;i++){voice=ok.find(tiers[i])||null;sure=!!voice&&i<6;}}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 var speaking=false,talkT=0;
 function live(on,txt){stat.classList.toggle('live',on);sx.textContent=txt||'';}
@@ -188,10 +192,13 @@ function stopTalk(){clearTimeout(talkT);if(TTS){speechSynthesis.cancel();}speaki
 function spoken(t){return t.replace(/@/g,' at ').replace(/www\./g,'').replace(/98431 21212/g,'9 8 4 3 1, 2 1 2 1 2')
  .replace(/\bFIT\b/g,'F I T').replace(/\bMICE\b/g,'mice').replace(/\bPCC\b/g,'P C C').replace(/VA-([A-Z0-9]+)/g,function(_,c){return 'V A '+c.split('').join(' ');})
  .replace(/[•–→]/g,', ').replace(/\n+/g,'. ');}
-function say(text,done){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
+function say(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
+ if(!voice){ /* voices still loading: wait a little; if no woman's voice exists, stay on text */
+  if(!tries&&!speechSynthesis.getVoices().length){talkT=setTimeout(function(){say(text,done,1);},900);return;}
+  if(done)setTimeout(done,250);return;}
  var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,'Speaking…');
  function end(){if(fin)return;fin=true;clearTimeout(talkT);speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
- parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-IN';u.rate=.96;u.pitch=1;
+ parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.voice=voice;u.lang=voice.lang;u.rate=.96;u.pitch=sure?1:1.3;
   if(i===parts.length-1){u.onend=end;u.onerror=end;}try{speechSynthesis.speak(u);}catch(_){end();}});
  talkT=setTimeout(end,1500+spoken(text).length*85);} /* some browsers never fire onend */
 
