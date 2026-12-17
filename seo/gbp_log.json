@@ -302,5 +302,57 @@
    ],
    "note": "Place IDs of current entries can be read from location_service_area; only the missing areas need new real place IDs."
   }
+ },
+ {
+  "date": "2026-12-17",
+  "weekday": "Thursday",
+  "period": "last_30d",
+  "impressions": 365,
+  "call_clicks": 6,
+  "website_clicks": 6,
+  "direction_requests": 45,
+  "top_keywords": [
+   {
+    "keyword": "real",
+    "users": 72
+   },
+   {
+    "keyword": "the real tours and travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "real tours and travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "the real tours & travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "travel agency near me",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "real mumbai tours",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "attractions",
+    "users": "<threshold"
+   }
+  ],
+  "reviews_replied_today": 0,
+  "reviews_in_last_30d": 6,
+  "health": {
+   "voice_of_merchant": true,
+   "pending_edits": null,
+   "google_updated": null,
+   "title_ok": true,
+   "phone_ok": true,
+   "website_ok": true,
+   "description_ok": true
+  },
+  "improvement_type": "Thursday - website local page",
+  "changes_today": "Local page /travel-agent-mulund-west-mumbai/: added 'Where to go, season by season' section (4 seasons) with links to tour pages and 4 blog guides, based on the best-time data already on the tour pages. No GBP changes. No reviews needed replies."
  }
 ]

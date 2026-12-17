@@ -699,6 +699,27 @@ def build():
     area_faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in area_faqs]}
     area_crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"Travel Agent in Mulund West","item":SITE+"/travel-agent-mulund-west-mumbai/"}]}
     svc_links = "".join(f'<li><a href="../{x["slug"]}/">{x["h1"]}</a></li>' for x in SERVICES)
+    # When to go where: evergreen season guide, kept in line with "best time" in tours.DEST
+    seasons = [
+      ("December to February", "Winter holidays",
+       [("kashmir","Kashmir"),("manali","Manali"),("rajasthan","Rajasthan"),("goa","Goa"),("dubai","Dubai"),("sri-lanka","Sri Lanka")],
+       "Snow in Gulmarg and Manali, clear days in Rajasthan and beach weather in Goa. Christmas and New Year seats and hotels fill early, so share your dates as soon as they are fixed.",
+       "best-december-family-holidays", "Best December family holidays"),
+      ("March to June", "Summer school holidays",
+       [("kashmir","Kashmir"),("manali","Manali"),("leh-ladakh","Leh Ladakh"),("singapore","Singapore"),("bali","Bali"),("europe","Europe")],
+       "Hill stations for a break from the Mumbai heat, with Ladakh opening up from May. For a summer trip to Europe, start the Schengen visa work well in advance.",
+       "schengen-visa-appointment-tips-for-summer-europe", "Schengen visa appointment tips"),
+      ("July to September", "Monsoon trips",
+       [("kerala","Kerala"),("goa","Goa"),("leh-ladakh","Leh Ladakh"),("bali","Bali")],
+       "Green Kerala and quiet Goa for those who enjoy the rain; Ladakh and Bali for those who want to get away from it.",
+       "bali-honeymoon-itinerary-guide", "Bali honeymoon itinerary"),
+      ("October to November", "Diwali holidays and yatras",
+       [("rajasthan","Rajasthan"),("andaman","Andaman"),("kerala","Kerala"),("jain-yatra","Jain Yatra")],
+       "Pleasant weather for sightseeing, island trips and yatras. Jain yatras run best from October to March, with our own Maharaj serving pure Jain food.",
+       "jain-yatra-guide-tirths-and-jain-food", "Jain yatra guide"),
+    ]
+    def _tslug(k): return k + ("-package" if k == "jain-yatra" else "-tour-package")
+    season_html = "".join(f'<div class="card"><h3>{m}</h3><p><b>{t}</b></p><p>{txt}</p><p style="margin-top:12px"><b>Tours:</b> {", ".join(f"""<a href="../tours/{_tslug(k)}/">{n}</a>""" for k, n in ds)}</p><p style="margin-top:12px"><a href="../blog/{bs}/">Read: {bt} →</a></p></div>' for m, t, ds, txt, bs, bt in seasons)
     area_body = f"""
 <section class="hero"><div class="wrap"><div><div class="crumbs"><a href="../">Home</a> › Travel Agent in Mulund West</div>
 <span class="kicker">Since 1981 · Mulund West, Mumbai</span><h1>Travel Agent in Mulund West, Mumbai</h1><p>Holidays, flights, hotels, visas and passports for families across Mumbai and Thane – planned by a family-run travel agency trusted since 1981.</p>
@@ -709,6 +730,7 @@ def build():
 <p><b>Address:</b><br>{'<br>'.join(ADDR)}<br><b>Call / WhatsApp:</b> <a href="tel:{PHONE_RAW}">{PHONE}</a> (24x7)<br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <iframe class="map" loading="lazy" title="Map to The Real Tours and Travels, Mulund West" src="https://www.google.com/maps?cid=6174258107225017089&output=embed"></iframe></div></section>
 <section><div class="wrap"><div class="head"><h2>Areas we serve in Mumbai and Thane</h2></div><div class="grid">{gsec}</div></div></section>
+<section><div class="wrap"><div class="head"><h2>Where to go, season by season</h2><p>A quick guide to help you match your leave dates with the right destination.</p></div><div class="grid">{season_html}</div></div></section>
 <section><div class="wrap"><div class="head"><h2>What we can plan for you</h2></div><ul class="cols" style="columns:2 260px;padding-left:20px;line-height:1.9">{svc_links}<li><a href="../visa/">Visa services</a></li><li><a href="../passport/">Passport services</a></li><li><a href="../flights-hotels/">Flights, hotels &amp; cruises</a></li><li><a href="../insurance/">Travel insurance</a></li><li><a href="../forex/">Forex</a></li><li><a href="../car-rental/">Car rental</a></li></ul></div></section>
 <section><div class="wrap faq"><h2>Frequently asked questions</h2>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in area_faqs)}</div></section>{cta_band()}"""
     write("/travel-agent-mulund-west-mumbai/", page("/travel-agent-mulund-west-mumbai/", "Travel Agent in Mulund West, Mumbai – Since 1981 | The Real Tours and Travels", "Travel agent in Mulund West, Mumbai since 1981 – holidays, flights, hotels, visas and passports for Mulund, Thane, Bhandup, Ghatkopar, Powai, Andheri, Bandra and all of Mumbai. Call/WhatsApp 98431 21212.", area_body, [area_faq_ld, area_crumbs]))
