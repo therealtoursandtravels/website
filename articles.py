@@ -4,6 +4,92 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "switzerland-itinerary-from-india",
+"img": "c-swiss.jpg",
+"img_alt": "Lakeside Swiss village with snow-capped mountains reflected in the water",
+"date": "2026-12-17",
+"title": "Switzerland Itinerary from India: 7-Day Family Trip Plan for Summer",
+"h1": "Switzerland Itinerary from India: A 7-Day Plan for Families",
+"desc": "A practical 7-day Switzerland itinerary from India – Lucerne, Mt. Titlis, Interlaken, Jungfraujoch and Zurich, with best time, Swiss Travel Pass, visa documents and veg food tips.",
+"intro": "Snow peaks, blue lakes and trains that run to the minute – Switzerland is the Europe trip many Indian families dream about. It is also easy with children and parents, as trains, boats and cable cars reach almost everywhere. If you are thinking of the summer 2027 school holidays, this winter is the right time to plan. Here is a relaxed 7-day itinerary, with the passes, bookings and documents you need to know about.",
+"body": """
+<h2>Best time to visit Switzerland from India</h2>
+<ul class="ticks">
+<li><b>April to May:</b> spring. Days are mild in the cities, usually about 8 to 15°C, and meadows turn green while the high peaks stay white. Some mountain lifts close for yearly maintenance.</li>
+<li><b>June to August:</b> the warmest months, with daytime temperatures of about 18 to 28°C in the lower areas. This is the best season for lakes, walks and villages, and also the busiest.</li>
+<li><b>September to October:</b> cooler, calmer and lovely for couples and senior citizens.</li>
+<li><b>December to February:</b> Christmas markets and snow, but short days. City temperatures are usually between about -2 and 7°C in January and February.</li>
+</ul>
+<p>Will you see snow in summer? Yes – go up to the high viewpoints. Jungfraujoch and Mt. Titlis both stand above 3,000 metres, with glaciers at the top, so carry a warm jacket even in June.</p>
+
+<h2>7-day Switzerland itinerary at a glance</h2>
+<p>To avoid daily packing, we suggest only three bases: two nights in Lucerne, three in Interlaken and one in Zurich.</p>
+<h3>Day 1 – Arrive in Zurich, train to Lucerne</h3>
+<p>Land in Zurich and take the train to Lucerne. Keep the day light: walk across the wooden Chapel Bridge, see the Lion Monument and sit by the lake.</p>
+<h3>Day 2 – Mt. Titlis</h3>
+<p>Travel to Engelberg, the starting point for Mt. Titlis. The cable car journey to the top takes around 30 minutes. At about 3,020 metres you can walk through the glacier cave and cross the Titlis Cliff Walk, a suspension bridge at 3,041 metres. The famous revolving Rotair cable car makes one full turn on the last stretch. It has been under maintenance in the second half of 2026, with another cable car carrying visitors, so check the latest lift status before you go.</p>
+<h3>Day 3 – Lake Lucerne or Mt. Rigi, then Interlaken</h3>
+<p>Spend the morning on a lake cruise or go up Mt. Rigi. In the afternoon, board the Luzern–Interlaken Express. This scenic ride takes about two hours past lakes, villages and waterfalls. Seat reservation is not compulsory, and the route is covered by the Swiss Travel Pass.</p>
+<h3>Day 4 – Jungfraujoch, Top of Europe</h3>
+<p>At 3,454 metres, Jungfraujoch has Europe's highest railway station. From Interlaken you can go via Grindelwald and the Eiger Express gondola in roughly one and a half hours each way, or take the slower classic train via Kleine Scheidegg.</p>
+<p><b>Book your seat early.</b> The railway lists seat reservation as mandatory from 1 May to 31 October 2027, and the reservation is separate from your ticket. Choose an early departure, and keep one spare day in Interlaken in case the weather is cloudy.</p>
+<h3>Day 5 – Lauterbrunnen and Grindelwald</h3>
+<p>Visit the Lauterbrunnen valley, known for its tall waterfalls and steep cliffs. Then choose between car-less Mürren village and Grindelwald First, with its cable car and mountain walks. Families with elders can simply take a boat on Lake Thun or Lake Brienz.</p>
+<h3>Day 6 – Bern and Zurich</h3>
+<p>Stop in Bern, the Swiss capital, for its old town and arcades, then continue to Zurich. Spend the evening by the lake and shop for chocolates and souvenirs.</p>
+<h3>Day 7 – Rhine Falls and departure</h3>
+<p>If your flight leaves in the evening, visit the powerful Rhine Falls near Schaffhausen before going to the airport.</p>
+<p>Have 10 days? Add Zermatt for the Matterhorn, or combine with Paris as in our <a href="/tours/europe-tour-package/">Switzerland and Paris tour package</a>.</p>
+
+<h2>Is the Swiss Travel Pass worth it?</h2>
+<p>For a plan like this, it is often the simplest choice. It is sold to people living outside Switzerland and Liechtenstein, and is valid for 3, 4, 6, 8 or 15 days in a row. It covers:</p>
+<ul class="ticks">
+<li>Unlimited travel by train, bus and boat on the pass network, plus public transport in more than 90 towns and cities.</li>
+<li>Entry to more than 500 museums.</li>
+<li>Mountain trips to Rigi, Stanserhorn and Stoos.</li>
+<li>Reduced fares on many other mountain railways and cable cars.</li>
+</ul>
+<p>Note that <b>Jungfraujoch and Titlis are not fully covered</b> – you pay a reduced fare for the mountain section.</p>
+<p>Travelling with children? Ask for the <b>Swiss Family Card</b>. With it, children aged 6 to 15 travel without their own pass when accompanied by a parent who holds a Swiss Travel Pass. Children under 6 do not need one when travelling with the parent.</p>
+
+<h2>Schengen visa documents for Switzerland</h2>
+<p>Indian passport holders need a Schengen visa. You can apply up to six months before travel. A decision generally takes about 15 days, but summer appointments fill up, so aim for 8 to 12 weeks before departure. Keep these ready:</p>
+<ul class="ticks">
+<li><b>Passport</b> issued within the last 10 years, with at least two blank pages and at least three months' validity after your return. We suggest six months.</li>
+<li><b>Recent photograph</b> with a white background, not older than six months.</li>
+<li><b>Bank statements</b>, stamped and signed by the bank. The Swiss checklist asks for the last three months; keeping six months ready is safer.</li>
+<li><b>Income tax returns</b> for the last two assessment years.</li>
+<li><b>Employees:</b> salary slips and an employer letter with leave dates and no objection. <b>Self-employed:</b> business registration proof. <b>Retired:</b> pension statements.</li>
+<li><b>Flight and hotel bookings</b> with the names of all travellers.</li>
+<li><b>Travel insurance</b> with at least 30,000 euro medical cover for the whole Schengen stay.</li>
+<li><b>Children under 18</b> not travelling with both parents: a notarised consent letter from the parent staying back.</li>
+</ul>
+<p><b>Biometrics:</b> fingerprints and a photo are given in person, unless they were recorded for a Schengen visa in the last 59 months. Children under 12 do not give fingerprints. If you are visiting more than one country, apply to the one where you spend the most nights. See our <a href="/visa/schengen/">Schengen visa page</a> and <a href="/blog/schengen-visa-appointment-tips-for-summer-europe/">appointment tips</a> for more, and compare <a href="/insurance/">travel insurance</a> options before you apply.</p>
+
+<h2>Vegetarian and Jain food in Switzerland</h2>
+<p>Lucerne, Interlaken and Zurich have Indian restaurants, and an Indian restaurant is also listed at Jungfraujoch – check that it is open on your date. Ask before ordering, as soups may use meat stock and some cheeses use animal rennet. Jain travellers should request meals in advance, carry dry snacks such as khakhra and thepla, and consider an apartment with a kitchen.</p>
+
+<h2>Practical tips for Indian families</h2>
+<ul class="ticks">
+<li><b>Watch the weather, not just the plan.</b> Check the live mountain webcams in the morning and swap days if the peak is in cloud.</li>
+<li><b>Go slow at high altitude.</b> Walk gently, drink water and rest. Anyone with a heart or lung condition, and parents of very small children, should speak to a doctor before going above 3,000 metres.</li>
+<li><b>Pack light, in layers.</b> You will lift your own bags on trains. Carry a warm jacket, rain jacket, sunglasses, sunscreen and shoes with good grip.</li>
+<li><b>Carry Swiss francs.</b> Switzerland does not use the euro as its currency. A <a href="/forex/">forex card</a> and a little cash work well.</li>
+<li><b>Stay near the railway station</b> in every city.</li>
+</ul>
+
+<h2>Plan your Switzerland trip with The Real Tours and Travels</h2>
+<p>We plan Switzerland holidays for families, couples and groups from all over India – flights from your nearest city, hotels close to stations, rail passes, mountain excursions, Indian and Jain meals, and guidance on your visa documents. Browse our <a href="/holiday-packages/">holiday packages</a>, see the latest <a href="/offers/">offers</a>, or <a href="/customize-your-package/">customise your own package</a>. To start, call or WhatsApp us on <b>98431 21212</b> with your dates and number of travellers.</p>
+""",
+"faqs": [
+ ("How many days are enough for Switzerland?", "Six to seven days are enough for Lucerne, Mt. Titlis, Interlaken, Jungfraujoch and Zurich at a comfortable pace. Keep about 10 days if you want to add Zermatt or Paris."),
+ ("Which is better, Jungfraujoch or Mt. Titlis?", "Jungfraujoch is higher and grander but needs most of the day. Mt. Titlis is quicker to reach from Lucerne and has the glacier cave and Cliff Walk. If you have only one mountain day, choose the one closer to your hotel."),
+ ("Does the Swiss Travel Pass cover Jungfraujoch?", "Not fully. The pass covers the train up to Grindelwald or Wengen, and you pay a reduced fare from there to Jungfraujoch. Seat reservation is separate."),
+ ("When should I apply for a Switzerland visa from India?", "You can apply up to six months before travel. For summer holidays, aim for 8 to 12 weeks before departure, as appointments fill up quickly."),
+],
+"related": ["international-holiday-packages", "passport-visa-services", "travel-insurance"],
+},
+{
 "slug": "char-dham-yatra-registration-guide",
 "img": "c-yatra.jpg",
 "img_alt": "Pilgrims on the Himalayan route of the Char Dham Yatra in Uttarakhand",
