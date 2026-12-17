@@ -180,7 +180,7 @@ var MALE=/\bmale\b|\bman\b|rishi|prabhat|ravi\b|hemant|madhur|aarav|kunal|rehaan
  FEM=/female|neerja|swara|veena|heera|kalpana|lekha|aditi|raveena|priya|ananya|kajal|aashi|kavya|isha|sangeeta|en-in-x-(ena|enc)|hi-in-x-(hia|hic)|google (हिन्दी|hindi|us english)|samantha|karen|moira|tessa|zira|jenny|aria|sonia|libby|hazel|susan|serena|victoria/i,
  sure=false; /* sure = the voice is known to be a woman's */
 function pickVoice(){if(!TTS)return;var v=speechSynthesis.getVoices();if(!v.length)return;
- var id=function(x){return x.name+' '+(x.voiceURI||'');},nat=/natural|neural|online|premium|enhanced/i,
+ var id=function(x){return x.name+' '+(x.voiceURI||'');},nat=/natural|neural|online|premium|enhanced|google/i,
   ok=v.filter(function(x){return !MALE.test(id(x));}),w=function(x){return FEM.test(id(x));},
   inE=function(x){return /en[-_]IN/i.test(x.lang);},inH=function(x){return /hi[-_]IN/i.test(x.lang);},en=function(x){return /^en/i.test(x.lang);},
   tiers=[function(x){return inE(x)&&w(x)&&nat.test(x.name);},function(x){return inE(x)&&w(x);},
@@ -202,7 +202,7 @@ function say(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);retur
   if(done)setTimeout(done,250);return;}
  var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,'Speaking…');
  function end(){if(fin)return;fin=true;clearTimeout(talkT);speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
- parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.voice=voice;u.lang=voice.lang;u.rate=.96;u.pitch=sure?1:1.3;
+ parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.voice=voice;u.lang=voice.lang;u.rate=1;u.pitch=1;
   if(i===parts.length-1){u.onend=end;u.onerror=end;}try{speechSynthesis.speak(u);}catch(_){end();}});
  talkT=setTimeout(end,1500+spoken(text).length*85);} /* some browsers never fire onend */
 
