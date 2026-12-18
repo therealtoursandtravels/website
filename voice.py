@@ -66,6 +66,9 @@ var css=''+
 'html.splash-on .vx-fab,html.splash-on .vx-tip{display:none}'+
 '@media print{.vx-fab,.vx-tip,.vx-pan,.vx-back{display:none!important}}'+
 '@media(prefers-reduced-motion:reduce){.vx-fab::before,.vx-mc.on{animation:none}.vx-pan,.vx-fab{transition:none}}';
+css+='.vx-lg{display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid #efe4e5;overflow-x:auto;scrollbar-width:none}.vx-lg::-webkit-scrollbar{display:none}'+
+'.vx-lg button{flex:none;border:1px solid #e9dcdd;background:#fff;color:#5c171b;border-radius:999px;padding:4px 12px;font:500 13px Jost,system-ui,sans-serif;cursor:pointer}'+
+'.vx-lg button[aria-pressed="true"]{background:#8f1d24;border-color:#8f1d24;color:#fff}';
 var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 
 /* ---------- icons ---------- */
@@ -77,6 +80,15 @@ snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
 send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg>'
 };
+
+/* ---------- languages: English, Hindi, Marathi, Gujarati (texts in /js/jaya-i18n.json) ---------- */
+var LANGS=[['en','English','en-IN'],['hi','हिंदी','hi-IN'],['mr','मराठी','mr-IN'],['gu','ગુજરાતી','gu-IN']],TR={},LG='en';
+try{LG=localStorage.getItem('rtt_vx_lang')||'';}catch(_){}
+if(!/^(en|hi|mr|gu)$/.test(LG)){var nl=(navigator.language||'').slice(0,2);LG=/^(hi|mr|gu)$/.test(nl)?nl:'en';}
+function T(s,v){var t=(LG!=='en'&&TR[LG]&&TR[LG][s])||s;if(v)t=t.replace(/\{(\w+)\}/g,function(_,k){return v[k]!=null?v[k]:'';});return t;}
+var i18nP=null;function loadI18n(){if(!i18nP)i18nP=fetch('/js/jaya-i18n.json?v=__I18NV__').then(function(r){return r.json();}).then(function(j){
+ TR=j.t||{};var k=j.k||{};KB.forEach(function(it){if(k[it.id])it.k=it.k.concat(k[it.id]);});
+ var a=j.a||{};DESTS.forEach(function(x){if(a[x.n])x.a=x.a.concat(a[x.n]);});}).catch(function(){});return i18nP;}
 
 /* ---------- knowledge ---------- */
 var L=function(t,h){return {t:t,h:h};};
@@ -160,16 +172,23 @@ var back=el('div','vx-back');
 var pan=el('div','vx-pan');pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Jaya – travel assistant');pan.setAttribute('aria-modal','false');
 pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class="vx-tt"><b>Jaya</b><small><i></i>Travel assistant · Online 24/7</small></div>'+
 '<button type="button" class="vx-ib vx-mu" aria-label="Turn voice replies off">'+I.snd+'</button><button type="button" class="vx-ib vx-cl" aria-label="Close">'+I.x+'</button></div>'+
-'<div class="vx-log" aria-live="polite"></div><div class="vx-ch"></div><div class="vx-st"><span class="vx-eq"><i></i><i></i><i></i><i></i></span><span class="vx-sx"></span></div>'+
+'<div class="vx-lg" role="group" aria-label="Language"></div><div class="vx-log" aria-live="polite"></div><div class="vx-ch"></div><div class="vx-st"><span class="vx-eq"><i></i><i></i><i></i><i></i></span><span class="vx-sx"></span></div>'+
 '<form class="vx-ft" autocomplete="off"><input class="vx-in" type="text" placeholder="Type or tap the mic…" aria-label="Your message" maxlength="300" enterkeyhint="send">'+
 '<button type="submit" class="vx-sd" aria-label="Send">'+I.send+'</button><button type="button" class="vx-mc" aria-label="Speak">'+I.mic+'</button></form>';
 d.body.appendChild(back);d.body.appendChild(pan);d.body.appendChild(tip);d.body.appendChild(fab);
 var log=pan.querySelector('.vx-log'),chips=pan.querySelector('.vx-ch'),stat=pan.querySelector('.vx-st'),sx=pan.querySelector('.vx-sx'),
  form=pan.querySelector('form'),inp=pan.querySelector('.vx-in'),mic=pan.querySelector('.vx-mc'),mu=pan.querySelector('.vx-mu');
-CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=c;b.onclick=function(){chipTap(c);};chips.appendChild(b);});
+var lgb=pan.querySelector('.vx-lg');
+LANGS.forEach(function(L2){var b=el('button',null);b.type='button';b.textContent=L2[1];b.setAttribute('lang',L2[0]);b.onclick=function(){setLang(L2[0]);};lgb.appendChild(b);});
+function setUI(){[].forEach.call(lgb.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('lang')===LG?'true':'false');});
+ inp.placeholder=T('Type or tap the mic…');pan.querySelector('.vx-tt small').innerHTML='<i></i>'+T('Travel assistant · Online 24/7');drawChips();
+ if(typeof rec!=='undefined'&&rec)try{rec.lang=LANGS.filter(function(x){return x[0]===LG;})[0][2];}catch(_){}}
+function setLang(l){if(l===LG)return;LG=l;try{localStorage.setItem('rtt_vx_lang',l);}catch(_){}stopTalk();lead=null;awaitYes=false;wantVisa=false;
+ loadI18n().then(function(){setUI();greet();});}
+function drawChips(){chips.innerHTML='';CHIPS.forEach(function(c){var b=el('button',null);b.type='button';b.textContent=T(c);b.onclick=function(){chipTap(c);};chips.appendChild(b);});}drawChips();
 /* a chip always switches to its own topic, even in the middle of taking details */
-function chipTap(c){if(/talk to our team/i.test(c)&&lead){addU(c);var Q={name:'May I know your good name?',phone:'Please tell me your 10-digit mobile number.',confirm:'Is your number correct?',need:'Where would you like to go, or which service do you need?',pax:'How many people are travelling?'};return bot(Q[lead.s]||'Please continue.');}
- lead=null;awaitYes=false;wantVisa=false;handle(c);}
+function chipTap(c){if(/talk to our team/i.test(c)&&lead){addU(T(c));var Q={name:'May I know your good name?',phone:'Please tell me your 10-digit mobile number.',confirm:'Is your number correct?',need:'Where would you like to go, or which service do you need?',pax:'How many people are travelling?'};return bot(T(Q[lead.s]||'Please continue.'));}
+ lead=null;awaitYes=false;wantVisa=false;handle(c,null,T(c));}
 
 /* ---------- speech out (free browser voices). Jaya is a woman: a male voice is NEVER used ---------- */
 var TTS='speechSynthesis' in window,muted=false,voice=null;
@@ -203,34 +222,33 @@ function ck(s){var h=0x811c9dc5;s=String(s).replace(/\s+/g,' ').trim();for(var i
 function sents(t){var out=[],cur='';for(var i=0;i<t.length;i++){var c=t.charAt(i);cur+=c;
  if('.!?'.indexOf(c)>-1){var rest=t.slice(i+1);if(/^\s*$/.test(rest)||(/^\s+["“A-Z]/.test(rest)&&!/\b(Mt|Dr|St|No|vs)\.$/.test(cur))){if(/\w/.test(cur))out.push(cur.replace(/\s+/g,' ').trim());cur='';}}}
  if(/\w/.test(cur))out.push(cur.replace(/\s+/g,' ').trim());return out;}
-var DW=['zero','one','two','three','four','five','six','seven','eight','nine'];
-function digs(n){var o=[];String(n).replace(/[^0-9+]/g,'').split('').forEach(function(c){o.push(c==='+'?'plus':DW[+c]);});return o;}
-function plan(text){var t=String(text).replace(/Thank you, [^!.,]+? ji([!.])/,'Thank you ji$1').replace(/\s*\(reference [^)]*\)/,'');
- t=spoken(t).replace(/\.(\s*\.)+/g,'.').replace(/([!?])\s*\./g,'$1');var out=[];
- sents(t).forEach(function(s){var m;
-  if((m=s.match(/^I got ([0-9 ]+)\. (.*)$/))){out.push('I got');out.push.apply(out,digs(m[1]));out.push(m[2]);}
-  else if((m=s.match(/^I got ([0-9 ]+)\.$/))){out.push('I got');out.push.apply(out,digs(m[1]));}
-  else if((m=s.match(/^Your number is ([0-9 +,]+)\.$/))){out.push('Your number is');out.push.apply(out,digs(m[1]));}
-  else out.push(s);});
+var DWS={en:['zero','one','two','three','four','five','six','seven','eight','nine','plus'],hi:['शून्य','एक','दो','तीन','चार','पांच','छह','सात','आठ','नौ','प्लस'],
+ mr:['शून्य','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','प्लस'],gu:['શૂન્ય','એક','બે','ત્રણ','ચાર','પાંચ','છ','સાત','આઠ','નવ','પ્લસ']};
+function digs(n){var w=DWS[LG]||DWS.en,o=[];String(n).replace(/[^0-9+]/g,'').split('').forEach(function(c){o.push(c==='+'?w[10]:w[+c]);});return o;}
+function sents2(t){if(LG==='en')return sents(t);var out=[];String(t).replace(/[^.!?।]+(?:[.!?।]+(?=\s|$)|$)|[.!?।]+/g,function(m){if(/[^\s.!?।]/.test(m))out.push(m.replace(/\s+/g,' ').trim());});
+ var o2=[];out.forEach(function(x){if(o2.length&&!/[.!?।]$/.test(o2[o2.length-1]))o2[o2.length-1]+=' '+x;else o2.push(x);});return o2;}
+function plan(text,sp){var out=[];
+ (sp||[text]).forEach(function(t){t=spoken(String(t)).replace(/\.(\s*\.)+/g,'.').replace(/([!?।])\s*\./g,'$1');
+  if(sp&&(DWS[LG]||DWS.en).indexOf(t)>-1)return out.push(t);sents2(t).forEach(function(x){out.push(x);});});
  return out;}
 /*/CLIPS*/
 var AB='/audio/jaya/',AU=null,agen=0,SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 function unlock(){try{if(!AU){AU=new Audio();AU.preload='auto';}if(!speaking){AU.src=SIL;var p=AU.play();if(p&&p.catch)p.catch(function(){});}}catch(_){}}
-function say(text,done){if(muted){if(done)setTimeout(done,250);return;}stopTalk();
+function say(text,done,sp){if(muted){if(done)setTimeout(done,250);return;}stopTalk();
  if(!AU){try{AU=new Audio();AU.preload='auto';}catch(_){return sayTTS(text,done);}}
- var keys=plan(text),i=0,fin=false,my=++agen;if(!keys.length){if(done)setTimeout(done,250);return;}
- keys.forEach(function(k,j){if(j)try{fetch(AB+ck(k)+'.mp3').catch(function(){});}catch(_){}});
- speaking=true;live(true,'Speaking…');
+ var keys=plan(text,sp),i=0,fin=false,my=++agen;if(!keys.length){if(done)setTimeout(done,250);return;}
+ keys.forEach(function(k,j){if(j)try{fetch(AB+(LG==='en'?'':LG+'/')+ck(k)+'.mp3').catch(function(){});}catch(_){}});
+ speaking=true;live(true,T('Speaking…'));
  function end(){if(fin||my!==agen)return;fin=true;speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
- function fail(){if(fin||my!==agen)return;fin=true;speaking=false;sayTTS(keys.slice(i).join(' '),done);}
+ function fail(){if(fin||my!==agen)return;fin=true;speaking=false;if(LG==='en')sayTTS(keys.slice(i).join(' '),done);else{if(!listening)live(false);if(done)setTimeout(done,250);}}
  function next(){if(my!==agen)return;if(i>=keys.length)return end();AU.onended=function(){if(my!==agen)return;i++;setTimeout(next,90);};AU.onerror=fail;
-  AU.src=AB+ck(keys[i])+'.mp3';try{var p=AU.play();if(p&&p.catch)p.catch(fail);}catch(_){fail();}}
+  AU.src=AB+(LG==='en'?'':LG+'/')+ck(keys[i])+'.mp3';try{var p=AU.play();if(p&&p.catch)p.catch(fail);}catch(_){fail();}}
  next();}
 function sayTTS(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
  if(!voice){ /* voices still loading: wait a little; if no woman's voice exists, stay on text */
   if(!tries&&!speechSynthesis.getVoices().length){talkT=setTimeout(function(){sayTTS(text,done,1);},900);return;}
   if(done)setTimeout(done,250);return;}
- var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,'Speaking…');
+ var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,T('Speaking…'));
  function end(){if(fin)return;fin=true;clearTimeout(talkT);speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
  parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.voice=voice;u.lang=voice.lang;u.rate=1;u.pitch=1;
   if(i===parts.length-1){u.onend=end;u.onerror=end;}try{speechSynthesis.speak(u);}catch(_){end();}});
@@ -240,66 +258,67 @@ function sayTTS(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);re
 function scroll(){log.scrollTop=log.scrollHeight;}
 function addU(t){var m=el('div','vx-m vx-u');m.textContent=t;log.appendChild(m);scroll();}
 function addB(t,links,extra){var m=el('div','vx-m vx-b');m.appendChild(d.createTextNode(t));
- if(links&&links.length){var w=el('div','vx-ln');links.forEach(function(x){var a=el('a');a.href=x.h;a.textContent=x.t+' →';w.appendChild(a);});m.appendChild(w);}
+ if(links&&links.length){var w=el('div','vx-ln');links.forEach(function(x){var a=el('a');a.href=x.h;a.textContent=T(x.t)+' →';w.appendChild(a);});m.appendChild(w);}
  if(extra)m.appendChild(extra);log.appendChild(m);scroll();}
-function bot(t,links,extra){var ty=el('div','vx-ty','<i></i><i></i><i></i>');log.appendChild(ty);scroll();
- setTimeout(function(){ty.remove();addB(t,links,extra);say(t,afterBot);},420);}
+function bot(t,links,extra,sp){var ty=el('div','vx-ty','<i></i><i></i><i></i>');log.appendChild(ty);scroll();
+ setTimeout(function(){ty.remove();addB(t,links,extra);say(t,afterBot,sp);},420);}
 
 /* ---------- understanding (tolerant of accents and spelling) ---------- */
-function norm(s){return (' '+String(s).toLowerCase().replace(/[^\wऀ-ॿ\s-]/g,' ').replace(/\s+/g,' ')+' ');}
+function norm(s){return (' '+String(s).toLowerCase().replace(/[^\wऀ-ॿ઀-૿\s-]/g,' ').replace(/\s+/g,' ')+' ');}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
  for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[b.length];}
-function hit(t,k,toks){if(/[ऀ-ॿ]/.test(k))return t.indexOf(k)>-1?2:0;
+function hit(t,k,toks){if(/[ऀ-ॿ઀-૿]/.test(k))return t.indexOf(k)>-1?2:0;
  if(t.indexOf(' '+k+' ')>-1||(k.length>4&&t.indexOf(' '+k)>-1))return 2;
  if(k.length>=5&&k.indexOf(' ')<0){var lim=k.length>=8?2:1;for(var i=0;i<toks.length;i++)if(toks[i].length>=4&&lev(toks[i],k)<=lim)return 1;}return 0;}
 function scoreOf(q){var t=norm(q),toks=t.trim().split(' '),best=null,sc=0;
  KB.forEach(function(it){var s=0;it.k.forEach(function(k){var h=hit(t,k,toks);if(h)s+=(k.length+3)*(h===2?1:.7);});if(s>sc){sc=s;best=it;}});return {it:best,s:sc};}
 function match(q){return scoreOf(q).it;}
-var YES=/^\s*(yes|yeah|yep|ya|yah|haan|haa|han|ha|hanji|haanji|ji|ji haan|sure|ok|okay|please|of course|definitely|हाँ|हां|हा|जी|हांजी)\b/i,
- TEAM=/\b(team|agent|human|person|executive|call me|call back|callback|book|booking|enquir|enquiry|inquiry|interested|talk to|speak to|contact me|baat karni|baat karo|call karo|phone karo)\b/i,
- CANCEL=/^\s*(cancel|stop|no|nope|nahi|nahin|nai|na|skip|later|नहीं|ना)\b/i;
+var YES=/^\s*(yes|yeah|yep|ya|yah|haan|haa|han|ha|hanji|haanji|ji|ji haan|sure|ok|okay|please|of course|definitely|ho|hoy|हाँ|हां|हा|जी|हांजी|हो|होय|ठीक|चालेल|ओके|હા|હાં|જી|હાજી|ઓકે|બરાબર)(?=$|[\s,.!?।])/i,
+ TEAM=/\b(team|agent|human|person|executive|call me|call back|callback|book|booking|enquir|enquiry|inquiry|interested|talk to|speak to|contact me|baat karni|baat karo|call karo|phone karo)\b|टीम|कॉल|फोन|फ़ोन|बुकिंग|बात कर|संपर्क|ટીમ|કૉલ|કોલ|ફોન|બુકિંગ|વાત કર|સંપર્ક/i,
+ CANCEL=/^\s*(cancel|stop|no|nope|nahi|nahin|nai|na|skip|later|nako|nahi nako|नहीं|ना|नको|नाही|बाद में|नंतर|ના|નહીં|નથી|પછી)(?=$|[\s,.!?।])/i;
 /* spoken numbers -> digits: "nine eight double four", "नौ आठ", "nau aath" */
 var NUM={zero:0,oh:0,o:0,shunya:0,sunya:0,one:1,won:1,ek:1,two:2,to:2,too:2,do:2,three:3,tree:3,teen:3,tin:3,four:4,for:4,char:4,chaar:4,five:5,paanch:5,panch:5,six:6,chhe:6,che:6,chheh:6,seven:7,saat:7,sat:7,eight:8,ate:8,aath:8,aat:8,nine:9,nau:9,no:9,
- 'शून्य':0,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'छः':6,'सात':7,'आठ':8,'नौ':9};
-function digits(s){s=String(s).replace(/[०-९]/g,function(c){return String(c.charCodeAt(0)-0x966);}).toLowerCase();
- var out='',rep=1,w=s.replace(/([0-9])/g,' $1 ').replace(/[^\wऀ-ॿ+]+/g,' ').trim().split(/\s+/);
- for(var i=0;i<w.length;i++){var x=w[i];if(x==='double'||x==='dabal'||x==='डबल'){rep=2;continue;}if(x==='triple'||x==='tripal'||x==='ट्रिपल'){rep=3;continue;}
+ 'शून्य':0,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'छः':6,'सात':7,'आठ':8,'नौ':9,'दोन':2,'पाच':5,'सहा':6,'नऊ':9,
+ 'શૂન્ય':0,'એક':1,'બે':2,'ત્રણ':3,'ચાર':4,'પાંચ':5,'છ':6,'સાત':7,'આઠ':8,'નવ':9};
+function digits(s){s=String(s).replace(/[०-९]/g,function(c){return String(c.charCodeAt(0)-0x966);}).replace(/[૦-૯]/g,function(c){return String(c.charCodeAt(0)-0xAE6);}).toLowerCase();
+ var out='',rep=1,w=s.replace(/([0-9])/g,' $1 ').replace(/[^\wऀ-ॿ઀-૿+]+/g,' ').trim().split(/\s+/);
+ for(var i=0;i<w.length;i++){var x=w[i];if(x==='double'||x==='dabal'||x==='डबल'||x==='ડબલ'){rep=2;continue;}if(x==='triple'||x==='tripal'||x==='ट्रिपल'){rep=3;continue;}
   var dgt=/^\d$/.test(x)?x:(x in NUM?String(NUM[x]):(/^\d+$/.test(x)?x:''));if(dgt){out+=dgt.length===1?new Array(rep+1).join(dgt):dgt;rep=1;}}
  return out;}
 
 
 /* ---------- destinations (answer only about the place asked) ---------- */
 var DESTS=__DESTS__;
-var VISA_RX=/\b(visa|visas|vija|viza|document|documents|docs|biometric|biometrics|apply)\b|वीज़ा|वीजा/i,
- BEST_RX=/\b(best time|when to go|when should|season|weather|climate|month)\b|मौसम/i;
+var VISA_RX=/\b(visa|visas|vija|viza|document|documents|docs|biometric|biometrics|apply)\b|वीज़ा|वीजा|व्हिसा|डॉक्यूमेंट|डॉक्युमेंट|कागज|कागद|વિઝા|ડોક્યુમેન્ટ|કાગળ/i,
+ BEST_RX=/\b(best time|when to go|when should|season|weather|climate|month)\b|मौसम|सही समय|अच्छा समय|कब जाना|हवामान|कधी जा|ऋतू|સમય|ક્યારે જવ|હવામાન|ઋતુ|સીઝન|सीज़न/i;
 function findDest(q){var t=norm(q),toks=t.trim().split(' '),best=null,sc=0;
  DESTS.forEach(function(x){x.a.forEach(function(k){var h=hit(t,k,toks);if(h){var s=(k.length+3)*(h===2?1:.7);if(s>sc){sc=s;best=x;}}});});return best;}
 function low(s){return s.charAt(0).toLowerCase()+s.slice(1);}
-function destAnswer(x,q){
+function destAnswer(x,q){var N=T(x.n);
  if(VISA_RX.test(q)){
-  if(!x.v)return {a:x.i?'No visa is needed for '+x.n+', as it is within India. Just carry a valid photo ID such as an Aadhaar card. Would you like a '+x.n+' holiday plan?':'Our team will share the exact document list for '+x.n+'. Shall I ask them to call you?',l:[L(x.n+' holidays',x.u)]};
-  var v=x.v,a='For '+v.n+', keep these documents ready: '+v.d.map(low).join('; ')+'.';
-  if(v.w)a+=' Apply '+v.w.replace(/\s*\(.*\)$/,'')+'.';
-  if(/^required/i.test(v.b))a+=' Biometrics are required in person.';
-  return {a:a,l:[L(v.n+' visa documents',v.u)]};}
- if(BEST_RX.test(q)&&x.bt)return {a:'The best time to visit '+x.n+' is '+x.bt+'.',l:[L(x.n+' package',x.u)]};
- if(x.p)return {a:'Our '+x.n+' package is '+x.p.replace(' / ',' and ')+'. Highlights: '+x.h.join(', ')+'.'+(x.bt?' Best time to go: '+x.bt+'.':'')+' We can customise the dates and hotels for you.',l:[L(x.n+' package',x.u)]};
- return {a:'Yes, we plan '+x.n+' holidays, customised to your dates, budget and hotel choice.',l:[L(x.i?'Domestic holidays':'International holidays',x.u)]};}
+  if(!x.v)return {a:x.i?T('No visa is needed for {n}, as it is within India. Just carry a valid photo ID such as an Aadhaar card. Would you like a {n} holiday plan?',{n:N}):T('Our team will share the exact document list for {n}. Shall I ask them to call you?',{n:N}),l:[L(T('{n} holidays',{n:N}),x.u)]};
+  var v=x.v,VN=T(v.n),a=T('For {n}, keep these documents ready: {d}.',{n:VN,d:v.d.map(function(z){z=T(z);return LG==='en'?low(z):z;}).join('; ')});
+  if(v.w)a+=' '+T('Apply {w}.',{w:T(v.w.replace(/\s*\(.*\)$/,''))});
+  if(/^required/i.test(v.b))a+=' '+T('Biometrics are required in person.');
+  return {a:a,l:[L(T('{n} visa documents',{n:VN}),v.u)]};}
+ if(BEST_RX.test(q)&&x.bt)return {a:T('The best time to visit {n} is {bt}.',{n:N,bt:T(x.bt)}),l:[L(T('{n} package',{n:N}),x.u)]};
+ if(x.p)return {a:T('Our {n} package is {p}.',{n:N,p:T(x.p.replace(' / ',' and '))})+' '+T('Highlights: {h}.',{h:x.h.map(function(z){return T(z);}).join(', ')})+(x.bt?' '+T('Best time to go: {bt}.',{bt:T(x.bt)}):'')+' '+T('We can customise the dates and hotels for you.'),l:[L(T('{n} package',{n:N}),x.u)]};
+ return {a:T('Yes, we plan {n} holidays, customised to your dates, budget and hotel choice.',{n:N}),l:[L(x.i?'Domestic holidays':'International holidays',x.u)]};}
 
 /* ---------- lead capture ---------- */
 var lead=null;
-function startLead(){lead={s:'name'};bot('Sure ji! I will pass your request to our travel team. May I know your good name?');}
+function startLead(){lead={s:'name'};bot(T('Sure ji! I will pass your request to our travel team. May I know your good name?'));}
 function leadStep(q){var v=q.trim();
- if(CANCEL.test(v)&&(lead.s==='name'||lead.s==='phone')){lead=null;return bot('No problem. Ask me anything else, or call us on '+PHONE+'.');}
- if(lead.s==='name'){lead.name=v.replace(/^(hi|hello|ji|sir)\s+/i,'').replace(/^(my name is|my name|name is|i am|i'm|this is|it's|mera naam|main|mai)\s+/i,'').replace(/\s+(hai|he|here|speaking)$/i,'').replace(/[.,!?]+$/,'').slice(0,60);lead.s='phone';lead.part='';return bot('Thank you, '+lead.name.split(' ')[0]+' ji. Please tell me your 10-digit mobile number.');}
+ if(CANCEL.test(v)&&(lead.s==='name'||lead.s==='phone')){lead=null;return bot(T('No problem. Ask me anything else, or call us on {p}.',{p:PHONE}));}
+ if(lead.s==='name'){lead.name=v.replace(/^(hi|hello|ji|sir)\s+/i,'').replace(/^(my name is|my name|name is|i am|i'm|this is|it's|mera naam|main|mai)\s+/i,'').replace(/\s+(hai|he|here|speaking)$/i,'').replace(/[.,!?]+$/,'').slice(0,60);lead.s='phone';lead.part='';return bot(T('Thank you, {name} ji. Please tell me your 10-digit mobile number.',{name:lead.name.split(' ')[0]}),null,null,[T('Thank you ji. Please tell me your 10-digit mobile number.')]);}
  if(lead.s==='phone'){var plus=/^\s*(\+|plus)/i.test(v),n=(lead.part||'')+digits(v);if(n.length>10&&!plus&&/^91/.test(n)&&n.length===12)n=n.slice(2);if(n.length>10&&!plus&&n.charAt(0)==='0')n=n.slice(1);
   var ok=plus?n.length>=8&&n.length<=15:n.length===10&&/^[6-9]/.test(n);
-  if(!ok&&!plus&&n.length>0&&n.length<10){lead.part=n;return bot('I got '+n.split('').join(' ')+'. Please say the remaining '+(10-n.length)+' digits.');}
-  if(!ok){lead.part='';return bot('Sorry, that did not sound like a 10-digit mobile number. Please say it again slowly, or type it below.');}
-  lead.part='';lead.phone=n;lead.s='confirm';return bot('Your number is '+n.replace(/(\d{5})(\d+)/,'$1 $2')+'. Is that correct?');}
- if(lead.s==='confirm'){if(CANCEL.test(v)||/wrong|galat|incorrect/i.test(v)){lead.s='phone';return bot('No problem, please tell me your mobile number again.');}
-  lead.s='need';return bot('Thank you ji. Where would you like to go, or which service do you need?');}
- if(lead.s==='need'){lead.need=v.slice(0,200);lead.s='pax';return bot('How many people are travelling?');}
+  if(!ok&&!plus&&n.length>0&&n.length<10){lead.part=n;return bot(T('I got {d}. Please say the remaining {n} digits.',{d:n.split('').join(' '),n:10-n.length}),null,null,[T('I got')].concat(digs(n),[T('Please say the remaining {n} digits.',{n:10-n.length})]));}
+  if(!ok){lead.part='';return bot(T('Sorry, that did not sound like a 10-digit mobile number. Please say it again slowly, or type it below.'));}
+  lead.part='';lead.phone=n;lead.s='confirm';return bot(T('Your number is {d}. Is that correct?',{d:n.replace(/(\d{5})(\d+)/,'$1 $2')}),null,null,[T('Your number is')].concat(digs(n),[T('Is that correct?')]));}
+ if(lead.s==='confirm'){if(CANCEL.test(v)||/wrong|galat|incorrect/i.test(v)){lead.s='phone';return bot(T('No problem, please tell me your mobile number again.'));}
+  lead.s='need';return bot(T('Thank you ji. Where would you like to go, or which service do you need?'));}
+ if(lead.s==='need'){lead.need=v.slice(0,200);lead.s='pax';return bot(T('How many people are travelling?'));}
  if(lead.s==='pax'){var w={ten:10,das:10,eleven:11,twelve:12,fifteen:15,twenty:20,bees:20},m=v.match(/\d+/),f=v.toLowerCase().trim().split(/\s+/)[0],p=m?parseInt(m[0]):(w[f]||parseInt(digits(f))||0);
   lead.pax=p>0&&p<1000?p:null;return submit();}}
 function submit(){var x=lead;lead=null;
@@ -309,64 +328,65 @@ function submit(){var x=lead;lead=null;
  var lines=['🎙️ Voice assistant enquiry ('+ref+')','Name: '+x.name,'Mobile: '+x.phone,'Need: '+x.need,x.pax?'Travellers: '+x.pax:''].filter(Boolean);
  fetch(SB+'/rest/v1/service_enquiries',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+(window.RTT_TOKEN||KEY),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(function(){});
  try{fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New voice assistant enquiry '+ref+' – '+x.name,message:lines.join('\n'),_template:'table',_captcha:'false',source:location.href})}).catch(function(){});}catch(_){}
- var a=el('a','vx-ok','💬 Also send on WhatsApp');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));a.target='_blank';a.rel='noopener';
- bot('Thank you, '+x.name.split(' ')[0]+' ji! Your request is received (reference '+ref+'). Our team will call you shortly.',null,a);}
+ var a=el('a','vx-ok','💬 '+T('Also send on WhatsApp'));a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));a.target='_blank';a.rel='noopener';
+ bot(T('Thank you, {name} ji! Your request is received (reference {ref}). Our team will call you shortly.',{name:x.name.split(' ')[0],ref:ref}),null,a,[T('Thank you ji! Your request is received. Our team will call you shortly.')]);}
 
 /* ---------- main handler ---------- */
 var awaitYes=false,misses=0,wantVisa=false;
-function handle(q,alts){q=String(q||'').trim();if(!q)return;stopTalk();
+function handle(q,alts,shown){q=String(q||'').trim();if(!q)return;stopTalk();
  /* pick the best of the recogniser's guesses */
  if(alts&&alts.length>1){if(lead&&lead.s==='phone'){alts.forEach(function(a){if(digits(a).length>digits(q).length)q=a;});}
   else if(!lead){var sc2=function(z){return scoreOf(z).s+(findDest(z)?20:0);},b=sc2(q);alts.forEach(function(a){var s=sc2(a);if(s>b){b=s;q=a;}});}}
- addU(q);inp.value='';
+ addU(shown||q);inp.value='';
  /* a topic said/typed instead of a name or number: leave the form and answer the topic */
  if(lead&&(lead.s==='name'||(lead.s==='phone'&&!digits(q)))&&(findDest(q)||match(q))&&!/^(my name|name is|i am|i'm|this is|mera naam)/i.test(q)){lead=null;awaitYes=false;}
  if(lead)return leadStep(q);
- if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();if(CANCEL.test(q))return bot('Okay ji. Ask me anything else about your travel plans.');}
+ if(awaitYes){awaitYes=false;if(YES.test(q))return startLead();if(CANCEL.test(q))return bot(T('Okay ji. Ask me anything else about your travel plans.'));}
  if(/talk to our team/i.test(q)||TEAM.test(q))return startLead();
  var x=findDest(q);
- if(x){misses=0;var r=destAnswer(x,wantVisa&&!VISA_RX.test(q)?q+' visa':q);wantVisa=false;awaitYes=true;return bot(r.a+'\n\nWould you like our team to call you? Just say yes.',r.l);}
+ if(x){misses=0;var r=destAnswer(x,wantVisa&&!VISA_RX.test(q)?q+' visa':q);wantVisa=false;awaitYes=true;return bot(r.a+'\n\n'+T('Would you like our team to call you? Just say yes.'),r.l);}
  var it=match(q);
- if(!it){misses++;if(misses>=2){misses=0;awaitYes=true;return bot('Sorry, I could not catch that properly. Shall I ask our travel expert to call you? Just say yes.');}
-  return bot('Sorry, I did not catch that. Please say it once more, for example "Dubai holiday", "visa", "passport" or "Jain yatra".');}
+ if(!it){misses++;if(misses>=2){misses=0;awaitYes=true;return bot(T('Sorry, I could not catch that properly. Shall I ask our travel expert to call you? Just say yes.'));}
+  return bot(T('Sorry, I did not catch that. Please say it once more, for example "Dubai holiday", "visa", "passport" or "Jain yatra".'));}
  misses=0;
- if(it.wantC){wantVisa=true;return bot(it.a,it.l);}
- if(it.lead){awaitYes=true;return bot(it.a,it.l);}
- if(it.id==='ty'||it.id==='hi'||it.id==='dom'||it.id==='intl')return bot(it.a,it.l);
- awaitYes=true;bot(it.a+'\n\nWould you like our team to call you? Just say yes.',it.l);}
+ if(it.wantC){wantVisa=true;return bot(T(it.a),it.l);}
+ if(it.lead){awaitYes=true;return bot(T(it.a),it.l);}
+ if(it.id==='ty'||it.id==='hi'||it.id==='dom'||it.id==='intl')return bot(T(it.a),it.l);
+ awaitYes=true;bot(T(it.a)+'\n\n'+T('Would you like our team to call you? Just say yes.'),it.l);}
 
 /* ---------- speech in (free browser recognition, Indian English) ---------- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,heard='',heardAlts=[],handsFree=false,quiet=0,gotFinal=false;
 function stopListen(){listening=false;mic.classList.remove('on');mic.setAttribute('aria-label','Speak');if(!speaking)live(false);}
 function listen(){if(!rec||listening||!opened)return;stopTalk();heard='';heardAlts=[];gotFinal=false;
- try{rec.start();listening=true;mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');live(true,lead&&lead.s==='phone'?'Listening… say your number slowly':'Listening… speak now');}catch(_){stopListen();}}
-if(SR){try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
+ try{rec.start();listening=true;mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');live(true,lead&&lead.s==='phone'?T('Listening… say your number slowly'):T('Listening… speak now'));}catch(_){stopListen();}}
+if(SR){try{rec=new SR();rec.lang=LANGS.filter(function(x){return x[0]===LG;})[0][2];rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
  rec.onresult=function(e){var t='',fin=false,alts=[];for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;
    if(e.results[i].isFinal){fin=true;for(var a=0;a<e.results[i].length;a++)alts.push(e.results[i][a].transcript);}}
   heard=t;heardAlts=alts;inp.value=t;if(fin)gotFinal=true;};
  rec.onend=function(){var h=heard.trim(),al=heardAlts;heard='';heardAlts=[];stopListen();
-  if(h){quiet=0;handle(h,al);}else if(handsFree){quiet++;if(quiet>=2){handsFree=false;quiet=0;sx.textContent='Tap the mic when you are ready to speak.';}else setTimeout(listen,250);}};
+  if(h){quiet=0;handle(h,al);}else if(handsFree){quiet++;if(quiet>=2){handsFree=false;quiet=0;sx.textContent=T('Tap the mic when you are ready to speak.');}else setTimeout(listen,250);}};
  rec.onerror=function(e){if(e.error==='aborted')return;
-  if(e.error==='not-allowed'||e.error==='service-not-allowed'){handsFree=false;stopListen();sx.textContent='Microphone is blocked – please allow it in your browser, or type.';}
-  else if(e.error==='no-speech'){sx.textContent='I didn\'t hear anything.';}
-  else if(e.error==='network'){handsFree=false;stopListen();sx.textContent='Voice needs internet – please type, or try again.';}
-  else if(e.error==='audio-capture'){handsFree=false;stopListen();sx.textContent='No microphone found – please type.';}};
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'){handsFree=false;stopListen();sx.textContent=T('Microphone is blocked – please allow it in your browser, or type.');}
+  else if(e.error==='no-speech'){sx.textContent=T('I didn\'t hear anything.');}
+  else if(e.error==='network'){handsFree=false;stopListen();sx.textContent=T('Voice needs internet – please type, or try again.');}
+  else if(e.error==='audio-capture'){handsFree=false;stopListen();sx.textContent=T('No microphone found – please type.');}};
 }catch(_){rec=null;}}
 /* after a voice reply, keep listening automatically so the customer can just talk */
 function afterBot(){if(handsFree&&opened&&!listening)listen();}
 mic.onclick=function(){unlock();
- if(!rec){sx.textContent='Voice input isn\'t supported in this browser – please type.';inp.focus();return;}
+ if(!rec){sx.textContent=T('Voice input isn\'t supported in this browser – please type.');inp.focus();return;}
  if(listening){handsFree=false;try{rec.stop();}catch(_){}return;}
  handsFree=true;quiet=0;listen();};
 inp.addEventListener('focus',function(){handsFree=false;if(listening&&rec){try{rec.abort();}catch(_){}stopListen();}});
 
 /* ---------- open / close ---------- */
 var opened=false,greeted=false,small=function(){return matchMedia('(max-width:700px)').matches;};
+function greet(){var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ bot(T('Namaste, '+g.toLowerCase()+'!')+' '+T('I am Jaya, your travel assistant at The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.'));}
 function open(){opened=true;unlock();pan.classList.add('on');fab.classList.add('hide');tip.classList.remove('on');
  if(small()){back.classList.add('on');d.body.classList.add('vx-lock');}
  var jp=d.getElementById('jpop');if(jp&&!jp.hidden){var jx=jp.querySelector('.jpx');if(jx)jx.click();}
- if(!greeted){greeted=true;var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  bot('Namaste, '+g.toLowerCase()+'! I am Jaya, your travel assistant at The Real Tours and Travels. Tap the mic and tell me about your travel plans, or choose an option below.');}
+ if(!greeted){greeted=true;loadI18n().then(function(){setUI();greet();});}
  else if(!small())setTimeout(function(){inp.focus();},250);}
 function close(){opened=false;pan.classList.remove('on');back.classList.remove('on');d.body.classList.remove('vx-lock');fab.classList.remove('hide');
  handsFree=false;stopTalk();if(listening&&rec){try{rec.abort();}catch(_){}}stopListen();}
@@ -450,7 +470,13 @@ def dests():
 def write(root):
     import os
     import json
-    js = JS.replace("__DESTS__", json.dumps(dests(), ensure_ascii=False)).replace("__SB__", SB_URL).replace("__KEY__", SB_KEY)
+    import hashlib, runpy
+    try:
+        runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "jaya", "build_i18n.py"))
+    except Exception as e:
+        print("jaya i18n skipped:", e)
+    iv = hashlib.md5(open(os.path.join(root, "js", "jaya-i18n.json"), "rb").read()).hexdigest()[:8] if os.path.exists(os.path.join(root, "js", "jaya-i18n.json")) else "0"
+    js = JS.replace("__I18NV__", iv).replace("__DESTS__", json.dumps(dests(), ensure_ascii=False)).replace("__SB__", SB_URL).replace("__KEY__", SB_KEY)
     os.makedirs(os.path.join(root, "js"), exist_ok=True)
     with open(os.path.join(root, "js", "voice.js"), "w") as f:
         f.write(js)

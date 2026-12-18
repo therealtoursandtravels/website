@@ -1,10 +1,13 @@
 """Records every Jaya sentence in the Microsoft "Swara" voice (free Edge read-aloud voice).
-Usage: node tools/jaya/clips.js js/voice.js > /tmp/clips.json && python3 tools/jaya/make_audio.py /tmp/clips.json
+Usage, for each language (en hi mr gu):
+  node tools/jaya/clips.js js/voice.js clips hi > /tmp/hi.json && python3 tools/jaya/make_audio.py /tmp/hi.json hi
 Only missing clips are recorded; clips no longer used are deleted."""
 import asyncio, json, os, sys
 import edge_tts
-VOICE = "hi-IN-SwaraNeural"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "audio", "jaya")
+VOICES = {"en": "hi-IN-SwaraNeural", "hi": "hi-IN-SwaraNeural", "mr": "mr-IN-AarohiNeural", "gu": "gu-IN-DhwaniNeural"}
+LANG = sys.argv[2] if len(sys.argv) > 2 else "en"
+VOICE = VOICES[LANG]
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "audio", "jaya", *([] if LANG == "en" else [LANG]))
 PROXY = os.environ.get("HTTPS_PROXY")
 
 async def one(sem, h, text):
