@@ -44,5 +44,15 @@
     "2026-12-16": "3 passport & visa – Schengen 6-month application window (Paris, Eiffel Tower)",
     "2026-12-17": "4 travel insurance – lost baggage / PIR report (suitcase in airport)",
     "2026-12-18": "5 yatra – Haridwar + Rishikesh (Ganga Aarti; Ardh Kumbh 2027 from 14 Jan)"
+  },
+  "planned": {
+    "date": "2026-12-21",
+    "topic": 6,
+    "title": "2027 Kahan Ghoomein – 12 months, 12 destinations",
+    "video": "posts/2026-12-21-short.mp4",
+    "feed": "posts/2026-12-21-feed.jpg",
+    "story": "posts/2026-12-21-story.jpg",
+    "caption": "2027 mein kahan-kahan ghoomein? ✈️ Ye lo, poore saal ka plan!\n\nJan – Dubai\nFeb – Udaipur\nMar – Rishikesh\nApr – Kashmir\nMay – Switzerland\nJun – Ladakh\nJul – Bali\nAug – Kerala\nSep – Singapore\nOct – Jaipur\nNov – Varanasi\nDec – Maldives\n\nIs video ko save kar lo – agli chhutti plan karte waqt kaam aayega. Family tour package ya international trip from Mumbai, plan aapke hisaab se.\n\n📲 Family group mein bhejo aur poocho – is baar kahan?\n💬 Tumhara mahina kaun sa hai? Comment mein batao 👇\n\n🤖 यह वीडियो AI की मदद से बनाया गया है।\n\nThe Real Tours and Travels – since 1981\n📞 Call / WhatsApp: 9843121212\n📧 enquiry@therealtoursandtravels.com\n🌐 www.therealtoursandtravels.com\n📸 @therealtoursandtravels\n\n#TravelPlan2027 #KahanGhoomein #FamilyTrip #IndianFamilyTravel #Dubai #Kashmir #Ladakh #Switzerland #Bali #Maldives #Kerala #Mumbai #Mulund #TravelFromMumbai #TheRealToursAndTravels",
+    "note": "Owner approved. A separate scheduled task posts this at 5:00 PM on 21 Dec and then sets last_post_date. The daily 5:45 PM task must only fill in platforms where it is missing. YouTube is already uploaded and scheduled – never upload it again. Do not add its destinations to the used lists."
   }
 }
