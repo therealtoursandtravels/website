@@ -179,22 +179,52 @@ function pickVoice(){if(!TTS)return;var v=speechSynthesis.getVoices();if(!v.leng
  var id=function(x){return x.name+' '+(x.voiceURI||'');},nat=/natural|neural|online|premium|enhanced|google/i,
   ok=v.filter(function(x){return !MALE.test(id(x));}),w=function(x){return FEM.test(id(x));},
   inE=function(x){return /en[-_]IN/i.test(x.lang);},inH=function(x){return /hi[-_]IN/i.test(x.lang);},en=function(x){return /^en/i.test(x.lang);},
-  tiers=[function(x){return inE(x)&&w(x)&&nat.test(x.name);},function(x){return inE(x)&&w(x);},
+  tiers=[function(x){return /swara/i.test(x.name);},function(x){return inE(x)&&w(x)&&nat.test(x.name);},function(x){return inE(x)&&w(x);},
    function(x){return inH(x)&&w(x)&&nat.test(x.name);},function(x){return inH(x)&&w(x);},
    function(x){return en(x)&&w(x)&&nat.test(x.name);},function(x){return en(x)&&w(x);},
    inE,inH]; /* last two: phone does not say who is speaking (e.g. Android "English India") */
  voice=null;sure=false;
- for(var i=0;i<tiers.length&&!voice;i++){voice=ok.find(tiers[i])||null;sure=!!voice&&i<6;}}
+ for(var i=0;i<tiers.length&&!voice;i++){voice=ok.find(tiers[i])||null;sure=!!voice&&i<7;}}
 if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 var speaking=false,talkT=0;
 function live(on,txt){stat.classList.toggle('live',on);sx.textContent=txt||'';}
-function stopTalk(){clearTimeout(talkT);if(TTS){speechSynthesis.cancel();}speaking=false;if(!listening)live(false);}
+function stopTalk(){clearTimeout(talkT);agen++;try{if(AU){AU.onended=null;AU.onerror=null;AU.pause();}}catch(_){}if(TTS){speechSynthesis.cancel();}speaking=false;if(!listening)live(false);}
 function spoken(t){return t.replace(/@/g,' at ').replace(/www\./g,'').replace(/98431 21212/g,'9 8 4 3 1, 2 1 2 1 2')
  .replace(/\bFIT\b/g,'F I T').replace(/\bMICE\b/g,'mice').replace(/\bPCC\b/g,'P C C').replace(/VA-([A-Z0-9]+)/g,function(_,c){return 'V A '+c.split('').join(' ');})
  .replace(/[•–→]/g,', ').replace(/\n+/g,'. ');}
-function say(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
+/*CLIPS*/
+/* Jaya speaks with the Microsoft "Swara" voice: every sentence is a ready-made recording in /audio/jaya/
+   (made by tools/jaya_voice.py). Names and reference codes are shown on screen but not spoken; numbers are read digit by digit. */
+function ck(s){var h=0x811c9dc5;s=String(s).replace(/\s+/g,' ').trim();for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
+function sents(t){var out=[],cur='';for(var i=0;i<t.length;i++){var c=t.charAt(i);cur+=c;
+ if('.!?'.indexOf(c)>-1){var rest=t.slice(i+1);if(/^\s*$/.test(rest)||(/^\s+["“A-Z]/.test(rest)&&!/\b(Mt|Dr|St|No|vs)\.$/.test(cur))){if(/\w/.test(cur))out.push(cur.replace(/\s+/g,' ').trim());cur='';}}}
+ if(/\w/.test(cur))out.push(cur.replace(/\s+/g,' ').trim());return out;}
+var DW=['zero','one','two','three','four','five','six','seven','eight','nine'];
+function digs(n){var o=[];String(n).replace(/[^0-9+]/g,'').split('').forEach(function(c){o.push(c==='+'?'plus':DW[+c]);});return o;}
+function plan(text){var t=String(text).replace(/Thank you, [^!.,]+? ji([!.])/,'Thank you ji$1').replace(/\s*\(reference [^)]*\)/,'');
+ t=spoken(t).replace(/\.(\s*\.)+/g,'.').replace(/([!?])\s*\./g,'$1');var out=[];
+ sents(t).forEach(function(s){var m;
+  if((m=s.match(/^I got ([0-9 ]+)\. (.*)$/))){out.push('I got');out.push.apply(out,digs(m[1]));out.push(m[2]);}
+  else if((m=s.match(/^I got ([0-9 ]+)\.$/))){out.push('I got');out.push.apply(out,digs(m[1]));}
+  else if((m=s.match(/^Your number is ([0-9 +,]+)\.$/))){out.push('Your number is');out.push.apply(out,digs(m[1]));}
+  else out.push(s);});
+ return out;}
+/*/CLIPS*/
+var AB='/audio/jaya/',AU=null,agen=0,SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABQAAAqAAbW1tbW1tbW1tbW1tbW1tbW1tbZKSkpKSkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb29vb2///////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEUAAAAAAAAAKgvT9A1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function unlock(){try{if(!AU){AU=new Audio();AU.preload='auto';}if(!speaking){AU.src=SIL;var p=AU.play();if(p&&p.catch)p.catch(function(){});}}catch(_){}}
+function say(text,done){if(muted){if(done)setTimeout(done,250);return;}stopTalk();
+ if(!AU){try{AU=new Audio();AU.preload='auto';}catch(_){return sayTTS(text,done);}}
+ var keys=plan(text),i=0,fin=false,my=++agen;if(!keys.length){if(done)setTimeout(done,250);return;}
+ keys.forEach(function(k,j){if(j)try{fetch(AB+ck(k)+'.mp3').catch(function(){});}catch(_){}});
+ speaking=true;live(true,'Speaking…');
+ function end(){if(fin||my!==agen)return;fin=true;speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
+ function fail(){if(fin||my!==agen)return;fin=true;speaking=false;sayTTS(keys.slice(i).join(' '),done);}
+ function next(){if(my!==agen)return;if(i>=keys.length)return end();AU.onended=function(){if(my!==agen)return;i++;setTimeout(next,90);};AU.onerror=fail;
+  AU.src=AB+ck(keys[i])+'.mp3';try{var p=AU.play();if(p&&p.catch)p.catch(fail);}catch(_){fail();}}
+ next();}
+function sayTTS(text,done,tries){if(!TTS||muted){if(done)setTimeout(done,250);return;}stopTalk();pickVoice();
  if(!voice){ /* voices still loading: wait a little; if no woman's voice exists, stay on text */
-  if(!tries&&!speechSynthesis.getVoices().length){talkT=setTimeout(function(){say(text,done,1);},900);return;}
+  if(!tries&&!speechSynthesis.getVoices().length){talkT=setTimeout(function(){sayTTS(text,done,1);},900);return;}
   if(done)setTimeout(done,250);return;}
  var parts=spoken(text).match(/[^.!?]+[.!?]*/g)||[text],fin=false;speaking=true;live(true,'Speaking…');
  function end(){if(fin)return;fin=true;clearTimeout(talkT);speaking=false;if(!listening)live(false);if(done)setTimeout(done,350);}
@@ -320,7 +350,7 @@ if(SR){try{rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=
 }catch(_){rec=null;}}
 /* after a voice reply, keep listening automatically so the customer can just talk */
 function afterBot(){if(handsFree&&opened&&!listening)listen();}
-mic.onclick=function(){
+mic.onclick=function(){unlock();
  if(!rec){sx.textContent='Voice input isn\'t supported in this browser – please type.';inp.focus();return;}
  if(listening){handsFree=false;try{rec.stop();}catch(_){}return;}
  handsFree=true;quiet=0;listen();};
@@ -328,7 +358,7 @@ inp.addEventListener('focus',function(){handsFree=false;if(listening&&rec){try{r
 
 /* ---------- open / close ---------- */
 var opened=false,greeted=false,small=function(){return matchMedia('(max-width:700px)').matches;};
-function open(){opened=true;pan.classList.add('on');fab.classList.add('hide');tip.classList.remove('on');
+function open(){opened=true;unlock();pan.classList.add('on');fab.classList.add('hide');tip.classList.remove('on');
  if(small()){back.classList.add('on');d.body.classList.add('vx-lock');}
  var jp=d.getElementById('jpop');if(jp&&!jp.hidden){var jx=jp.querySelector('.jpx');if(jx)jx.click();}
  if(!greeted){greeted=true;var h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
