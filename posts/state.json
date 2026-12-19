@@ -56,5 +56,21 @@
     "story": "posts/2026-12-21-story.jpg",
     "caption": "2027 mein kahan-kahan ghoomein? ✈️ Ye lo, poore saal ka plan!\n\nJan – Dubai\nFeb – Udaipur\nMar – Rishikesh\nApr – Kashmir\nMay – Switzerland\nJun – Ladakh\nJul – Bali\nAug – Kerala\nSep – Singapore\nOct – Jaipur\nNov – Varanasi\nDec – Maldives\n\nIs video ko save kar lo – agli chhutti plan karte waqt kaam aayega. Family tour package ya international trip from Mumbai, plan aapke hisaab se.\n\n📲 Family group mein bhejo aur poocho – is baar kahan?\n💬 Tumhara mahina kaun sa hai? Comment mein batao 👇\n\n🤖 यह वीडियो AI की मदद से बनाया गया है।\n\nThe Real Tours and Travels – since 1981\n📞 Call / WhatsApp: 9843121212\n📧 enquiry@therealtoursandtravels.com\n🌐 www.therealtoursandtravels.com\n📸 @therealtoursandtravels\n\n#TravelPlan2027 #KahanGhoomein #FamilyTrip #IndianFamilyTravel #Dubai #Kashmir #Ladakh #Switzerland #Bali #Maldives #Kerala #Mumbai #Mulund #TravelFromMumbai #TheRealToursAndTravels",
     "note": "Owner approved. A separate scheduled task posts this at 5:00 PM on 21 Dec (Instagram, Facebook, Google, YouTube) and then sets last_post_date. The daily 5:45 PM task must check get_action_history and only fill in platforms where it is missing – never post it twice. Do not add its destinations to the used lists."
+  },
+  "owner_notes": {
+    "gulmarg_kashmir_road_look": {
+      "added": "2026-12-19",
+      "request": "Owner loved a reference Reel: drone shots of the winding Gulmarg road through snowy pine forest, cars on it, mist, cool blue moody colours. Whenever a post features Gulmarg/Kashmir, include this kind of road scenery using only copyright-free clips. Never use the reference video itself (someone else's footage).",
+      "look": "cool blue, low saturation, soft vignette",
+      "pexels_ids": {
+        "20240185": "Gulmarg winding road in mist, 4K (closest match)",
+        "35547559": "vehicles on snowy Gulmarg road, vertical 4K",
+        "14373571": "drone over snowy pine forest",
+        "10760711": "drone, snowy pines and mountains",
+        "10653331": "aerial, misty Gulmarg hillside, 720p only",
+        "41731553": "aerial, forest and clouds, 4K"
+      },
+      "not_found": "The exact top-down drone shot of the snaking road was not found free on 2026-12-19; search again each time before building."
+    }
   }
 }
