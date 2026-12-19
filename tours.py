@@ -40,7 +40,7 @@ DEST = [
   days=["Arrive Jaipur – Hawa Mahal, City Palace, Jantar Mantar","Amber Fort, Jal Mahal, local bazaars","Jaipur → Udaipur – City Palace, Lake Pichola boat ride","Udaipur → Jodhpur via Ranakpur Jain temple","Jodhpur – Mehrangarh Fort → Jaisalmer","Jaisalmer fort, Patwon ki Haveli, Sam dunes camel safari and desert camp","Departure"],
   hl=["Ranakpur Jain temple on the way","Desert camp with cultural evening","Heritage hotel stays","Lake Pichola boat ride"],
   faqs=[("How many days do I need for Rajasthan?","6–8 nights covers Jaipur, Udaipur, Jodhpur and Jaisalmer; 4 nights covers the Golden Triangle with Agra."),("Is Rajasthan hot in summer?","Yes – April to June is very hot; October to March is best."),("Can we visit Jain temples in Rajasthan?","Yes – Ranakpur, Dilwara (Mount Abu) and Jaisalmer Jain temples fit easily into the route.")]),
- dict(slug="andaman-tour-package", name="Andaman", img="g-maldives", type="India", nights="5 Nights / 6 Days",
+ dict(slug="andaman-tour-package", name="Andaman", img="c-andaman", type="India", nights="5 Nights / 6 Days",
   best="October–May",
   intro="The Andaman Islands have India's clearest water – Radhanagar beach on Havelock, coral at Neil Island and the history of the Cellular Jail in Port Blair. Great for honeymooners and families who love the sea.",
   days=["Arrive Port Blair – Corbyn's Cove, Cellular Jail light & sound show","Ferry to Havelock – Radhanagar beach sunset","Havelock – Elephant beach snorkelling","Ferry to Neil Island – Bharatpur beach, natural bridge","Back to Port Blair – Ross Island","Departure"],

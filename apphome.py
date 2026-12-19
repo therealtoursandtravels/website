@@ -46,16 +46,16 @@ def _search_index(icons):
     return idx
 
 
-SLIDES = [  # (tab, tag, title, line, cta, link, photo, tint)  – no prices
- ("rewards", "Rewards", "100 Welcome Points", "Create your free account today – 1 point = ₹1 off your next trip", "Sign up", "account/#signup", "h-planning", "74,30,36"),
- ("holidays", "Winter special", "December Family Holidays", "Snow, beaches and festive cities – book early for the best stays", "Explore", "blog/best-december-family-holidays/", "h-kashmir", "38,52,66"),
- ("holidays", "Couples", "Honeymoon Specials", "Bali, Maldives, Kashmir and more – planned just for the two of you", "Explore", "honeymoon-packages/", "h-honeymoon", "70,40,48"),
- ("flights", "Special fares", "Student, Senior & Forces Fares", "Special fares for students, senior citizens, armed forces, doctors and nurses", "Search flights", "flights-hotels/#flights", "h-airport", "34,58,72"),
+SLIDES = [  # (tab, tag, title, line, cta, link, photo, tint)  – no prices; refreshed weekly (see weekly_refresh.json)
+ ("holidays", "23–26 January", "Republic Day in Rajasthan", "Take Monday off and get four days of lakes, forts and cool weather", "See trips", "tours/rajasthan-tour-package/", "h-udaipur", "74,50,36"),
+ ("holidays", "Snow season", "Gulmarg in January", "Ride the gondola, play in the snow and stay on a houseboat", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "38,52,66"),
+ ("holidays", "Winter sun", "Andaman Beaches", "Havelock, Neil Island and easy ferry rides for the whole family", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "36,60,62"),
+ ("holidays", "Your own plan", "Vietnam, Your Way", "Hanoi, Ha Long Bay and Da Nang, with vegetarian and Jain meals arranged", "Plan my trip", "customize-your-package/", "h-vietnam", "36,56,54"),
+ ("visa", "Summer 2027", "Europe in May? Start Now", "Summer visa appointments go quickly. Check the documents today", "See documents", "visa/schengen/", "h-swiss", "40,48,60"),
  ("holidays", "Pure Jain food", "Jain Yatra with Maharaj", "Tirth yatras with Jain food cooked fresh every day by our Maharaj", "View yatras", "jain-yatra-tours-with-maharaj/", "h-jain", "84,52,36"),
- ("visa", "Visa", "Visa Documents Made Simple", "Check the checklist, upload documents securely and get updates on WhatsApp", "Check visa", "visa/", "h-passport", "40,48,60"),
- ("rewards", "Refer & earn", "Refer a Friend, Both Get 100", "Share your code – you both get 100 points on their first booking", "Get my code", "account/", "h-group", "56,44,62"),
- ("holidays", "International", "Dubai, Bali, Swiss & Paris", "Handpicked international holidays for families and couples", "Explore", "international-holiday-packages/", "h-swiss", "36,56,54"),
+ ("rewards", "Rewards", "100 Welcome Points", "Create your account today and use your points on your next trip", "Sign up", "account/#signup", "h-planning", "74,30,36"),
 ]
+APP_UNTIL = {"Republic Day in Rajasthan": "2027-01-22"}  # slide title -> last day it shows
 TABS = [("all", "All"), ("holidays", "Holidays"), ("flights", "Flights"), ("visa", "Visa"), ("rewards", "Rewards")]
 
 EXPLORE = [  # (place, line, link, photo, tall)
@@ -119,7 +119,7 @@ SERVICES = [("Flights", "Flights"), ("Hotels", "Hotels"), ("Holiday Packages", "
             ("Forex", "Forex"), ("Customized Packages", "Custom Trip"), ("Jain Yatra", "Jain Yatra"), ("Offers", "Offers")]
 
 HERO_PHOTOS = [("h-kashmir", "Kashmir"), ("h-swiss", "Switzerland"), ("h-maldives", "Maldives"), ("h-ladakh", "Ladakh"),
-               ("h-dubai", "Dubai"), ("h-honeymoon", "Bali")]
+               ("h-dubai", "Dubai"), ("h-udaipur", "Udaipur"), ("h-andaman", "Andaman"), ("h-vietnam", "Vietnam")]
 
 OCCASIONS = [("Family holidays", "Kids-friendly stays and easy days", "domestic-holiday-packages/", "c-kashmir"),
              ("Honeymoon", "Romantic escapes, planned for two", "honeymoon-packages/", "c-honeymoon"),
@@ -152,7 +152,7 @@ def html(root=""):
         sub = f'{n} nights · {"India" if p.get("type") == "india" else "Abroad"}' if n else ""
         tickets += (f'<a class="ah-tk" href="{root}holiday-packages/"><img src="{root}img/{img}.jpg" alt="{p["name"]}" loading="lazy" width="300" height="200">'
                     f'<span class="ah-tk-b"><b>{p["name"]}</b><small>{sub}</small><i>View plan ›</i></span></a>')
-    slides = "".join(f'<a class="ah-pc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{tag} holiday – The Real Tours and Travels" loading="lazy"><em>{tag}</em>'
+    slides = "".join(f'<a class="ah-pc" data-until="{APP_UNTIL.get(title, "")}" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{title} – The Real Tours and Travels" loading="lazy"><em>{tag}</em>'
                      f'<span><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>' for (_t, tag, title, line, cta, link, ph, _c) in SLIDES)
     occ = "".join(f'<a class="ah-oc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{t}" loading="lazy" width="56" height="56"><span><b>{t}</b><small>{d}</small></span><i>›</i></a>'
                   for t, d, link, ph in OCCASIONS if os.path.exists(os.path.join(HERE, "img", ph + ".jpg")))
@@ -194,6 +194,7 @@ function auto(){{clearInterval(tm);tm=setInterval(()=>{{if(!hold&&!document.hidd
 let st=null;S.addEventListener('scroll',()=>{{clearTimeout(st);st=setTimeout(()=>{{const x=S.scrollLeft+S.clientWidth/2;let b=0,bd=1e9;[...S.children].forEach((a,k)=>{{const c=a.offsetLeft-S.offsetLeft+a.offsetWidth/2,dd=Math.abs(c-x);if(dd<bd){{bd=dd;b=k;}}}});if(b!==cur){{cur=b;mark();auto();}}}},120);}},{{passive:true}});
 S.addEventListener('touchstart',()=>{{hold=true;}},{{passive:true}});S.addEventListener('touchend',()=>{{setTimeout(()=>{{hold=false;}},1500);}},{{passive:true}});
 fetch('{SBU}/rest/v1/coupons?select=code,title,valid_to&order=created_at.desc&limit=4',{{headers:{{apikey:'{SBK}',Authorization:'Bearer {SBK}'}}}}).then(r=>r.json()).then(d=>{{if(!Array.isArray(d))return;const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,'');d.reverse().forEach(k=>{{if(k.valid_to&&new Date(k.valid_to+'T23:59')<new Date())return;const a=document.createElement('a');a.className='ah-pc ah-cp';a.href=R+'offers/';a.innerHTML='<em>Coupon</em><span><b>'+esc(k.title)+'</b><small>Use code <u>'+esc(k.code)+'</u> at checkout'+(k.valid_to?' · till '+new Date(k.valid_to+'T00:00').toLocaleDateString('en-IN',{{day:'numeric',month:'short'}}):'')+'</small><i>View offer ›</i></span>';S.prepend(a);}});bars();}}).catch(()=>{{}});
+{{const td=new Date(Date.now()+330*6e4).toISOString().slice(0,10);[...S.children].forEach(a=>{{if(a.dataset.until&&a.dataset.until<td)a.remove();}});}}
 bars();auto();
 const W=document.getElementById('ahDw');document.body.appendChild(W);function dw(o){{W.hidden=!o;document.documentElement.classList.toggle('dw-open',o);}}W.addEventListener('click',e=>{{if(e.target.hasAttribute('data-x'))dw(false);}});
 const r=document.querySelector('header.site .hrow');if(r&&!document.querySelector('.ah-burger')){{const b=document.createElement('button');b.type='button';b.className='ah-burger';b.setAttribute('aria-label','Menu');b.innerHTML='<i></i><i></i><i></i>';b.onclick=()=>dw(true);r.prepend(b);}}

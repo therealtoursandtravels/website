@@ -1,0 +1,93 @@
+"""Seasonal banners – THE file to edit in every weekly refresh (then log it in weekly_refresh.json and run build.py).
+HERO   = home page slideshow          OFFERS = slideshow on /offers/
+STRIP  = "Where to go" cards on home  (the app home slideshow is SLIDES in apphome.py)
+Rules: no prices, no new discounts, only coupon codes that are active in Supabase; photos must be from the place named.
+`until` (YYYY-MM-DD) hides a banner by itself after that date; "" = no end date."""
+
+# (tag, headline, line, button, link, photo in img/, photo description, until)
+HERO = [
+ ("Republic Day · 23–26 January", "Take Monday off. Get four days in Rajasthan.", "Lake palaces in Udaipur, the fort in Jodhpur and cool, sunny days. Long-weekend hotels fill early, so plan now.", "See Rajasthan trips", "tours/rajasthan-tour-package/", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-22"),
+ ("Snow season", "January is Gulmarg's snow month.", "Ride the gondola, play in the snow and warm up on a Srinagar houseboat.", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", ""),
+ ("Winter sun", "Swap your sweater for the Andaman sea.", "Havelock's beaches, Neil Island's coral and short ferry rides that suit children and grandparents.", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "Beach on Havelock Island, Andaman", ""),
+ ("Planned around you", "Vietnam, with your kind of food.", "Hanoi, Ha Long Bay and Da Nang at your pace, with vegetarian and Jain meals arranged.", "Plan my Vietnam trip", "customize-your-package/", "h-vietnam", "Ha Long Bay, Vietnam", ""),
+ ("Jain yatra", "Travel with Maharaj. Eat pure Jain food every day.", "Palitana, Shikharji, Girnar and more, with meals cooked fresh for your group.", "View Jain yatras", "jain-yatra-tours-with-maharaj/", "h-jain", "Carved Jain temple in India", ""),
+]
+
+OFFERS = [
+ ("Republic Day weekend", "Use code RDAY27 for 23–26 January trips", "Book by 20 January. The minimum booking is shown with the code below.", "See the code", "#ofList", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-20"),
+ ("Winter holidays", "Use code WINTER26 on holiday packages", "Book by 10 January. The minimum booking is shown with the code below.", "See the code", "#ofList", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", "2027-01-10"),
+ ("Travel together", "Refer a friend and you both get 100 points", "Points are added after your friend's first booking.", "Get my referral code", "account/", "h-andaman", "Beach on Havelock Island, Andaman", ""),
+]
+
+# (when, place, line, link, photo, photo description)
+STRIP = [
+ ("January – February", "Dubai", "Pleasant weather for the desert safari and evenings outdoors.", "tours/dubai-tour-package/", "h-dubai", "Dubai skyline"),
+ ("January – March", "Kerala", "Houseboats, tea hills and dry, sunny days before the summer heat.", "tours/kerala-tour-package/", "g-kerala", "Houseboat on the Kerala backwaters"),
+ ("February – April", "Vietnam", "Ha Long Bay, Hoi An and Da Nang. Check the visa documents first.", "visa/vietnam/", "c-vietnam", "Ha Long Bay, Vietnam"),
+ ("Plan now for May", "Switzerland & Europe", "Summer visa appointments go quickly. Start your papers in January.", "tours/europe-tour-package/", "g-swiss", "Lakeside village in Switzerland"),
+]
+STRIP_TITLE = "Where to go from January to May"
+
+from html import escape as E
+
+FIRST_PHOTO = HERO[0][5]
+
+
+def _until(u):
+    return f' data-until="{u}"' if u else ""
+
+
+def hero(root=""):
+    """Background photos + rotating headlines for the home page. The h1 stays fixed for Google."""
+    bg = "".join(f'<img class="{"on" if i == 0 else ""}" src="{root}img/{s[5]}.jpg" alt="{E(s[6])}" width="1600" height="1000"{"" if i == 0 else " loading=lazy"}{_until(s[7])}>' for i, s in enumerate(HERO))
+    sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{root}{t[4]}">{E(t[3])}</a></div>' for i, t in enumerate(HERO))
+    return (f'<div class="rs-bg">{bg}</div>',
+            f'<div class="rs-stage" aria-label="Holiday ideas this season">{sl}</div><div class="rs-dots"></div>')
+
+
+def strip(root=""):
+    c = "".join(f'<a class="szc" href="{root}{l}"><img src="{root}img/{p}.jpg" alt="{E(a)}" loading="lazy" width="640" height="420"><span><small>{E(w)}</small><b>{E(n)}</b><em>{E(d)}</em></span></a>' for w, n, d, l, p, a in STRIP)
+    return f'<section class="szn"><div class="wrap"><h2>{E(STRIP_TITLE)}</h2><div class="szg">{c}</div></div></section>'
+
+
+def offers(root):
+    sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><img src="{root}img/{t[5]}.jpg" alt="{E(t[6])}"{"" if i == 0 else " loading=lazy"} width="1600" height="1000"><div><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{t[4] if t[4].startswith("#") else root + t[4]}">{E(t[3])}</a></div></div>' for i, t in enumerate(OFFERS))
+    return f'<div class="rs-box" data-rs><div class="rs-stage" aria-label="Current offers">{sl}</div><div class="rs-dots"></div></div>{JS}'
+
+
+JS = """<script>document.querySelectorAll('[data-rs]').forEach(function(H){
+var td=new Date(Date.now()+330*6e4).toISOString().slice(0,10);H.querySelectorAll('[data-until]').forEach(function(x){if(x.dataset.until<td)x.remove();});
+var S=[].slice.call(H.querySelectorAll('.rs')),B=[].slice.call(H.querySelectorAll('.rs-bg img')),D=H.querySelector('.rs-dots'),c=0,hold=false,x0=null;
+if(!S.length){if(H.classList.contains('rs-box'))H.remove();return;}
+function go(i){c=(i+S.length)%S.length;[S,B,[].slice.call(D.children)].forEach(function(L){L.forEach(function(e,k){e.classList.toggle('on',k===c);});});S.forEach(function(e,k){e.inert=k!==c;});}
+S.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show banner '+(k+1)+' of '+S.length);b.onclick=function(){hold=true;go(k);};D.appendChild(b);});
+go(0);if(S.length<2){D.remove();return;}
+var G=H.querySelector('.rs-stage');
+['mouseenter','focusin'].forEach(function(n){G.addEventListener(n,function(){hold=true;});});['mouseleave','focusout'].forEach(function(n){G.addEventListener(n,function(){hold=false;});});
+G.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});G.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45){go(c+(d<0?1:-1));}},{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!hold&&!document.hidden)go(c+1);},6500);
+});</script>"""
+
+CSS = """
+.rs-bg{position:absolute;inset:0}.rs-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.rs-bg img.on{opacity:1}.rs-bg img[src*=andaman]{object-position:50% 88%}
+.rs-stage{display:grid}.rs{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s}.rs.on{opacity:1;visibility:visible}
+.homecpt h1.rs-h1{font-family:inherit;font-size:15px!important;font-weight:500;line-height:1.5;color:#4a4546;margin:0 0 14px!important}
+.homecpt .rs h2{font-size:clamp(27px,3.3vw,42px);line-height:1.14;margin:6px 0 10px;max-width:660px;color:var(--wine);text-wrap:balance;text-align:left}
+.rs-tag{display:block;color:#9b3a3f;font-weight:600;font-size:15px}.rs-line{display:block;max-width:560px;color:#4a4546;font-size:17px;line-height:1.5;margin-bottom:16px}
+.homecpt .rs .btn,.rs-box .btn{background:#9b3a3f;border-color:#9b3a3f;box-shadow:none;padding:11px 22px;font-size:15px}
+.rs-dots{display:flex;gap:2px;margin:10px 0 0 -8px}.rs-dots button{border:0;background:none;padding:10px 4px;cursor:pointer}.rs-dots button:before{content:"";display:block;width:22px;height:4px;border-radius:4px;background:rgba(70,60,62,.32)}.rs-dots button.on:before{background:#9b3a3f}
+.rs-box{position:relative;border-radius:18px;overflow:hidden;margin-bottom:18px;background:#3a3234}
+.rs-box .rs{position:relative;display:flex;align-items:center;min-height:270px}.rs-box .rs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rs-box .rs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,32,34,.84) 0,rgba(40,32,34,.62) 50%,rgba(40,32,34,.1) 100%)}
+.rs-box .rs>div{position:relative;z-index:1;padding:26px 30px 50px;max-width:620px}.rs-box .rs h2{color:#fff;font-size:clamp(24px,2.8vw,34px);line-height:1.18;margin:6px 0 8px;text-align:left}.rs-box .rs-tag{color:#f3dcd9}.rs-box .rs-line{color:#f4efec}
+.rs-box .rs-dots{position:absolute;left:30px;bottom:10px;z-index:2}.rs-box .rs-dots button:before{background:rgba(255,255,255,.42)}.rs-box .rs-dots button.on:before{background:#fff}
+#ofList{scroll-margin-top:190px}
+.szn{padding:34px 0 10px!important}.szn h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 16px;text-align:left}
+.szg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.szc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}.szc:hover b{color:#9b3a3f}
+.szc img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.szc span{display:block;padding:14px 16px 18px}.szc small{display:block;color:#9b3a3f;font-weight:600;font-size:13.5px}.szc b{display:block;font-family:'Playfair Display',serif;font-size:21px;margin:2px 0 4px}.szc em{font-style:normal;color:var(--muted);font-size:15px;line-height:1.45;display:block}
+html.is-app .szn{display:none!important}
+@media(max-width:900px){.rs-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,32,34,.5),rgba(40,32,34,.72))}
+.homecpt h1.rs-h1{font-size:13px!important;color:#f4efec;margin-bottom:10px!important}.homecpt .rs h2{color:#fff;font-size:27px}.homecpt .rs-tag{color:#f3dcd9;font-size:14px}.homecpt .rs-line{display:none}
+.homecpt .rs-dots button:before{background:rgba(255,255,255,.45)}.homecpt .rs-dots button.on:before{background:#fff}
+.rs-box .rs{min-height:300px;align-items:flex-end}.rs-box .rs:after{background:linear-gradient(180deg,rgba(40,32,34,.25),rgba(40,32,34,.86))}.rs-box .rs>div{padding:20px 18px 46px}.rs-box .rs-dots{left:18px}
+.szg{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 6px;scroll-padding:0 18px;scrollbar-width:none}.szg::-webkit-scrollbar{display:none}.szc{flex:0 0 68%;scroll-snap-align:start}}
+"""

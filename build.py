@@ -11,6 +11,7 @@ import tours
 from tools import gst_tool_page, TOOL_CSS
 import pwa
 import apphome
+import season
 from insurance import insurance_page
 import account
 import admin
@@ -489,7 +490,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{og}">
 <meta property="og:locale" content="en_IN"><meta property="og:image:alt" content="{NAME}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}">
-<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">{'<link rel="preload" as="image" href="img/hero-travel.jpg" fetchpriority="high">' if path=="/" else ''}
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">{f'<link rel="preload" as="image" href="img/{season.FIRST_PHOTO}.webp" type="image/webp" fetchpriority="high">' if path=="/" else ''}
 <meta name="theme-color" content="#ffffff">
 {pwa.HEAD}
 {apphome.HEAD_JS}
@@ -548,7 +549,6 @@ def webpify(html):
     head, sep, rest = html.partition("</head>")
     if not sep:
         return html
-    head = head.replace('href="img/hero-travel.jpg" fetchpriority', 'href="img/hero-travel.webp" type="image/webp" fetchpriority')
     rest = _IMG_SRC.sub(lambda m: m.group(1) + '.webp"' if os.path.exists(os.path.join(os.path.dirname(__file__), "img", m.group(1).split("img/")[-1] + ".webp")) else m.group(0), rest)
     rest = _IMG_URL.sub(lambda m: m.group(1) + '.webp)', rest)
     return head + sep + rest
@@ -576,7 +576,7 @@ HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!impor
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS
+    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
@@ -597,18 +597,16 @@ def build():
     hero_style = f' style="--hero:url(img/{hero})"' if hero else ""
     side = "dubai.jpg" if "dubai.jpg" in imgs else None
     side_html = f'<div class="photo"><img src="img/{side}" alt="Indian family holiday in Dubai planned by The Real Tours and Travels" loading="lazy" width="800" height="600"></div>' if side else '<div class="emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div>'
+    szn_bg, szn_slides = season.hero("")
     home = apphome.html("") + f"""
-<section class="hero home-hero"{hero_style}><div class="wrap homecpt"><div>
-<span class="kicker">45 Years of Trust. Generations of Memories.</span>
-<h1>Your Travel Agency for All Your Travel Needs – Across India &amp; Abroad</h1>
-<p>Domestic and international holiday packages, honeymoons, yatras, Jain tours with Maharaj, group tours, passport &amp; visa services and travel insurance – planned personally by The Real Tours and Travels.</p>
-<div class="btns"><a class="btn gold" href="customize-your-package/">🗺️ Plan Your Holiday</a><a class="btn ghost" href="contact/#enquire">📝 Get a Free Quote</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a></div>
-<div class="trust"><div><b>45+ years</b>serving travellers since 1981</div><div><b>{RJ["rating"]} ★</b>rating on Google</div><div><b>10+</b>travel services under one roof</div></div>
-</div>{seal("")}</div>{RIDGE}</section>
+<section class="hero home-hero" data-rs>{szn_bg}<div class="wrap homecpt"><div>
+<h1 class="rs-h1">Your Travel Agency for All Your Travel Needs – Across India &amp; Abroad</h1>
+{szn_slides}</div></div></section>{season.JS}
 <section class="fsec"><div class="wrap">{flight_widget("")}
 <div class="htrust"><div><b>Since 1981</b><span>45+ years of trusted travel</span></div><div><b>{RJ["rating"]} ★ Google</b><span>rated by our travellers</span></div><div><b>24 x 7</b><span>support on call &amp; WhatsApp</span></div><div><b>Secure payments</b><span>UPI, cards &amp; net banking</span></div></div>
 <div class="hroutes"><span>Popular flights:</span><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Delhi (DEL)">Mumbai → Delhi</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Goa (GOI)">Mumbai → Goa</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bengaluru (BLR)">Mumbai → Bengaluru</button><button type="button" class="hroute" data-f="Delhi (DEL)" data-t="Mumbai (BOM)">Delhi → Mumbai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Dubai (DXB)">Mumbai → Dubai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bangkok (BKK)">Mumbai → Bangkok</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Singapore (SIN)">Mumbai → Singapore</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="London (LHR)">Mumbai → London</button></div>
 <script>document.querySelectorAll('.hroute').forEach(b=>b.addEventListener('click',()=>{{const t=document.querySelector('.ftab[data-k=flight]');if(t)t.click();const f=document.querySelector('form[data-kind=flight]');if(!f)return;[['from',b.dataset.f],['to',b.dataset.t]].forEach(([n,v])=>{{const i=f.querySelector('input[name='+n+']');if(i){{i.value=v;i.dispatchEvent(new Event('input',{{bubbles:true}}));i.dispatchEvent(new Event('change',{{bubbles:true}}));i.blur();}}}});document.querySelectorAll('.fac').forEach(d=>d.remove());const d=f.querySelector('input[name=depart]');document.getElementById('flight-search').scrollIntoView({{behavior:'smooth',block:'start'}});setTimeout(()=>{{if(d){{try{{d.showPicker()}}catch(_){{}}}}}},500);}}));</script></div></section>
+{season.strip("")}
 <section class="legacy"><div class="wrap"><div class="head"><span class="kicker">Since 1981</span><h2>45 Years of Trust. Generations of Memories.</h2><div class="btns" style="justify-content:center;margin-top:14px"><a class="btn gold" href="customize-your-package/">🗺️ Plan Your Holiday</a><a class="btn outline" href="contact/#enquire">📝 Get a Free Quote</a></div></div>
 <div class="lgrid"><div class="lcard"><b>1981</b><h3>Founded by Mr. Deepak Devji Kotak</h3><p>Started with one promise – a travel service families could rely on. That promise has carried travellers for over four decades.</p></div>
 <div class="lcard"><b>2015</b><h3>Led today by Mr. Pratik Deepak Kotak</h3><p>Under his leadership the company has grown into a full travel house – holidays, flights, hotels, cruises, visas, passports, insurance and forex – serving travellers across India and abroad.</p></div>

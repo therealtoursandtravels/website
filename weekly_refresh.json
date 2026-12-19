@@ -1,0 +1,39 @@
+{
+ "about": "Log of the weekly website refresh. Read this first and do not repeat last week's themes. Banner text lives in season.py; app slides in apphome.py (SLIDES).",
+ "weeks": [
+  {
+   "date": "2026-12-19",
+   "home_hero": [
+    "Republic Day weekend – Rajasthan/Udaipur",
+    "Gulmarg snow – Kashmir",
+    "Winter sun – Andaman",
+    "Vietnam customised",
+    "Jain yatra with Maharaj"
+   ],
+   "offers_page": [
+    "RDAY27 (ends 20 Jan 2027)",
+    "WINTER26 (ends 10 Jan 2027)",
+    "Refer a friend"
+   ],
+   "app_slides": [
+    "Rajasthan",
+    "Gulmarg",
+    "Andaman",
+    "Vietnam",
+    "Europe visa for May",
+    "Jain yatra",
+    "Welcome points"
+   ],
+   "other": [
+    "New home strip 'Where to go from January to May': Dubai, Kerala, Vietnam, Switzerland and Europe",
+    "Kashmir photo replaced with a real Gulmarg photo; Andaman page no longer uses a Maldives photo"
+   ],
+   "photos": {
+    "h-udaipur": "unsplash photo-1589901164570-f9de6556e1c1",
+    "h-kashmir": "unsplash photo-1651509094074-e8acaeb84d8f (Gulmarg)",
+    "h-andaman": "unsplash photo-1586359716568-3e1907e4cf9f (Havelock)",
+    "h-vietnam": "unsplash photo-1643029891412-92f9a81a8c16 (Ha Long Bay)"
+   }
+  }
+ ]
+}
