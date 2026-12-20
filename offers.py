@@ -1,6 +1,6 @@
 """Offers & rewards page (/offers/): welcome bonus, refer & earn, points per service, live coupon codes (from Supabase)."""
 from visa import SB_URL, SB_KEY
-import season
+import season, offer_goa
 
 POINTS = [("Holiday / customised package", 500), ("Cruise booking", 250), ("Flight booking", 100), ("Hotel booking", 100),
           ("Visa", 50), ("Passport", 50), ("Travel insurance", 25)]
@@ -8,6 +8,7 @@ POINTS = [("Holiday / customised package", 500), ("Cruise booking", 250), ("Flig
 def offers_page(root, cta_band):
     rows = "".join(f'<tr><td>{n}</td><td><b>{p} points</b></td><td>₹{p} off next trip</td></tr>' for n, p in POINTS)
     return f"""<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="{root}">Home</a> › Offers &amp; Rewards</div><h1>Offers &amp; Rewards</h1><p>Earn reward points on every booking, get a welcome bonus, refer friends and use coupon codes – 1 point = ₹1 off your next trip.</p></div></div></section>
+{offer_goa.section(root)}
 <section class="ofsec"><div class="wrap">
 {season.offers(root)}
 <div class="ofgrid">

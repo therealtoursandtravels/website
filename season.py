@@ -6,6 +6,7 @@ Rules: no prices, no new discounts, only coupon codes that are active in Supabas
 
 # (tag, headline, line, button, link, photo in img/, photo description, until)
 HERO = [
+ ("Christmas & New Year offer", "Book an international holiday, win a Goa getaway!", "Enter the lucky draw – book by 31 Dec", "See the offer", "offers/#goa-offer", "h-goa", "Palm trees along a beach in Goa", "2026-12-31"),
  ("Republic Day · 23–26 January", "Take Monday off. Get four days in Rajasthan.", "Lake palaces in Udaipur, the fort in Jodhpur and cool, sunny days. Long-weekend hotels fill early, so plan now.", "See Rajasthan trips", "tours/rajasthan-tour-package/", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-22"),
  ("Snow season", "January is Gulmarg's snow month.", "Ride the gondola, play in the snow and warm up on a Srinagar houseboat.", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", ""),
  ("Winter sun", "Swap your sweater for the Andaman sea.", "Havelock's beaches, Neil Island's coral and short ferry rides that suit children and grandparents.", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "Beach on Havelock Island, Andaman", ""),

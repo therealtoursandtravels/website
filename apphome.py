@@ -47,6 +47,7 @@ def _search_index(icons):
 
 
 SLIDES = [  # (tab, tag, title, line, cta, link, photo, tint)  – no prices; refreshed weekly (see weekly_refresh.json)
+ ("holidays", "Christmas &amp; New Year offer", "Win a Goa getaway!", "Book an international holiday and enter the lucky draw – book by 31 Dec", "See the offer", "offers/#goa-offer", "h-goa", "58,44,48"),
  ("holidays", "23–26 January", "Republic Day in Rajasthan", "Take Monday off and get four days of lakes, forts and cool weather", "See trips", "tours/rajasthan-tour-package/", "h-udaipur", "74,50,36"),
  ("holidays", "Snow season", "Gulmarg in January", "Ride the gondola, play in the snow and stay on a houseboat", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "38,52,66"),
  ("holidays", "Winter sun", "Andaman Beaches", "Havelock, Neil Island and easy ferry rides for the whole family", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "36,60,62"),
@@ -55,7 +56,7 @@ SLIDES = [  # (tab, tag, title, line, cta, link, photo, tint)  – no prices; re
  ("holidays", "Pure Jain food", "Jain Yatra with Maharaj", "Tirth yatras with Jain food cooked fresh every day by our Maharaj", "View yatras", "jain-yatra-tours-with-maharaj/", "h-jain", "84,52,36"),
  ("rewards", "Rewards", "100 Welcome Points", "Create your account today and use your points on your next trip", "Sign up", "account/#signup", "h-planning", "74,30,36"),
 ]
-APP_UNTIL = {"Republic Day in Rajasthan": "2027-01-22"}  # slide title -> last day it shows
+APP_UNTIL = {"Win a Goa getaway!": "2026-12-31", "Republic Day in Rajasthan": "2027-01-22"}  # slide title -> last day it shows
 TABS = [("all", "All"), ("holidays", "Holidays"), ("flights", "Flights"), ("visa", "Visa"), ("rewards", "Rewards")]
 
 EXPLORE = [  # (place, line, link, photo, tall)

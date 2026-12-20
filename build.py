@@ -24,6 +24,7 @@ import voice
 import notes
 import contactpage as cpg
 import uifix
+import offer_goa
 import agent as agp
 
 SITE = "https://www.therealtoursandtravels.com"
@@ -538,6 +539,7 @@ addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(chk);}},{{passive:
 {notes.cash_js()}
 {uifix.JS}
 {fx.jain_popup(root)}
+{offer_goa.popup(root)}
 {pwa.BODY}
 {apphome.BODY_JS}
 {fx.JS}
@@ -576,7 +578,7 @@ HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!impor
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS
+    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + offer_goa.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
