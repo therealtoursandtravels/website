@@ -179,6 +179,7 @@ def html(root=""):
 <div class="ah-sec"><h3>Book a flight</h3></div>
 {_drawer(root)}
 </section>
+{__import__('festive').call('app')}
 <script>(function(){{const h=new Date().getHours();const g=document.getElementById('ahHi');if(g)g.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 const HP={heroes};try{{let k=+(sessionStorage.getItem('rtt_hp')||-1);k=(k+1)%HP.length;sessionStorage.setItem('rtt_hp',k);document.getElementById('ahPh').src=HP[k][0];document.getElementById('ahPl').textContent='📍 '+HP[k][1];}}catch(e){{}}
 const nmT=setInterval(()=>{{const p=window.RTT_PROFILE;if(p&&p.name){{document.getElementById('ahNm').textContent=p.name.split(' ')[0];clearInterval(nmT);}}}},400);setTimeout(()=>clearInterval(nmT),8000);
@@ -300,7 +301,7 @@ s.innerHTML='<div class="sp-stage"><svg class="sp-ring" viewBox="0 0 220 220"><c
 document.body.appendChild(s);d.classList.remove('splash-on');
 var t0=Date.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false;
 function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove()},550);}
-function later(){setTimeout(go,Math.max(0,(rm?700:2100)-(Date.now()-t0)));}
+function later(){setTimeout(go,Math.max(0,(window.TRTT_FESTIVE&&TRTT_FESTIVE.stage?(rm?1800:3300):(rm?700:2100))-(Date.now()-t0)));}
 if(document.readyState==='complete')later();else{addEventListener('load',later);setTimeout(go,5000);}
 s.addEventListener('click',go);})();</script>"""
 

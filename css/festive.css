@@ -1,0 +1,72 @@
+/* Festive theme (Christmas 2026 + New Year 2027). Every rule needs html.fx, which js/festive.js sets only while the theme runs. */
+.fx-strip{display:flex;align-items:center;justify-content:center;gap:12px;min-height:32px;padding:5px 14px;box-sizing:border-box;background:#f8f4ef;color:#3b3335;border-bottom:1px solid #e9dfda;font-size:14px;font-weight:500;line-height:1.35;letter-spacing:.1px;text-align:center}
+.fx-strip svg{width:13px;height:13px;flex:none;color:#9b3a3f;opacity:.75}
+html.fx-ny .fx-strip{background:#f7f1f1}
+html.fx .hero{position:relative}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+html.fx .ah-ph .fx-canvas{z-index:2}
+.fx-tag svg{width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.homecpt .fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.homecpt .fx-chips a{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid #dccfcb;color:#3b3335;font-size:14.5px;font-weight:500;text-decoration:none}
+.homecpt .fx-chips a:hover{border-color:#9b3a3f;color:#9b3a3f}
+.rs-bg img[src*=xgoa]{object-position:50% 30%}
+@media(max-width:900px){.fx-strip{gap:0;min-height:28px;padding:5px 4px;font-size:clamp(10px,2.85vw,13.5px);letter-spacing:-.1px;text-wrap:balance}.fx-strip svg{display:none}.homecpt .fx-chips{display:none}}
+@media print{.fx-strip,.fx-canvas,.fx-deco{display:none!important}}
+html.fx .home-hero>.wrap{position:relative;z-index:2}
+/* app opening animation */
+.fx-wreath{position:absolute;inset:0;opacity:0;animation:spFade .7s ease .3s forwards}
+.fx-wish{margin:12px 0 0;padding:0 16px;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(27px,8.4vw,36px);line-height:1.15;color:#9b3a3f;opacity:0;animation:spUp .6s ease .85s forwards;transform:translateY(10px)}
+html.fx #splash .sp-name{font-size:18px;color:#3b3335}
+.fx-sub{margin:8px 0 0;padding:0 20px;font-size:14px;color:#6b5d5f;opacity:0;animation:spFade .6s ease 1.2s forwards}
+.fx-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fx-fall i{position:absolute;top:-24px;opacity:.6;animation:fxFall 6s linear infinite}.fx-fall i svg{display:block;width:100%;height:auto}
+@keyframes fxFall{to{transform:translate(24px,108vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.fx-fall{display:none}}
+/* illustrations */
+.fx-deco{pointer-events:none}
+.fx-garland{position:absolute;left:0;right:0;top:0;height:52px;overflow:hidden;white-space:nowrap;font-size:0;z-index:1}.fx-garland svg{display:inline-block;vertical-align:top}
+.fx-sw{animation:fxSwing 3.6s ease-in-out infinite alternate}.fx-tw{animation:fxTwinkle 2.8s ease-in-out infinite}.fx-tw.slow{animation-duration:5s}
+.fx-bu{animation:fxBurst 3s ease-out infinite}
+.fx-scene{position:absolute;left:0;bottom:0;width:100%;height:150px;z-index:1}
+.fx-scene.in-splash{height:30vh}
+.fx-scene.in-hero{height:170px;opacity:.96}
+html.fx-ny .fx-scene.in-hero{opacity:.8}
+.fx-sleigh{position:absolute;left:52%;top:84px;width:150px;z-index:1;opacity:0;animation:fxSleigh 16s linear 1.5s infinite}.fx-sleigh svg{display:block;width:100%;height:auto;overflow:visible}
+#splash .fx-sleigh{left:-45%;top:13vh;width:170px;animation:fxSleighApp 3.4s ease-in-out .2s both}
+#splash{background:linear-gradient(180deg,#e9eff2 0,#faf6f2 55%,#fff 100%)!important}html.fx-ny #splash{background:linear-gradient(180deg,#f3e9e8 0,#fbf7f4 60%,#fff 100%)!important}
+#splash .sp-stage,#splash .sp-txt{z-index:2}html.fx #splash .sp-stage{margin-top:-13vh}html.fx #splash .sp-txt{top:calc(43.5% + 112px)}
+html.fx .homecpt .kicker,html.fx .home-hero .homecpt{padding-top:50px!important}
+.fx-cardwrap{margin-top:26px;margin-bottom:6px}
+.fx-card{position:relative;height:210px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#e6edf1,#faf6f2);border:1px solid #e6dfdb}
+html.fx-ny .fx-card{background:linear-gradient(180deg,#f1e6e5,#fbf7f4)}
+.fx-card .fx-scene{height:72%}.fx-card-t{position:absolute;left:0;right:0;top:46px;z-index:3;text-align:center;padding:0 16px}
+.fx-card-t b{display:block;font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);line-height:1.15;color:#9b3a3f}.fx-card-t span{display:block;margin-top:4px;font-size:15px;color:#4a4546}
+html.is-app .fx-card{height:190px;margin-top:16px}html.is-app .fx-card-t span{font-size:13px}
+html.fx-ny .fx-card-t b,html.fx-ny .fx-card-t span{text-shadow:0 0 8px #fbf3f1,0 0 8px #fbf3f1}
+@keyframes fxSwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes fxTwinkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fxBurst{0%{transform:scale(.1);opacity:0}15%{opacity:1}55%{transform:scale(1);opacity:.9}85%,100%{transform:scale(1.12);opacity:0}}
+@keyframes fxSleigh{0%{transform:translate(0,46px) rotate(-5deg);opacity:0}6%{opacity:1}42%{opacity:1}50%,100%{transform:translate(46vw,-30px) rotate(-5deg);opacity:0}}
+@keyframes fxSleighApp{0%{transform:translate(0,44px) rotate(-6deg)}100%{transform:translate(165vw,-34px) rotate(-6deg)}}
+@media(max-width:900px){.fx-garland{height:38px}.fx-garland svg{zoom:.72}html.fx .home-hero .homecpt{padding-top:36px!important}.fx-scene.in-hero{height:104px}.fx-sleigh{left:30%;top:34px;width:104px}@keyframes fxSleigh{0%{transform:translate(0,26px) rotate(-5deg);opacity:0}6%{opacity:1}42%{opacity:1}50%,100%{transform:translate(72vw,-14px) rotate(-5deg);opacity:0}}.fx-card{height:180px}.fx-card-t{top:38px}.fx-card-t span{font-size:13.5px}}
+html.fx-still .fx-deco,html.fx-still .fx-deco *{animation:none!important}html.fx-still .fx-sleigh,html.fx-still .fx-fall{display:none}
+@media(prefers-reduced-motion:reduce){.fx-deco,.fx-deco *{animation:none!important}.fx-sleigh{display:none}}
+.fx-scene{display:flex;justify-content:center;overflow:hidden}.fx-scene svg{flex:none;height:100%;width:auto;aspect-ratio:800/220;margin:0 -.5px}
+.fx-sky{position:absolute;right:0;top:30px;width:46%;height:auto;max-height:330px;z-index:1}
+html.fx .ah-ph{isolation:isolate}
+@media(max-width:900px){.home-hero>.fx-sky{width:62%;top:150px;opacity:.75}.home-hero>.fx-sleigh{left:53%;top:204px;width:96px;animation-name:fxSleighM}.fx-card .fx-scene{height:60%}}
+@media(max-height:640px){.fx-scene.in-splash{height:21vh}}
+@keyframes fxSleighM{0%{transform:translate(0,14px) rotate(-4deg);opacity:0}6%{opacity:1}42%{opacity:1}50%,100%{transform:translate(48vw,-6px) rotate(-4deg);opacity:0}}
+.fx-sleigh{color:#5a2c30}.ah-ph .fx-sleigh{color:#f4ece4}@media(max-width:900px){.home-hero .fx-sleigh{color:#f4ece4}}
+/* smooth on slower phones: lights change in a few steps, moving parts are their own layers, off-screen parts pause */
+.fx-tw{animation-timing-function:steps(3,end)}
+.fx-garland span{position:relative;display:inline-block;width:240px;height:52px;vertical-align:top}
+.fx-sw{position:absolute;transform-origin:50% 0;will-change:transform}
+.fx-sky{overflow:hidden}.fx-sky.in-hero{right:0;left:auto;top:30px;width:46%;height:330px}.fx-sky.in-card,.fx-sky.in-splash{left:0;right:0;width:100%;top:20px;height:calc(100% - 50px);max-height:none}.fx-sky.in-splash{top:9vh;height:62vh}
+.fx-sky.in-splash .fx-bu:nth-child(n+3){display:none}
+.fx-bu{position:absolute;will-change:transform,opacity}
+.fx-off,.fx-off *{animation-play-state:paused!important}
+#splash .fx-sleigh{opacity:1}
+.fx-card .fx-scene{height:60%}
+@media(max-width:900px){.fx-garland svg{zoom:1}.fx-garland{zoom:.72;height:52px}.fx-sky.in-hero{width:60%;top:150px;height:200px}.fx-sky.in-hero .fx-bu:nth-child(n+4){display:none}.fx-sky.in-card .fx-bu:nth-child(n+3){display:none}}
+@media(max-width:900px){.fx-sky.in-card .fx-bu{top:80%!important}}html.fx-ny .fx-card-t{z-index:4}
