@@ -70,7 +70,7 @@
   },
   "owner_scheduled_reels": {
     "added": "2026-12-22",
-    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels.",
+    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels. The seven Reels of 1-7 Jan 2027 (7:30 PM) have their captions in posts/new-year-week-reels.json; Buffer free holds only 10 waiting posts per channel, so 1 Jan is queued now and 2-7 Jan are queued on 29 Dec by a one-time scheduled task.",
     "reels": {
       "2026-12-23": "story-vikram-betal – Betal asks who is the most trusted travel agent (5:00 PM)",
       "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
@@ -80,7 +80,14 @@
       "2026-12-28": "reel-bali-honeymoon – laptop on honeymoon",
       "2026-12-29": "reel-goa-office – one-hour meeting, three-day Goa trip",
       "2026-12-30": "reel-tip-ticket-name – ticket name must match passport (Pinky/Priyanka)",
-      "2026-12-31": "reel-new-year-2027 – New Year wish + new website and app coming soon (11:59 PM)"
+      "2026-12-31": "reel-new-year-2027 – New Year wish + new website and app coming soon (11:59 PM)",
+      "2027-01-01": "reel-japan-train – 'just 5 minutes away' man still in office; Japan's train waits for nobody",
+      "2027-01-02": "reel-london-bigben – papa practises English, the stranger in London is from Surat",
+      "2027-01-03": "reel-almaty-aloo-matar – mummy hears Almaty as aloo matar",
+      "2027-01-04": "reel-pokhara-boat – 'not scared of water', boat still tied to the shore",
+      "2027-01-05": "reel-darjeeling-tea – husband's tea tastes like hot water, real tea is in Darjeeling",
+      "2027-01-06": "reel-spiti-map – the map voice stops for a photo",
+      "2027-01-07": "reel-meghalaya-location – stuck in Mumbai rain, friends in Meghalaya rain, 'send the location'"
     }
   }
 }
