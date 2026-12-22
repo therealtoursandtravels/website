@@ -70,7 +70,7 @@
   },
   "owner_scheduled_reels": {
     "added": "2026-12-22",
-    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels. The seven Reels of 1-7 Jan 2027 (7:30 PM) have their captions in posts/new-year-week-reels.json; Buffer free holds only 10 waiting posts per channel, so 1 Jan is queued now and 2-7 Jan are queued on 29 Dec by a one-time scheduled task.",
+    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels. The seven Reels of 1-7 Jan 2027 (7:30 PM) have their captions in posts/new-year-week-reels.json; Buffer free holds only 10 waiting posts per channel, so 1 Jan is queued now and 2-7 Jan are queued on 29 Dec by a one-time scheduled task. On every date listed here, all other Reels that day (midday, daily) must use a different destination and a different joke. Never use Japan, London, Almaty, Pokhara, Darjeeling, Spiti Valley or Meghalaya for another Reel before 15 Jan 2027.",
     "reels": {
       "2026-12-23": "story-vikram-betal – Betal asks who is the most trusted travel agent (5:00 PM)",
       "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
