@@ -70,10 +70,11 @@
   },
   "owner_scheduled_reels": {
     "added": "2026-12-22",
-    "note": "Owner-approved Reels, one-off scheduled tasks post them on Instagram and Facebook at 7:30 PM IST (New Year one goes live at 11:59 PM). Never repeat these jokes/tips in midday or daily Reels.",
+    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels.",
     "reels": {
+      "2026-12-23": "story-vikram-betal – Betal asks who is the most trusted travel agent (5:00 PM)",
       "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
-      "2026-12-25": "reel-christmas-santa – Santa pulls a Holiday Brochure out of his potli (10:00 AM)",
+      "2026-12-24 night": "reel-christmas-santa – Santa pulls a Holiday Brochure out of his potli (24 Dec, 11:59 PM)",
       "2026-12-26": "reel-switzerland-thepla – mummy packs 50 theplas for Switzerland",
       "2026-12-27": "reel-ladakh-office – boss says keep phone on, no network at Pangong",
       "2026-12-28": "reel-bali-honeymoon – laptop on honeymoon",
