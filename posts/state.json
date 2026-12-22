@@ -67,5 +67,18 @@
       "added": "2026-12-22",
       "request": "Owner: never post the same Reel again on any platform. New posts are fine. Before publishing, check get_action_history and recent captions so nothing goes out twice."
     }
+  },
+  "owner_scheduled_reels": {
+    "added": "2026-12-22",
+    "note": "Owner-approved Reels, one-off scheduled tasks post them on Instagram and Facebook at 7:30 PM IST (New Year one goes live at 11:59 PM). Never repeat these jokes/tips in midday or daily Reels.",
+    "reels": {
+      "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
+      "2026-12-26": "reel-switzerland-thepla – mummy packs 50 theplas for Switzerland",
+      "2026-12-27": "reel-ladakh-office – boss says keep phone on, no network at Pangong",
+      "2026-12-28": "reel-bali-honeymoon – laptop on honeymoon",
+      "2026-12-29": "reel-goa-office – one-hour meeting, three-day Goa trip",
+      "2026-12-30": "reel-tip-ticket-name – ticket name must match passport (Pinky/Priyanka)",
+      "2026-12-31": "reel-new-year-2027 – New Year wish + new website and app coming soon (11:59 PM)"
+    }
   }
 }
