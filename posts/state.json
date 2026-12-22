@@ -70,7 +70,7 @@
   },
   "owner_scheduled_reels": {
     "added": "2026-12-22",
-    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels.",
+    "note": "Owner-approved Reels, scheduled in Buffer for Instagram and Facebook at 7:30 PM IST (Vikram Betal 5:00 PM; Christmas and New Year 11:59 PM). Never re-post them and never repeat these jokes/tips in midday or daily Reels. The seven Reels of 1-7 Jan 2027 (7:30 PM) have their captions in posts/new-year-week-reels.json; 1 Jan is queued in Buffer now, 2-7 Jan are queued on 29 Dec by a one-time scheduled task. On every date listed here, all other Reels that day must use a different destination and idea. Do not use Japan, Darjeeling, London, Spiti, Meghalaya, Almaty or Pokhara in another Reel before 15 Jan 2027.",
     "reels": {
       "2026-12-23": "story-vikram-betal – Betal asks who is the most trusted travel agent (5:00 PM)",
       "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
@@ -80,11 +80,22 @@
       "2026-12-28": "reel-bali-honeymoon – laptop on honeymoon",
       "2026-12-29": "reel-goa-office – one-hour meeting, three-day Goa trip",
       "2026-12-30": "reel-tip-ticket-name – ticket name must match passport (Pinky/Priyanka)",
-      "2026-12-31": "reel-new-year-2027 – New Year wish + new website and app coming soon (11:59 PM)"
+      "2026-12-31": "reel-new-year-2027 – New Year wish + new website and app coming soon (11:59 PM)",
+      "2027-01-01": "reel-japan-7-days – 7-day Japan plan",
+      "2027-01-02": "reel-darjeeling-chai – husband's tea tastes like hot water, real tea is in Darjeeling",
+      "2027-01-03": "reel-london-24-hours – London in 24 hours, clock format",
+      "2027-01-04": "reel-spiti-route – Spiti road trip route Shimla to Manali",
+      "2027-01-05": "reel-meghalaya-baarish – stuck in Mumbai rain, 'send the location'",
+      "2027-01-06": "reel-almaty-not-switzerland – 'this is not Switzerland', Almaty reveal",
+      "2027-01-07": "reel-pokhara-top-5 – Pokhara top 5 countdown"
     },
     "rejected": {
       "added": "2026-12-23",
-      "note": "Owner rejected five Reels made on 23 Dec: Japan (5 minutes away), London (Papa's English), Almaty (aloo matar), Pokhara (boat), Spiti (map voice). Never post them or reuse those jokes. Darjeeling (tea) and Meghalaya (send the location) are approved in idea, being re-ended, not scheduled yet. Never use the closing line '... aapka kaam, plan banana hamara' again. Every video must have its own script and its own ending line; never repeat one across videos."
+      "note": "Owner rejected five joke Reels made on 23 Dec: Japan (5 minutes away), London (Papa's English), Almaty (aloo matar), Pokhara (boat), Spiti (map voice). Never reuse those jokes. Never use the closing line '... aapka kaam, plan banana hamara'. Every video needs its own script and its own ending line."
+    },
+    "approved_style": {
+      "added": "2026-12-23",
+      "note": "Owner approved the 'Japan 7 day plan' style: one clear voice, a useful idea people save (day plan, 24 hours, countdown, route), a new clip every 1-2 seconds cut on the music beat, people in most shots, strong real clips, elegant place titles, own music for each place, brand end card."
     }
   }
 }
