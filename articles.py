@@ -4,6 +4,98 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "andaman-trip-planning-guide",
+"img": "c-andaman.jpg",
+"img_alt": "White sand beach lined with palm trees and clear turquoise water in the Andaman Islands",
+"date": "2026-12-22",
+"title": "Andaman Trip Planning Guide: Best Time, 6-Day Itinerary and ID Rules",
+"h1": "Andaman Trip Planning Guide for Indian Travellers",
+"desc": "Plan your Andaman holiday – best time to visit, a 6-day Sri Vijaya Puram, Swaraj Dweep (Havelock) and Shaheed Dweep (Neil) itinerary, ID rules, ferry tips and what to pack.",
+"intro": "White beaches, coral reefs and calm blue water – and no passport needed. The Andaman Islands are India's own tropical escape, loved by honeymooners, families and senior citizens alike. The dry season from December to March is the most popular time, so the coming weeks are ideal for planning a winter or early-summer trip. Here is a simple guide to the best time to go, a relaxed 6-day itinerary, the ID you need and the practical tips that make the trip smooth.",
+"body": """
+<h2>New names you will see on tickets</h2>
+<p>Several places in the Andamans have been renamed in recent years, and the new names now appear on ferry tickets, signboards and some flight bookings. It helps to know both:</p>
+<ul class="ticks">
+<li><b>Port Blair</b> is now <b>Sri Vijaya Puram</b> – the capital, where all flights land.</li>
+<li><b>Havelock Island</b> is now <b>Swaraj Dweep</b> – home to Radhanagar Beach.</li>
+<li><b>Neil Island</b> is now <b>Shaheed Dweep</b> – smaller, quieter and very relaxed.</li>
+<li><b>Ross Island</b> is now <b>Netaji Subhas Chandra Bose Dweep</b> – the old British headquarters near the capital.</li>
+</ul>
+
+<h2>Best time to visit the Andamans</h2>
+<ul class="ticks">
+<li><b>December to March:</b> the best and busiest season. Skies are clear, the sea is calm and the water is at its clearest for snorkelling and scuba diving. Book ferries and hotels early, especially around Christmas, New Year and long weekends.</li>
+<li><b>October, November, April and May:</b> good shoulder months. You may get a few showers in October and November, and April and May are hotter, but hotels are less crowded.</li>
+<li><b>June to September:</b> the monsoon. Heavy rain and rough seas can delay or cancel ferries and water sports. The islands are lush and quiet, but keep spare days and flexible plans if you travel then.</li>
+</ul>
+<p>Nature lovers should note that turtle nesting at Kalipur beach near Diglipur in North Andaman usually takes place from mid-December to around March.</p>
+
+<h2>Do Indians need a permit or passport for Andaman?</h2>
+<p>No. Indian citizens do not need a passport or any special permit to visit the main tourist islands – Sri Vijaya Puram, Swaraj Dweep, Shaheed Dweep, Ross Island, North Bay, Baratang and Diglipur. You only need an <b>original government photo ID</b>, such as:</p>
+<ul class="ticks">
+<li>Aadhaar card</li>
+<li>Voter ID card</li>
+<li>Driving licence</li>
+<li>Passport (optional, but accepted as ID)</li>
+</ul>
+<p>Carry the original, not just a photocopy, as ID is checked at the airport, at ferry jetties and at hotels. For children, carry a birth certificate or school ID card. A few things to keep in mind:</p>
+<ul class="ticks">
+<li><b>Tribal reserves are closed to tourists.</b> Entering them, or trying to meet or photograph tribal people, is illegal.</li>
+<li><b>Baratang:</b> the road to Baratang's limestone caves and mud volcano passes through a protected tribal reserve. Vehicles move in a guided convoy, and you are not allowed to stop or take photos on this stretch. ID is checked at the check-post.</li>
+<li><b>Marine national park:</b> areas such as the Mahatma Gandhi Marine National Park need a forest entry permit, which is arranged at the entry point.</li>
+</ul>
+
+<h2>6-day Andaman itinerary</h2>
+<p>This plan covers the three most loved islands at a comfortable pace, which suits families and seniors as well as couples.</p>
+<h3>Day 1 – Arrive in Sri Vijaya Puram</h3>
+<p>Land at Veer Savarkar International Airport and check in. In the afternoon visit the <b>Cellular Jail</b>, the national memorial where freedom fighters were imprisoned, then walk to Corbyn's Cove beach. In the evening, stay for the moving Light and Sound Show at the jail, which tells the story of India's freedom struggle.</p>
+<h3>Day 2 – Ferry to Swaraj Dweep (Havelock)</h3>
+<p>Take a morning ferry to Swaraj Dweep. After check-in, spend the afternoon at <b>Radhanagar Beach</b>, one of India's most famous beaches, and stay for the sunset.</p>
+<h3>Day 3 – Elephant Beach and water sports</h3>
+<p>Go to <b>Elephant Beach</b> by boat for snorkelling, glass-bottom boat rides and other water activities. This is also the best day for a beginner scuba dive with a certified dive centre – no swimming experience is needed for an introductory dive, but follow the instructor's health checks.</p>
+<h3>Day 4 – Shaheed Dweep (Neil)</h3>
+<p>Take the ferry to Shaheed Dweep. Visit the <b>Natural Bridge</b> rock formation at low tide, and watch the sunset at Laxmanpur Beach. In the morning, Bharatpur Beach is good for shallow-water snorkelling and is safe for children.</p>
+<h3>Day 5 – Back to Sri Vijaya Puram, Ross Island and North Bay</h3>
+<p>Return by ferry and take a boat to <b>Ross Island</b> (Netaji Subhas Chandra Bose Dweep) to see the ruins of the old British settlement, now covered with trees and roamed by deer and peacocks. North Bay is close by for coral viewing and more water activities.</p>
+<h3>Day 6 – Departure</h3>
+<p>Pick up souvenirs at the local market and head to the airport. If you have one more day, add a full-day trip to <b>Baratang</b> for its limestone caves and mangrove creeks – it is a very early start.</p>
+<p>Want more time on the beach, or an extra night at Swaraj Dweep? See our <a href="/tours/andaman-tour-package/">Andaman tour package</a> or <a href="/customize-your-package/">customise your package</a> to your own dates and pace.</p>
+
+<h2>Ferry tips</h2>
+<ul class="ticks">
+<li>Inter-island travel is by ferry. Private ferries usually open bookings well in advance, while government ferry tickets are released closer to the date and sell out fast in season.</li>
+<li>Book ferries along with your hotels, especially from December to March, so that your island dates match your rooms.</li>
+<li>Reach the jetty early with your original ID. Ferry timings can change with weather, so keep a little buffer before your return flight – avoid planning a ferry and a flight on the same morning.</li>
+<li>If anyone in your group gets seasick, carry medicine prescribed by your doctor and choose a seat in the middle of the boat.</li>
+</ul>
+
+<h2>Practical tips for an Andaman holiday</h2>
+<ul class="ticks">
+<li><b>Mobile network and cash:</b> internet can be slow, especially on the smaller islands. Download tickets and hotel vouchers before you go and keep some cash, as ATMs on the islands are fewer than on the mainland.</li>
+<li><b>Protect the reef:</b> do not touch or stand on coral. Taking coral is illegal, and you should not take shells from the beaches either. Bags are checked at the airport.</li>
+<li><b>Avoid single-use plastic:</b> the islands have strict rules on plastic. Carry a refillable water bottle and a cloth bag.</li>
+<li><b>Swim only where it is allowed:</b> saltwater crocodiles live in some creeks and coastal areas, so follow warning signs and swim only at lifeguarded or recommended beaches.</li>
+<li><b>Pack light cotton clothes,</b> sunscreen, a hat, sunglasses, slippers and a light rain jacket in the shoulder months.</li>
+<li><b>Food:</b> seafood is the local speciality, but vegetarian food is easy to find in Sri Vijaya Puram and Swaraj Dweep. If you need Jain food, tell us in advance so we can choose suitable hotels.</li>
+<li><b>Insurance:</b> weather can delay ferries and flights, so travel insurance with medical and trip-delay cover is a good idea. Read <a href="/blog/why-travel-insurance-matters/">why travel insurance matters</a> or see our <a href="/insurance/">insurance</a> page.</li>
+</ul>
+
+<h2>Who is the Andaman trip best for?</h2>
+<p><b>Honeymooners</b> love the quiet beaches, sunsets and candle-light dinners – see our <a href="/honeymoon-packages/">honeymoon packages</a>. <b>Families</b> enjoy the history at Cellular Jail and the shallow, calm beaches for children. <b>Senior citizens</b> can enjoy a slower plan with fewer island changes and glass-bottom boat rides instead of diving – read our <a href="/blog/senior-citizen-travel-tips/">senior citizen travel tips</a>. Comparing beach holidays? Browse all our <a href="/holiday-packages/">holiday packages</a> and current <a href="/offers/">offers</a>.</p>
+
+<h2>Plan your Andaman holiday with The Real Tours and Travels</h2>
+<p>The Real Tours and Travels plans Andaman trips for travellers from all over India – flights, hotels, ferry bookings, transfers and sightseeing in one simple plan, for couples, families, seniors and groups. Share your travel dates and the number of travellers, and call or WhatsApp us on <b>98431 21212</b> to start planning.</p>
+""",
+"faqs": [
+["How many days are enough for an Andaman trip?", "Five to six days are enough to see Sri Vijaya Puram, Swaraj Dweep (Havelock) and Shaheed Dweep (Neil) at a relaxed pace. Keep seven to eight days if you want to add Baratang or more beach time."],
+["Is a passport required for Andaman for Indians?", "No. Indian citizens need only an original government photo ID such as an Aadhaar card, voter ID, driving licence or passport. No special permit is needed for the main tourist islands."],
+["What is the best month to visit Andaman?", "December to March is the best time, with calm seas and clear water for snorkelling and diving. June to September is the monsoon, when ferries and water sports can be disrupted."],
+["Is Andaman good for senior citizens?", "Yes. With fewer island changes, comfortable hotels and glass-bottom boat rides instead of diving, the Andamans make a relaxing holiday for senior citizens."],
+],
+"related": ["domestic-holiday-packages", "honeymoon-packages", "travel-insurance"],
+},
+
+{
 "slug": "switzerland-itinerary-from-india",
 "img": "c-swiss.jpg",
 "img_alt": "Lakeside Swiss village with snow-capped mountains reflected in the water",
