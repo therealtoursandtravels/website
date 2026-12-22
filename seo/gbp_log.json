@@ -549,5 +549,57 @@
   },
   "improvement_type": "Sunday - weekly report",
   "changes_today": "No GBP changes. All 6 reviews in last 30d already replied; no new review since 4 Dec. Health: has_google_updated=TRUE again (was also TRUE on 13 Dec, clear 14-19 Dec); Windsor does not show what Google suggests. Name, phone, website, description, address, 24h hours and OPEN status read correct. Owner asked to check in GBP app. Weekly report sent."
+ },
+ {
+  "date": "2026-12-22",
+  "weekday": "Tuesday",
+  "period": "last_30d",
+  "impressions": 380,
+  "call_clicks": 6,
+  "website_clicks": 7,
+  "direction_requests": 47,
+  "top_keywords": [
+   {
+    "keyword": "real",
+    "users": 72
+   },
+   {
+    "keyword": "the real tours and travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "real tours and travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "the real tours & travels",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "travel agency near me",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "real mumbai tours",
+    "users": "<threshold"
+   },
+   {
+    "keyword": "attractions",
+    "users": "<threshold"
+   }
+  ],
+  "reviews_replied_today": 0,
+  "reviews_in_last_30d": 6,
+  "health": {
+   "voice_of_merchant": true,
+   "pending_edits": null,
+   "google_updated": true,
+   "title_ok": true,
+   "phone_ok": true,
+   "website_ok": true,
+   "description_ok": true
+  },
+  "improvement_type": "Tuesday - description",
+  "changes_today": "No GBP changes. Description (updated 15 Dec) is live, 724 chars, accurate and winter-seasonal; no meaningful improvement possible without keyword stuffing, so left as is. has_google_updated still TRUE (owner already told on 20 Dec; not re-notified). All 6 reviews in last 30d already replied; no new reviews. No log entry for Mon 21 Dec (run did not happen)."
  }
 ]
