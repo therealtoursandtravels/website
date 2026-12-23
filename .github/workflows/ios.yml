@@ -1,0 +1,38 @@
+name: Build iPhone app
+on:
+  push:
+    branches: [ios-app]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version && brew install xcodegen && xcodegen generate
+      - name: Release build for real iPhones (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project RealTours.xcodeproj -scheme RealTours -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning:|BUILD" 
+      - name: Run in the iPhone simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project RealTours.xcodeproj -scheme RealTours -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error|BUILD"
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']];print(l[-1]['udid']);print(l[-1]['name'],file=sys.stderr)")
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b >/dev/null
+          xcrun simctl status_bar $ID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/RealTours.app
+          mkdir shots
+          B=com.therealtoursandtravels.app
+          xcrun simctl launch $ID $B; sleep 40; xcrun simctl io $ID screenshot shots/home.png
+          for p in flights-hotels visa passport holiday-packages account; do
+            xcrun simctl terminate $ID $B || true; xcrun simctl launch $ID $B -open "/$p/"; sleep 18; xcrun simctl io $ID screenshot shots/$p.png
+          done
+          xcrun simctl terminate $ID $B || true; xcrun simctl launch $ID $B -open reminders; sleep 10; xcrun simctl io $ID screenshot shots/reminders.png
+          xcrun simctl spawn $ID launchctl list | grep $B
+      - name: Save the screenshots on a separate branch
+        run: |
+          cd shots && git init -q && git checkout -q -b ios-app-screenshots && git add . 
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "iPhone simulator screenshots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-app-screenshots
