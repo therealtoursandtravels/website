@@ -72,6 +72,10 @@
     "one_video_one_image_a_day": {
       "added": "2026-12-23",
       "request": "Owner: only ONE video and ONE image per day in total, on every platform. More posts reduce the reach. If a Reel is already scheduled or sent for a date, make nothing else that day."
+    },
+    "approval_first": {
+      "added": "2026-12-23",
+      "request": "Owner: never upload, post or schedule anything he has not seen and approved. Show it first, then wait."
     }
   },
   "owner_scheduled_reels": {
@@ -97,7 +101,7 @@
     },
     "removed_from_lineup": {
       "added": "2026-12-23",
-      "note": "Taken out of the line-up at the owner's request and kept as drafts in Buffer until he decides which to post. Nothing is scheduled from this list. Do not reuse these jokes or tips.",
+      "note": "Out of the line-up. The owner had already seen these and wanted new designs instead. Do not post them, do not show them again, do not reuse these jokes or tips.",
       "reels": {
         "2026-12-24": "reel-kashmir-papa – papa won't allow AC below 24, but wants more snow in Gulmarg",
         "2026-12-24 night": "reel-christmas-santa – Santa pulls a Holiday Brochure out of his potli (24 Dec, 11:59 PM)",
