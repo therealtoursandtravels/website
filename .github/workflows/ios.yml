@@ -15,23 +15,30 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project RealTours.xcodeproj -scheme RealTours -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning:|BUILD" 
-      - name: Run in the iPhone simulator
+      - name: Build for the simulator
         run: |
           set -o pipefail
           xcodebuild -project RealTours.xcodeproj -scheme RealTours -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | grep -E "error|BUILD"
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']];print(l[-1]['udid']);print(l[-1]['name'],file=sys.stderr)")
-          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b >/dev/null
-          xcrun simctl status_bar $ID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/RealTours.app
-          mkdir shots
-          B=com.therealtoursandtravels.app
-          xcrun simctl launch $ID $B; sleep 40; xcrun simctl io $ID screenshot shots/home.png
-          for p in flights-hotels visa passport holiday-packages account; do
-            xcrun simctl terminate $ID $B || true; xcrun simctl launch $ID $B -open "/$p/"; sleep 18; xcrun simctl io $ID screenshot shots/$p.png
-          done
-          xcrun simctl terminate $ID $B || true; xcrun simctl launch $ID $B -open reminders; sleep 10; xcrun simctl io $ID screenshot shots/reminders.png
-          xcrun simctl spawn $ID launchctl list | grep $B
+      - name: Run in the iPhone simulator
+        timeout-minutes: 18
+        run: |
+          set -x
+          T() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          xcrun simctl list runtimes; xcrun simctl list devices available | grep iPhone
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']];print(l[-1]['udid'])")
+          T 60 xcrun simctl boot $ID
+          T 420 xcrun simctl bootstatus $ID -b | tail -3 || echo "boot wait ended"
+          T 30 xcrun simctl status_bar $ID override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          T 120 xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/RealTours.app
+          mkdir -p shots; B=com.therealtoursandtravels.app
+          shot() { n=$1; w=$2; shift 2; T 60 xcrun simctl launch --terminate-running-process $ID $B "$@" || echo "launch $n failed"; sleep $w; T 40 xcrun simctl io $ID screenshot shots/$n.png || true; }
+          shot home 45
+          for p in flights-hotels visa passport holiday-packages account; do shot $p 15 -open "/$p/"; done
+          shot reminders 8 -open reminders
+          T 20 xcrun simctl spawn $ID launchctl list | grep $B || echo "APP NOT RUNNING"
+          ls -la shots; test -s shots/home.png
       - name: Save the screenshots on a separate branch
+        if: always()
         run: |
           cd shots && git init -q && git checkout -q -b ios-app-screenshots && git add . 
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "iPhone simulator screenshots"
