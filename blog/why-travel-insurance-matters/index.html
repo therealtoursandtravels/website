@@ -231,6 +231,15 @@ else setTimeout(show,2500);})();</script>
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(standalone){document.documentElement.classList.add('is-app');
   if(location.pathname!=='/'){const r=document.querySelector('header.site .hrow');if(r){const k=document.createElement('button');k.type='button';k.className='app-back';k.setAttribute('aria-label','Back');k.textContent='‹';k.onclick=()=>{if(history.length>1&&document.referrer.indexOf(location.host)>-1)history.back();else location.href='/';};r.prepend(k);}}
+  // Phones keep the home-screen app paused in memory. When it is opened again, load the latest website version by itself
+  // (never while a form is being filled, a payment is open, or on the login / agent / admin pages).
+  let away=0,dirty=false,v0=0;['input','change'].forEach(n=>addEventListener(n,()=>{dirty=true;},true));
+  const ver=async()=>{try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});return r.ok&&Date.parse(r.headers.get('last-modified')||'')||0;}catch(_){return 0;}};
+  addEventListener('load',async()=>{v0=await ver();});
+  document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();return;}
+   if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+   if(!away||Date.now()-away<6e4||dirty||window.Razorpay||['account','agent','admin'].includes(location.pathname.split('/')[1]))return;
+   const v=await ver();if(v>v0&&!dirty)location.reload();});
   const here=location.pathname;document.querySelectorAll('.appbar a').forEach(a=>{const h=new URL(a.href,location).pathname;if(h===here||(h!=='/'&&here.startsWith(h)))a.classList.add('on');});return;}
  let dismissed=false;try{dismissed=localStorage.getItem('rtt_app_x')==='1';}catch(_){}
  let ev=null;
