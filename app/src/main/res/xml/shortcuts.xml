@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="book" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_book">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.therealtoursandtravels.app" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://www.therealtoursandtravels.com/flights-hotels/?source=app" />
+  </shortcut>
+  <shortcut android:shortcutId="plan" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_plan">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.therealtoursandtravels.app" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://www.therealtoursandtravels.com/customize-your-package/?source=app" />
+  </shortcut>
+  <shortcut android:shortcutId="visa" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_visa">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.therealtoursandtravels.app" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://www.therealtoursandtravels.com/visa/?source=app" />
+  </shortcut>
+  <shortcut android:shortcutId="passport" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_passport">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.therealtoursandtravels.app" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://www.therealtoursandtravels.com/passport/?source=app" />
+  </shortcut>
+</shortcuts>
