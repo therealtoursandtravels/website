@@ -601,5 +601,19 @@
   },
   "improvement_type": "Tuesday - description",
   "changes_today": "No GBP changes. Description (updated 15 Dec) is live, 739 of 750 chars, accurate and winter-seasonal; no meaningful improvement possible without keyword stuffing, so left as is. has_google_updated still TRUE (owner already told on 20 Dec; not re-notified). All 6 reviews in last 30d already replied; no new reviews. No log entry for Mon 21 Dec (run did not happen)."
+ },
+ {
+  "date": "2026-12-23",
+  "weekday": "Wednesday",
+  "period": "last_30d",
+  "impressions": null,
+  "call_clicks": null,
+  "website_clicks": null,
+  "direction_requests": null,
+  "top_keywords": [],
+  "reviews_replied_today": 0,
+  "health": null,
+  "improvement_type": "Wednesday - service area",
+  "changes_today": "Run blocked: Windsor.ai get_data refused all reads (Free plan includes 1 account, 5 connected: facebook_organic, google_my_business, instagram, linkedin_organic, youtube). Retried after 60 s, same error. No reviews, health or metrics read; no GBP changes. Service area skipped (no real place IDs available anyway). Owner notified to upgrade Windsor or remove accounts."
  }
 ]
