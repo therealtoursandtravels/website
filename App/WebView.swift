@@ -40,6 +40,7 @@ struct WebView: UIViewRepresentable {
     """
     /// Hides Google sign-in (Google blocks it in app web views) and adds the Trip reminders card on the app home.
     static let late = """
+    webkit.messageHandlers.app.postMessage({a:'ready'});
     (()=>{const s=document.createElement('style');
     s.textContent='[data-google],.gnote,.gbtn+.aor,.gbtn~.aor,.app-install,.ios-tip,.ios-arrow{display:none!important}.ios-rem{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:14px 0;padding:14px 16px;border:1px solid #eadfdf;border-radius:16px;background:#fff;color:#2a2a2a;font:500 16px Jost,sans-serif}.ios-rem small{display:block;font-size:13.5px;font-weight:400;color:#6b6b6b}.ios-rem i{font-style:normal;margin-left:auto;color:#9E232B;font-size:22px}';
     document.head.append(s);
@@ -78,6 +79,7 @@ struct WebView: UIViewRepresentable {
 
         func message(_ d: [String: String]) {
             switch d["a"] {
+            case "ready": Router.shared.loaded = true; Router.shared.offline = false   // page is readable: hide the logo screen, pictures keep loading
             case "reminders": Router.shared.showReminders = true
             case "print":
                 guard let web else { return }
