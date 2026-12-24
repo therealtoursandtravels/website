@@ -16,7 +16,13 @@ struct RealToursApp: App {
     @Published var target: URL?
 
     func open(_ item: String) {
-        if item == "reminders" { showReminders = true } else { target = Router.page(item) }
+        guard item == "reminders" else { target = Router.page(item); return }
+        // Opened from the Home Screen icon: wait until the app is fully on screen, or iOS leaves coloured text half drawn.
+        Task { @MainActor in
+            while UIApplication.shared.applicationState != .active { try? await Task.sleep(nanoseconds: 100_000_000) }
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            showReminders = true
+        }
     }
     static func page(_ path: String) -> URL { URL(string: "https://\(host)\(path)?source=app")! }
 }
@@ -37,6 +43,8 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
         return true
     }
 }
+
+extension Color { static let brand = Color(red: 0.62, green: 0.137, blue: 0.169) }
 
 struct RootView: View {
     @EnvironmentObject var router: Router

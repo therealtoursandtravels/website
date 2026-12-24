@@ -53,7 +53,7 @@ struct RemindersView: View {
                     DatePicker("Travel date", selection: $date, in: Date()..., displayedComponents: .date)
                     Picker("Remind me", selection: $days) {
                         ForEach([1, 2, 3, 7, 15, 30], id: \.self) { Text($0 == 1 ? "1 day before" : "\($0) days before").tag($0) }
-                    }
+                    }.pickerStyle(.menu).tint(Color.brand)
                     Button("Set reminder") {
                         let t = Trip(name: name.trimmingCharacters(in: .whitespaces), date: date, days: days)
                         Task { problem = await store.add(t); if problem == nil { name = "" } }
@@ -71,8 +71,11 @@ struct RemindersView: View {
                 } header: { Text("My trips") } footer: { Text("Reminders stay on this device. Swipe left on a trip to remove it.") }
             }
             .navigationTitle("Trip reminders").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button { dismiss() } label: { Text("Done").foregroundStyle(Color.brand) } } }
             .alert("Reminder not set", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) { Button("OK") {} } message: { Text(problem ?? "") }
-        }.tint(Color("Brand"))
+        }.tint(Color.brand)
+        #if DEBUG
+        .onAppear { if let t = UserDefaults.standard.string(forKey: "trip") { name = t } }
+        #endif
     }
 }
