@@ -1,7 +1,7 @@
 """Seasonal banners – THE file to edit in every weekly refresh (then log it in weekly_refresh.json and run build.py).
 HERO   = home page slideshow          OFFERS = slideshow on /offers/
 STRIP  = "Where to go" cards on home  (the app home slideshow is SLIDES in apphome.py)
-Rules: no prices, no new discounts, only coupon codes that are active in Supabase; photos must be from the place named.
+Rules: no prices, no new discounts, only coupons that are active in Supabase and never print the code itself (customers log in to see it); photos must be from the place named.
 `until` (YYYY-MM-DD) hides a banner by itself after that date; "" = no end date."""
 
 # (tag, headline, line, button, link, photo in img/, photo description, until)
@@ -15,8 +15,8 @@ HERO = [
 ]
 
 OFFERS = [
- ("Republic Day weekend", "Use code RDAY27 for 23–26 January trips", "Book by 20 January. The minimum booking is shown with the code below.", "See the code", "#ofList", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-20"),
- ("Winter holidays", "Use code WINTER26 on holiday packages", "Book by 10 January. The minimum booking is shown with the code below.", "See the code", "#ofList", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", "2027-01-10"),
+ ("Republic Day weekend", "A members' coupon for 23–26 January trips", "Book by 20 January. Log in or register to get your code.", "Get my code", "#ofList", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-20"),
+ ("Winter holidays", "A members' coupon on holiday packages", "Book by 10 January. Log in or register to get your code.", "Get my code", "#ofList", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", "2027-01-10"),
  ("Travel together", "Refer a friend and you both get 100 points", "Points are added after your friend's first booking.", "Get my referral code", "account/", "h-andaman", "Beach on Havelock Island, Andaman", ""),
 ]
 

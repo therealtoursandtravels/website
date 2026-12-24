@@ -105,6 +105,24 @@ DEST = [
 def _wa(n):
     return "https://wa.me/919843121212?text=" + __import__("urllib.parse").parse.quote(f"Hi The Real Tours and Travels, I want a quote for a {n} trip. Travel date:  Travellers: ")
 
+# Ready-made package (packages.json id) that matches each destination page
+READY = {"kashmir-tour-package": "kashmir", "kerala-tour-package": "kerala", "leh-ladakh-tour-package": "ladakh", "char-dham-yatra-package": "char-dham",
+         "jain-yatra-package": "jain-shikharji", "dubai-tour-package": "dubai", "bali-tour-package": "bali", "maldives-tour-package": "maldives", "europe-tour-package": "swiss-paris"}
+
+def _included(d, root):
+    """What the trip includes / does not include: from packages.json where a ready-made package exists, otherwise how a customised quote works."""
+    from packages import _load
+    p = next((x for x in _load() if x["id"] == READY.get(d["slug"])), None)
+    ul = lambda xs: "".join(f"<li>{E(x)}</li>" for x in xs)
+    if p:
+        n = p["nights"]
+        return f"""<h2>What is included</h2><p class="meta">For our ready-made package <b>{E(p['name'])}</b> ({n} nights / {n+1} days). A customised trip can be different – your quotation lists everything.</p>
+<dl class="tinc"><dt>Hotel</dt><dd>{E(p['hotel'])}</dd><dt>Meals</dt><dd>{E(p['meals'])}</dd><dt>Sightseeing</dt><dd>{E(p['sightseeing'])}</dd><dt>Transfers</dt><dd>{E(p['transfers'])}</dd><dt>Flights</dt><dd>{'Included' if p.get('flights') else 'Not included – we can book them for you'}</dd></dl>
+<div class="tie"><div><h3>Included</h3><ul>{ul(p['inc'])}</ul></div><div><h3>Not included</h3><ul>{ul(p['exc'])}</ul></div></div>
+<p><a class="btn outline" href="{root}itineraries/{p['id']}.pdf" download>⬇ Download PDF itinerary</a></p>"""
+    return f"""<h2>What is included</h2><p>This trip is made to order, so you decide what goes in. Your written quotation lists every inclusion and exclusion before you pay.</p>
+<dl class="tinc"><dt>Hotel</dt><dd>Your choice of 3, 4 or 5 star category</dd><dt>Meals</dt><dd>As you prefer – vegetarian and Jain food on request</dd><dt>Sightseeing</dt><dd>Tours and transfers as per the plan you approve</dd><dt>Flights</dt><dd>Not included unless you ask us to add them</dd></dl>"""
+
 def dest_page(d, root):
     days = "".join(f'<li><b>Day {i+1}</b> – {E(x)}</li>' for i, x in enumerate(d["days"]))
     hl = "".join(f"<li>{E(x)}</li>" for x in d["hl"])
@@ -118,6 +136,7 @@ def dest_page(d, root):
 <h2>Sample {E(d['name'])} itinerary</h2><ol class="tdays">{days}</ol>
 <p class="meta">Every trip is customised – add or remove days, change hotels or add flights, visas and insurance.</p>
 <h2>Highlights</h2><ul class="ticks">{hl}</ul>
+{_included(d, root)}
 <h2>Best time to visit {E(d['name'])}</h2><p>{E(d['best'])}.</p>
 <h2>{E(d['name'])} – frequently asked questions</h2><div class="faq tfaq">{faqs}</div>
 </div>
@@ -182,6 +201,8 @@ CSS = """
 .tmain h2{margin:26px 0 10px;font-size:clamp(22px,2.6vw,28px)}
 .tfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tfacts>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid}.tfacts small{color:var(--muted);font-size:12.5px}.tfacts b{font-size:15.5px}
 .tdays{padding-left:0;list-style:none;display:grid;gap:8px;counter-reset:d}.tdays li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px}
+.tinc{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tinc dt{font-weight:600;color:var(--muted)}.tinc dd{margin:0}
+.tie{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}.tie>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.tie h3{margin:0 0 6px;font-size:16.5px}.tie ul{margin:0;padding-left:18px}@media(max-width:600px){.tie{grid-template-columns:1fr}}
 .tside{position:sticky;top:170px}.tbook{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:0 12px 30px rgba(60,20,25,.08)}.tbook>b{font-size:18px}.tbook .btn{justify-content:center}
 .tlinks{display:flex;flex-wrap:wrap;gap:8px}.tlink{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}.tlink:hover{border-color:var(--red);color:var(--red)}
 .tfaq details{background:#fff}

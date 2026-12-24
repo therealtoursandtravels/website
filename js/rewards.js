@@ -34,8 +34,16 @@
       cBtn.addEventListener('click', function(){
         var code = (cIn.value || '').trim().toUpperCase(); if (!code) { cMsg.textContent = 'Enter a coupon code.'; return; }
         var base = +($('pt_amt').dataset.base || 0); cMsg.className = 'pdmsg'; cMsg.textContent = 'Checking…';
-        W.rttClient().then(function(c){ return c.rpc('coupon_check', { c: code, amount: base, service: W.rttDisc.service }); })
+        W.rttClient().then(function(c){
+            return c.auth.getSession().then(function(s){
+              // coupons are for registered customers – the server checks this again
+              if (!s.data.session) return null;
+              W.RTT_TOKEN = s.data.session.access_token;
+              return c.rpc('coupon_check', { c: code, amount: base, service: W.rttDisc.service });
+            });
+          })
           .then(function(r){
+            if (!r) { W.rttDisc.coupon = null; W.rttApplyDisc(); cMsg.className = 'pdmsg err'; cMsg.innerHTML = 'Please <a href="/account/" target="_blank" rel="noopener">log in or register</a> to use a coupon. Then come back to this page and tap Apply again.'; return; }
             var d = r && r.data;
             if (!d || !d.ok) { W.rttDisc.coupon = null; cMsg.className = 'pdmsg err'; cMsg.textContent = (d && d.msg) || 'This code is not valid.'; }
             else { W.rttDisc.coupon = { code: d.code, discount: +d.discount }; cMsg.className = 'pdmsg ok'; cMsg.textContent = '✅ ' + d.title + ' – you save ' + inr(d.discount); }

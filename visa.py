@@ -693,7 +693,7 @@ VISA_PTOT = """<div class="ptot" id="ptot"><p class="ptl" id="pt_what">Choose yo
 <div class="paynow" id="pt_paywrap" hidden><button type="button" class="btn gold paybtn" id="pt_paybtn">🔒 Pay securely</button><p class="pdmsg" id="pt_paymsg" role="status" aria-live="polite"></p><p class="paysec">🔒 Secured by Razorpay · By paying you agree to our <a href="../terms/">Terms</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div>
 <div id="pt_done"></div></div>"""
 
-VISA_PAY_JS = r"""<script src="/js/rewards.js?v=3" defer></script><script src="/js/pay.js?v=2" defer></script><script>
+VISA_PAY_JS = r"""<script src="/js/rewards.js?v=4" defer></script><script src="/js/pay.js?v=2" defer></script><script>
 window.addEventListener('load',function(){
 const D=window.VFD,f=document.getElementById('vform');if(!D||!f)return;
 const csel=f.querySelector('select[name=country]'),vs=document.getElementById('vopt'),vw=document.getElementById('voptw'),ql=document.getElementById('vqline');
@@ -733,7 +733,7 @@ PASS_PTOT = """<div class="ptot" id="ptot"><p class="ptl" id="pt_what">Choose a 
 <div class="paynow" id="pt_paywrap" hidden><button type="button" class="btn gold paybtn" id="pt_paybtn">🔒 Pay securely</button><p class="pdmsg" id="pt_paymsg" role="status" aria-live="polite"></p><p class="paysec">🔒 Secured by Razorpay · By paying you agree to our <a href="../terms/">Terms</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>.</p></div>
 <div id="pt_done"></div></div>"""
 
-PASS_PAY_JS = r"""<script src="/js/rewards.js?v=3" defer></script><script src="/js/pay.js?v=2" defer></script><script>
+PASS_PAY_JS = r"""<script src="/js/rewards.js?v=4" defer></script><script src="/js/pay.js?v=2" defer></script><script>
 (function(){
 const R=__RATES__,N=__NAMES__,$=i=>document.getElementById(i),f=document.getElementById('vform');if(!f)return;
 const csel=f.querySelector('select[name=country]'),inr=n=>'₹'+Number(n).toLocaleString('en-IN');const byN={};Object.entries(N).forEach(([c,n])=>byN[n]=c);
