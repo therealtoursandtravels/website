@@ -4,6 +4,103 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "uk-visitor-visa-documents-for-indians",
+"img": "c-passport.jpg",
+"img_alt": "Indian passport and travel documents laid out on a table, ready for a UK visitor visa application",
+"date": "2026-12-24",
+"title": "UK Visitor Visa for Indians: Documents, When to Apply and Biometrics",
+"h1": "UK Visitor Visa Guide for Indian Travellers",
+"desc": "Planning London or Scotland in summer 2027? See the documents Indians need for a UK Standard Visitor visa, when to apply, how biometrics work and the mistakes to avoid.",
+"intro": "London's palaces, the Scottish Highlands, cricket at Lord's or a visit to family in Leicester or Birmingham – the UK is one of the most popular summer destinations for Indian families. Indian passport holders need a Standard Visitor visa for a holiday, a family visit or a short business trip. The application is straightforward when your papers are in order, and the summer rush begins early, so the winter months are the right time to start getting ready. Here is a clear guide to the documents you need, when to apply and what happens at your biometrics appointment.",
+"body": """
+<h2>Who needs the UK Standard Visitor visa?</h2>
+<p>The Standard Visitor visa covers most short trips to England, Scotland, Wales and Northern Ireland. You can use it for:</p>
+<ul class="ticks">
+<li><b>Tourism and holidays</b> – sightseeing, a family holiday or a honeymoon.</li>
+<li><b>Visiting family and friends</b> – including children or parents who live and work in the UK.</li>
+<li><b>Business visits</b> – meetings, conferences, interviews and similar permitted activities.</li>
+<li><b>Short courses and medical visits</b> – these have extra document requirements of their own.</li>
+</ul>
+<p>You can usually stay for up to six months on each visit. The visa does not allow you to work for a UK company, paid or unpaid. If you are going to work, study long-term or join a spouse, a different visa category applies.</p>
+
+<h2>When to apply</h2>
+<ul class="ticks">
+<li><b>Earliest date:</b> you can apply up to three months before your travel date.</li>
+<li><b>Usual decision time:</b> the UK government says most applicants get a decision within about three weeks after their biometrics appointment. UK public holidays count in that time, but Indian holidays do not.</li>
+<li><b>Peak season:</b> applications rise sharply from March to June as families plan for the May–June school holidays. Appointment slots in big cities fill quickly, so apply as early as the three-month window allows.</li>
+<li><b>Do not book non-refundable travel first:</b> the UK government advises waiting for a decision before booking travel. Use refundable or flexible hotel bookings while you wait.</li>
+</ul>
+<p>For a trip in late May or June 2027, aim to have your documents ready by February and apply in late February or March.</p>
+
+<h2>Documents required for a UK visitor visa</h2>
+<p>The exact list depends on your situation, but most Indian travellers should prepare the following:</p>
+<h3>Identity and travel</h3>
+<ul class="ticks">
+<li><b>Valid passport</b> that covers the whole of your stay, with blank pages for the visa sticker. Keep your old passports too, as they show your travel history.</li>
+<li><b>Travel plan</b> – your planned dates, the cities you will visit and where you will stay (hotel bookings or your host's address).</li>
+<li><b>Previous visas</b> – copies of earlier UK, US, Schengen or other visas help show a good travel record.</li>
+</ul>
+<h3>Financial documents</h3>
+<ul class="ticks">
+<li><b>Bank statements</b> for the last six months, with steady balances. Avoid large, unexplained deposits just before you apply.</li>
+<li><b>Income tax returns</b> (ITR) for the last two to three years.</li>
+<li><b>Salaried:</b> an employment letter showing your role, joining date and approved leave, plus recent salary slips.</li>
+<li><b>Self-employed or business owners:</b> business registration or GST certificate, business bank statements and ITRs.</li>
+<li><b>Retired:</b> pension statements and proof of savings or fixed deposits.</li>
+<li><b>Sponsored trip:</b> if a family member is paying, include their financial documents and a letter confirming they will cover your costs.</li>
+</ul>
+<h3>Visiting family or friends in the UK</h3>
+<ul class="ticks">
+<li><b>Invitation letter</b> from your host with their address, relationship to you and the dates of your visit.</li>
+<li><b>Host's status</b> – a copy of their passport or UK residence permit or visa.</li>
+<li><b>Proof of address</b> such as a recent utility bill or tenancy agreement, if you will stay with them.</li>
+</ul>
+<h3>Ties to India</h3>
+<p>The visa officer needs to be satisfied that you will return home after your trip. Strong evidence includes your job or business, property documents, family responsibilities and, for students, a letter from your college or school. For children travelling with one parent or with others, carry the birth certificate and a consent letter from the parent who is not travelling.</p>
+<p>Any document that is not in English or Welsh needs a certified translation. Our <a href="/visa/uk/">UK visa page</a> has a document checklist you can share with the whole family.</p>
+
+<h2>Biometrics: what happens at your appointment</h2>
+<p>After you fill in the application form on the official UK government website and pay the fee, you book an appointment at a visa application centre. Centres are available in many Indian cities, so you do not have to travel far. At the appointment you:</p>
+<ul class="ticks">
+<li>prove your identity with your passport,</li>
+<li>have your fingerprints and photograph taken, and</li>
+<li>submit the documents that support your application.</li>
+</ul>
+<p>Your passport is usually returned to you on the same day. Every traveller, including children, needs their own application and appointment, so book slots together if the whole family is travelling.</p>
+
+<h2>Long-term visitor visas for frequent travellers</h2>
+<p>If you visit the UK often – for example, parents visiting children who live there – you can choose a long-term Standard Visitor visa valid for 2, 5 or 10 years. You can still stay up to six months on each visit. These are best suited to travellers with a good UK travel record, and the visa may be issued for a shorter period if the officer is not satisfied.</p>
+
+<h2>Common mistakes that cause refusals or delays</h2>
+<ul class="ticks">
+<li><b>Mismatched information:</b> dates, names and addresses on the form must match your documents exactly.</li>
+<li><b>Unexplained funds:</b> a large deposit just before applying raises questions. Explain any big transactions in a covering letter.</li>
+<li><b>Hiding past refusals:</b> always declare earlier visa refusals for any country. Not declaring them is treated far more seriously than the refusal itself.</li>
+<li><b>Weak trip plan:</b> a vague purpose or no clear accommodation makes the application less convincing.</li>
+<li><b>Leaving it late:</b> applying a few weeks before travel in peak season leaves no time for extra document requests.</li>
+</ul>
+
+<h2>Planning your UK trip</h2>
+<ul class="ticks">
+<li><b>Best time to visit:</b> May to September for long days and pleasant weather. December is lovely for Christmas markets, but days are short and cold.</li>
+<li><b>Popular routes:</b> London with Edinburgh and the Scottish Highlands, or London with Oxford, the Cotswolds and Bath. Many families also add a short Paris or Switzerland leg – see our <a href="/blog/switzerland-itinerary-from-india/">Switzerland itinerary guide</a>, and remember Europe needs a separate Schengen visa.</li>
+<li><b>Travel insurance:</b> UK healthcare is expensive for visitors, so a good <a href="/insurance/">travel insurance</a> policy is wise, especially for senior citizens.</li>
+<li><b>Food:</b> London has excellent vegetarian and Jain-friendly options. Tell us your needs and we will plan hotels and meals around them.</li>
+</ul>
+<p>Browse our <a href="/holiday-packages/">holiday packages</a>, <a href="/customize-your-package/">customise your own UK trip</a>, or check our <a href="/visa/">visa guides</a> for other countries. Our <a href="/blog/passport-and-visa-checklist-for-indian-travellers/">passport and visa checklist</a> is also a handy companion.</p>
+
+<h2>Plan your UK holiday with The Real Tours and Travels</h2>
+<p>We help families, couples, senior citizens and business travellers from across India plan UK trips – flights, hotels, sightseeing, travel insurance and a clear, personalised document checklist so nothing is missed. Share your travel dates and who is travelling. Call or WhatsApp us on <b>98431 21212</b> and our team will guide you step by step.</p>
+""",
+"faqs": [
+["How early can I apply for a UK visitor visa from India?", "You can apply up to three months before your travel date. For summer travel, applying as early as that window allows is the safest plan."],
+["How long does a UK visitor visa take for Indians?", "The UK government says most Standard Visitor visa decisions are made within about three weeks of the biometrics appointment. It can take longer if extra documents are requested."],
+["How many months of bank statements are needed for a UK visa?", "Most travellers submit the last six months of bank statements, along with income tax returns and proof of income, to show they can pay for the trip."],
+["Can I visit my children in the UK on a visitor visa?", "Yes. Visiting family is allowed on a Standard Visitor visa. Include an invitation letter from your child, a copy of their UK visa or residence permit and their address. Frequent visitors can choose a 2, 5 or 10-year visa."]
+],
+"related": ["passport-visa-services", "international-holiday-packages", "travel-insurance"],
+},
+{
 "slug": "andaman-trip-planning-guide",
 "img": "c-andaman.jpg",
 "img_alt": "White sand beach lined with palm trees and clear turquoise water in the Andaman Islands",
