@@ -615,5 +615,10 @@
   "health": null,
   "improvement_type": "Wednesday - service area",
   "changes_today": "Run blocked: Windsor.ai get_data refused all reads (Free plan includes 1 account, 5 connected: facebook_organic, google_my_business, instagram, linkedin_organic, youtube). Retried after 60 s, same error. No reviews, health or metrics read; no GBP changes. Service area skipped (no real place IDs available anyway). Owner notified to upgrade Windsor or remove accounts."
+ },
+ {
+  "date": "2026-12-24",
+  "weekday": "Thursday",
+  "changes_today": "Run skipped: Windsor.ai reads paused by Free plan account limit (owner already aware, 23 Dec rule). No reads, no changes, no notification."
  }
 ]
