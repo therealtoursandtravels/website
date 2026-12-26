@@ -17,43 +17,61 @@ AGENT_CSS = """
 .ag-top{padding:26px 0 40px!important}.ag-gate{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.ag-gate h1{font-size:28px;margin:0 0 14px;text-align:center;line-height:1.2}
 .ag-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.ag-pick button{min-height:52px;border:1.5px solid #9b3a3f;border-radius:12px;background:#fff;color:#9b3a3f;font:600 17px 'Jost',sans-serif;cursor:pointer}.ag-pick button.on{background:#9b3a3f;color:#fff}.ag-pick button:focus-visible{outline:3px solid #d9a9ab;outline-offset:2px}
 .ag-gate .ag-form button{justify-self:stretch;justify-content:center;text-align:center;box-shadow:none}.ag-gate .btn.outline{background:#fff;border:1px solid var(--line)!important;color:var(--ink)}.ag-gate .ag-msg{margin:0}.ag-form[hidden]{display:none}
+.ag-docs{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;display:grid;gap:14px;min-width:0}.ag-docs legend{font-weight:600;font-size:18px;padding:0 6px}.ag-docs .meta{margin:0}.ag-docs label[hidden]{display:none}.ag-docs input{padding:9px}.ag-dl{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.ag-dl .ok{color:#1b7f3b}.ag-dl .no{color:var(--red)}
+.ag-lnk{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;margin:0}.ag-gate .ag-lnk button{border:0;background:none;padding:8px 0;color:#9b3a3f;font:600 15px 'Jost',sans-serif;cursor:pointer;text-decoration:underline}.ag-gate .hp{position:absolute;left:-9999px}#ag_ty{text-align:center;outline:0}#ag_ty h2{font-size:24px;line-height:1.25}.ag-gate label.ag-gst[hidden],.ag-gate label.ag-iata[hidden]{display:none}
 .ag-get{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.ag-get b{display:block;font-size:18px}
 .ag-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ag-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555}.ag-tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 """
 
 
-BRAND_FIELDS = """<div class="ag-row"><label>Agency / company name*<input name="company" required maxlength="120"></label><label>Contact person*<input name="contact_name" required maxlength="120"></label></div>
+BRAND_FIELDS = """<div class="ag-row"><label>Full company name* (as on your certificate)<input name="company" required maxlength="120"></label><label>Contact person*<input name="contact_name" required maxlength="120"></label></div>
 <div class="ag-row"><label>Mobile*<input name="phone" required maxlength="20" inputmode="tel"></label><label>Email*<input name="email" type="email" required maxlength="160"></label></div>
 <label>Office address<input name="address" maxlength="300"></label>
 <div class="ag-row"><label>City<input name="city" maxlength="80"></label><label>Website<input name="website" maxlength="120" placeholder="www.youragency.com"></label></div>
-<div class="ag-row"><label>GST registered?<select name="has_gst"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-gst">GSTIN<input name="gstin" maxlength="20"></label></div>
-<div class="ag-row"><label>IATA accredited?<select name="has_iata"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-iata">IATA number<input name="iata" maxlength="20"></label></div>
+<div class="ag-row"><label>Do you have GST?<select name="has_gst"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-gst">GSTIN<input name="gstin" maxlength="20"></label></div>
+<div class="ag-row"><label>Is the company IATA listed?<select name="has_iata"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-iata">IATA number<input name="iata" maxlength="20"></label></div>
 <div class="ag-row"><label>PAN<input name="pan" maxlength="12"></label><label>Other registration (TAAI, TAFI, Tourism dept…)<input name="other_reg" maxlength="120"></label></div>
 <label>Tagline on your documents (optional)<input name="brand_tagline" maxlength="120"></label>
 <label>Your logo (PNG / JPG, up to 1 MB)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>"""
 
 
+DOC_FIELDS = """<fieldset class="ag-docs"><legend>Documents</legend><p class="meta">PDF or photo, up to 5 MB each. Only our team can open them.</p>
+<label data-doc="pan">PAN card* (company, or owner / director)<input name="d_pan" type="file" accept="application/pdf,image/*"></label>
+<label data-doc="gst">GST certificate*<input name="d_gst" type="file" accept="application/pdf,image/*"></label>
+<label data-doc="iata">IATA certificate*<input name="d_iata" type="file" accept="application/pdf,image/*"></label>
+<label data-doc="business">Company proof* (any one: Shop Establishment, MSME / Udyam or company registration certificate)<input name="d_business" type="file" accept="application/pdf,image/*"></label>
+<label data-doc="travel">Travel agent proof* (any one: tourism registration, TAAI / TAFI or other membership, or an airline / supplier agent letter)<input name="d_travel" type="file" accept="application/pdf,image/*"></label>
+<label data-doc="board">Photo of your shop / office name board*<input name="d_board" type="file" accept="image/*"></label></fieldset>"""
+
+
 def agent_page(root, WA, PHONE, cta_band):
-    return f"""<section class="ag-top"><div class="wrap" style="max-width:1000px" id="ag">
+    return f"""<style>#jpop,#goaPop{{display:none!important}}</style><section class="ag-top"><div class="wrap" style="max-width:1000px" id="ag">
 <div id="ag_load" class="meta" hidden>Loading…</div>
 
 <div id="ag_out"><div class="ag-gate"><h1>Travel agents</h1>
-<div class="ag-pick" role="tablist"><button type="button" role="tab" id="agt_r" aria-controls="ag_signup" aria-selected="false" data-pick="signup">Register now</button><button type="button" role="tab" id="agt_l" aria-controls="ag_login" aria-selected="true" class="on" data-pick="login">Log in</button></div>
+<div class="ag-pick" role="tablist"><button type="button" role="tab" id="agt_r" aria-controls="ag_reg" aria-selected="false" data-pick="reg">Register now</button><button type="button" role="tab" id="agt_l" aria-controls="ag_login" aria-selected="true" class="on" data-pick="login">Log in</button></div>
 <form class="ag-form" id="ag_login" role="tabpanel" aria-labelledby="agt_l" onsubmit="return false" novalidate>
+<label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="TRTT-XXXXXX"></label>
 <label>Email<input name="email" type="email" required autocomplete="username"></label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-<button class="btn gold" type="submit">Log in</button><button class="btn outline" type="button" data-google>Continue with Google</button><p class="ag-msg" role="status"></p></form>
-<form class="ag-form" id="ag_signup" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Choose a password (8 characters or more)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-<button class="btn gold" type="submit">Register now</button><button class="btn outline" type="button" data-google>Continue with Google</button><p class="ag-msg" role="status"></p></form>
+<button class="btn gold" type="submit">Log in</button><p class="ag-msg" role="status"></p>
+<p class="ag-lnk"><button type="button" id="ag_new">First login? Create your password</button><button type="button" id="ag_forgot">Forgot password?</button></p></form>
+<form class="ag-form" id="ag_reg" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
+<label>Full company name* (as on your certificate)<input name="company" required maxlength="120" autocomplete="organization"></label>
+<label>Contact person*<input name="contact_name" required maxlength="120" autocomplete="name"></label>
+<label>Mobile*<input name="phone" required maxlength="20" type="tel" autocomplete="tel"></label>
+<label>Email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+<label>Office address*<textarea name="address" rows="2" required maxlength="300"></textarea></label>
+<label>City<input name="city" maxlength="80"></label>
+<label>Do you have GST?<select name="has_gst"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-gst" hidden>GST number*<input name="gstin" maxlength="15"></label>
+<label>Is the company IATA listed?<select name="has_iata"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-iata" hidden>IATA number*<input name="iata" maxlength="20"></label>
+{DOC_FIELDS}
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn gold" type="submit">Send for approval</button><p class="ag-msg" role="status"></p></form>
+<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will get back to you shortly with your agent code, as soon as you are approved.</p><p class="meta">You can log in only after you receive your agent code. For anything urgent, call or WhatsApp {PHONE}.</p></div>
 </div></div>
 
-<form id="ag_reg" class="ag-card ag-form" hidden novalidate><h2 style="margin:0">Register your agency</h2><p class="meta" style="margin:0">Our team checks your details and activates your agent account. Your logo and details are printed on the tickets and vouchers you download.</p>
-{BRAND_FIELDS}
-<button class="btn gold" type="submit">Submit for approval</button><p class="ag-msg"></p></form>
-
-<div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Thank you – your registration is under review</h2><p id="ag_wp">Our team will verify your agency details and activate your account. For anything urgent, call or WhatsApp {PHONE}.</p><button class="btn outline" type="button" data-out>Log out</button></div>
+<div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Your agent account is on hold</h2><p>Please call or WhatsApp {PHONE} for help.</p><button class="btn outline" type="button" data-out>Log out</button></div>
 
 <div id="ag_in" hidden>
 <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><div><h2 style="margin:0" id="ag_co">Agent dashboard</h2><p class="meta" style="margin:2px 0 0" id="ag_em"></p></div><button class="btn outline" type="button" data-out>Log out</button></div>
@@ -80,36 +98,45 @@ def agent_page(root, WA, PHONE, cta_band):
 </div></section>
 <section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
-<p class="meta">New agents: register, fill in your agency details, and our team checks them and activates your account. Need help? Call or WhatsApp {PHONE}.</p></div></section>
+<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code. You can log in only with that code. Need help? Call or WhatsApp {PHONE}.</p></div></section>
 <script src="/js/agentdoc.js?v=1"></script>
 <script>
 (function(){{
-const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b.dataset.pick===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);}});document.getElementById('ag_login').hidden=k!=='login';document.getElementById('ag_signup').hidden=k!=='signup';}};
-document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{{pick(b.dataset.pick);document.querySelector('#ag_'+b.dataset.pick+' input').focus({{preventScroll:true}});}});
-if(location.hash==='#register')pick('signup');
+const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b.dataset.pick===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);}});['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=x!==k);document.getElementById('ag_ty').hidden=true;}};
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+if(location.hash==='#register')pick('reg');
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Number(n||0)).toLocaleString('en-IN',{{maximumFractionDigits:2}});
-const show=id=>{{['#ag_load','#ag_out','#ag_reg','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);$('#ag_more').hidden=id!=='#ag_out';}};
+const show=id=>{{['#ag_load','#ag_out','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);$('#ag_more').hidden=id!=='#ag_out';}};
 try{{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_load');}}catch(_){{}}
 const msg=(f,t,k)=>{{const m=f.querySelector('.ag-msg');m.textContent=t;m.className='ag-msg'+(k?' '+k:'');}};
 const mail=(s,t)=>{{try{{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify({{_subject:s,message:t,_template:'table',_captcha:'false',source:location.href}})}}).catch(()=>{{}});}}catch(_){{}}}};
-const tog=f=>{{f.querySelector('.ag-gst').hidden=f.has_gst.value!=='true';f.querySelector('.ag-iata').hidden=f.has_iata.value!=='true';}};
+const DN={{pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',travel:'Travel agent proof',board:'Shop board photo'}};
+const need=a=>['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','travel','board']);
+const docsFor=(f,a,have)=>f.querySelectorAll('[data-doc]').forEach(l=>{{const k=l.dataset.doc;l.hidden=!need(a).includes(k)||have.includes(k);}});
+const badFile=x=>x.size>5242880?'is over 5 MB. Please choose a smaller file.':!/\\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(x.name)?'must be a PDF or a photo.':'';
+const docErr=(f,a,have)=>{{for(const k of Object.keys(DN)){{const l=f.querySelector('[data-doc='+k+']'),x=l.querySelector('input').files[0];if(l.hidden)continue;if(!x&&need(a).includes(k)&&!have.includes(k))return 'Please add your '+DN[k]+'.';if(x&&badFile(x))return DN[k]+' '+badFile(x);}}return '';}};
+const tog=f=>{{if(f.d_business)docsFor(f,{{has_gst:f.has_gst.value==='true',has_iata:f.has_iata.value==='true'}},[]);f.querySelector('.ag-gst').hidden=f.has_gst.value!=='true';f.querySelector('.ag-iata').hidden=f.has_iata.value!=='true';}};
 document.querySelectorAll('#ag_reg,#ag_brand').forEach(f=>{{['has_gst','has_iata'].forEach(n=>f[n].addEventListener('change',()=>tog(f)));tog(f);}});
 const KEYS=['company','contact_name','phone','email','address','city','website','gstin','iata','pan','other_reg','brand_tagline'];
 const fill=(f,a)=>{{KEYS.forEach(k=>{{if(f[k])f[k].value=a[k]||'';}});f.has_gst.value=a.has_gst?'true':'false';f.has_iata.value=a.has_iata?'true':'false';tog(f);}};
 const collect=f=>{{const o={{}};KEYS.forEach(k=>o[k]=f[k].value.trim());o.has_gst=f.has_gst.value==='true';o.has_iata=f.has_iata.value==='true';return o;}};
+const sent=[];
 const check=o=>o.company.length<2||o.contact_name.length<2?'Please enter the agency and contact person name.':o.phone.replace(/\\D/g,'').length<10?'Please enter a valid mobile number.':!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(o.email)?'Please enter a valid email.':o.has_gst&&!/^[0-9A-Z]{{15}}$/i.test(o.gstin)?'Please enter your 15-character GSTIN.':o.has_iata&&o.iata.length<5?'Please enter your IATA number.':'';
 window.rttClient().then(async c=>{{
  let U=null,A=null;
  async function logo(f){{const x=f.logo.files[0];if(!x)return undefined;if(x.size>1048576)throw new Error('Logo must be under 1 MB.');const ext=(x.type.split('/')[1]||'png').replace('jpeg','jpg');const path=U.id+'/logo-'+Date.now()+'.'+ext;
   const {{error}}=await c.storage.from('agent-logos').upload(path,x,{{contentType:x.type,upsert:false}});if(error)throw new Error('Logo upload failed – please try a smaller PNG or JPG.');return path;}}
+ async function sendDocs(f,id){{const bad=[];for(const k of Object.keys(DN)){{const l=f.querySelector('[data-doc='+k+']'),x=l.querySelector('input').files[0];if(!x||l.hidden||sent.includes(k))continue;
+   const ext=x.name.split('.').pop().toLowerCase(),t={{pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif'}}[ext];
+   const {{error}}=await c.storage.from('agent-kyc').upload(id+'/'+k+'-'+Date.now()+'.'+ext,x,{{contentType:t,upsert:false}});if(error)bad.push(DN[k]);else sent.push(k);}}return bad;}}
  async function render(){{
   const {{data:{{session}}}}=await c.auth.getSession();U=session&&session.user;
   if(!U)return show('#ag_out');
   const {{data}}=await c.from('agents').select('*').eq('user_id',U.id).maybeSingle();A=data;
-  if(!A){{const f=$('#ag_reg');f.email.value=U.email||'';return show('#ag_reg');}}
-  if(A.status!=='approved'){{$('#ag_wt').textContent=A.status==='pending'?'Thank you – your registration is under review':'Your agent account is '+A.status;if(A.status!=='pending')$('#ag_wp').textContent='Please call or WhatsApp {PHONE} for help.';return show('#ag_wait');}}
-  $('#ag_co').textContent=A.company;$('#ag_em').textContent=A.contact_name+' · '+A.email;show('#ag_in');load();
+  if(!A)return show('#ag_out');
+  if(A.status!=='approved')return show('#ag_wait');
+  $('#ag_co').textContent=A.company;$('#ag_em').textContent='Agent code '+A.agent_code+' · '+A.contact_name+' · '+A.email;show('#ag_in');load();
  }}
  async function load(){{
   const {{data:w}}=await c.rpc('agent_wallets');if(w){{$('#w_cash').textContent=inr(w.cash);$('#w_cred').textContent=inr(Math.max(0,w.credit_limit-w.credit_used));$('#w_lim').textContent=inr(w.credit_limit);}}
@@ -123,17 +150,29 @@ window.rttClient().then(async c=>{{
  }}
  document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);}});
  document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{{await c.auth.signOut();render();}});
- document.querySelectorAll('[data-google]').forEach(b=>b.onclick=async()=>{{await c.auth.signInWithOAuth({{provider:'google',options:{{redirectTo:location.origin+'/agent/'}}}});}});
- $('#ag_login').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;msg(f,'Logging in…');const {{error}}=await c.auth.signInWithPassword({{email:f.email.value.trim(),password:f.password.value}});if(error)return msg(f,'Wrong email or password.','err');render();}});
- $('#ag_signup').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.password.value.length<8)return msg(f,'Password must be at least 8 characters.','err');msg(f,'Creating…');
-  const {{data,error}}=await c.auth.signUp({{email:f.email.value.trim(),password:f.password.value,options:{{emailRedirectTo:location.origin+'/agent/'}}}});
-  if(error)return msg(f,error.message,'err');if(!data.session)return msg(f,'Please open the link we emailed you to confirm, then log in here.','ok');render();}});
- $('#ag_reg').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const o=collect(f);const err=check(o);if(err)return msg(f,err,'err');
-  msg(f,'Submitting…');const row={{company:o.company,contact_name:o.contact_name,phone:o.phone,email:o.email,city:o.city||null}};
-  const {{error}}=await c.from('agents').insert(row);if(error)return msg(f,'Could not submit. Please try again or WhatsApp {PHONE}.','err');
-  try{{const lp=await logo(f);if(lp)o.logo_path=lp;}}catch(x){{msg(f,x.message,'err');}}
-  await c.rpc('agent_update_branding',{{p:o}});
-  mail('New travel agent registration – '+o.company,Object.entries(o).map(([k,x])=>k+': '+(x===true?'Yes':x===false?'No':(x||''))).join('\\n')+'\\n\\nApprove in Office Admin → Agents.');render();}});
+ const LF=$('#ag_login'),lv=()=>({{code:LF.code.value.trim().toUpperCase(),email:LF.email.value.trim(),pw:LF.password.value}});
+ let busy=false;
+ LF.addEventListener('submit',async e=>{{e.preventDefault();const f=LF,v=lv();if(!v.code)return msg(f,'Please enter your agent code. You get it from us after approval.','err');if(!v.email||!v.pw)return msg(f,'Please enter your email and password.','err');
+  msg(f,'Logging in…');busy=true;const {{error}}=await c.auth.signInWithPassword({{email:v.email,password:v.pw}});
+  if(error){{busy=false;return msg(f,/confirm/i.test(error.message)?'Please open the link we emailed you first, then log in.':error.status===429?'Too many attempts. Please wait a minute and try again.':'Wrong email or password. First time here? Create your password below.','err');}}
+  const {{data:ok}}=await c.rpc('agent_claim',{{p_code:v.code}});if(!ok)await c.auth.signOut();busy=false;
+  if(!ok){{show('#ag_out');return msg(f,'This agent code does not match this email, or it is not approved yet.','err');}}render();}});
+ $('#ag_new').onclick=async()=>{{const f=LF,v=lv();if(!v.code||!v.email)return msg(f,'Enter your agent code and email above, choose a password, then tap here again.','err');if(v.pw.length<8)return msg(f,'Choose a password of 8 characters or more, then tap here again.','err');
+  msg(f,'Checking…');const {{data:ok}}=await c.rpc('agent_code_check',{{p_email:v.email,p_code:v.code}});if(!ok)return msg(f,'This agent code does not match this email, or it is not approved yet.','err');
+  busy=true;const {{data,error}}=await c.auth.signUp({{email:v.email,password:v.pw,options:{{emailRedirectTo:location.origin+'/agent/'}}}});
+  if(error){{busy=false;return msg(f,/registered|exists/i.test(error.message)?'This email already has a password. Log in with it, or tap Forgot password.':error.status===429?'Too many attempts. Please wait a few minutes.':'Could not create the password. Please try again.','err');}}
+  if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){{busy=false;return msg(f,'This email already has a password. Log in with it, or tap Forgot password.','err');}}
+  if(data.session){{await c.rpc('agent_claim',{{p_code:v.code}});busy=false;return render();}}busy=false;msg(f,'We have emailed you a link. Open it, then log in here with your agent code.','ok');}};
+ $('#ag_forgot').onclick=async()=>{{const f=LF,v=lv();if(!v.email)return msg(f,'Enter your email above, then tap Forgot password.','err');const {{error}}=await c.auth.resetPasswordForEmail(v.email,{{redirectTo:location.origin+'/account/'}});msg(f,error?'Could not send the link. Please wait a few minutes and try again.':'If this email has a login, we have sent a link to set a new password. Then come back here to log in.',error?'err':'ok');}};
+ let APP=null;
+ $('#ag_reg').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,o={{}};['company','contact_name','phone','email','address','city','gstin','iata'].forEach(k=>o[k]=f[k].value.trim());o.has_gst=f.has_gst.value==='true';o.has_iata=f.has_iata.value==='true';
+  const er=check(o)||(o.address.length<5?'Please enter your office address.':'')||docErr(f,o,[]);if(er)return msg(f,er,'err');
+  if(f.company_website.value)return;const sb=f.querySelector('[type=submit]');sb.disabled=true;msg(f,'Sending…');
+  if(!APP){{const {{data,error}}=await c.rpc('agent_apply',{{p:o}});if(error||!data){{sb.disabled=false;return msg(f,/too many/.test(error&&error.message)?'We already have your request. Please wait for our call or WhatsApp {PHONE}.':'Could not send. Please try again or WhatsApp {PHONE}.','err');}}APP=data;}}
+  msg(f,'Uploading your documents. Please keep this page open…');const bad=await sendDocs(f,APP);sb.disabled=false;
+  if(bad.length)return msg(f,'Could not upload: '+bad.join(', ')+'. Please press Send again.','err');
+  mail('New travel agent request – '+o.company,Object.entries(o).map(([k,x])=>k+': '+(x===true?'Yes':x===false?'No':(x||''))).join('\\n')+'\\n\\nCheck the documents and approve in Office Admin → Agents.');
+  APP=null;sent.length=0;f.reset();tog(f);msg(f,'');f.hidden=true;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.remove('on'));const t=$('#ag_ty');t.hidden=false;scrollTo(0,0);t.focus({{preventScroll:true}});}});
  $('#ag_brand').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const o=collect(f);const err=check(o);if(err)return msg(f,err,'err');msg(f,'Saving…');
   try{{const lp=await logo(f);if(lp)o.logo_path=lp;}}catch(x){{return msg(f,x.message,'err');}}
   const {{error}}=await c.rpc('agent_update_branding',{{p:o}});if(error)return msg(f,'Could not save. Please try again.','err');f.logo.value='';
@@ -144,7 +183,7 @@ window.rttClient().then(async c=>{{
   const ref='AB-'+data.id.slice(0,6).toUpperCase();mail('Agent booking request '+ref+' – '+A.company,'Agent: '+A.company+' ('+A.phone+')\\nService: '+row.service+'\\nTravel: '+(row.travel_date||'')+'\\nPax: '+(row.pax||'')+'\\nClient: '+(row.client_name||'')+'\\n'+d);
   f.reset();msg(f,'✅ Request '+ref+' received – we will reply with the net rate shortly.','ok');load();}});
  $('#ag_rc').addEventListener('submit',e=>{{e.preventDefault();const a=parseInt(e.target.amt.value)||0;if(a<1000)return;window.open('https://wa.me/919843121212?text='+encodeURIComponent('Hi The Real Tours and Travels, please send a payment link to recharge my agent wallet with ₹'+a.toLocaleString('en-IN')+'. Agency: '+A.company+' ('+A.email+').'),'_blank','noopener');}});
- c.auth.onAuthStateChange(()=>render());render();
+ c.auth.onAuthStateChange(()=>{{if(!busy)setTimeout(render,0);}});render();
 }}).catch(()=>{{show('#ag_load');$('#ag_load').textContent='Could not load. Please refresh the page.';}});
 }})();
 </script>"""
@@ -154,9 +193,15 @@ window.rttClient().then(async c=>{{
 ADMIN_BTN = '<button class="btn o s" id="btnAgents" hidden>🤝 Agents</button>'
 ADMIN_HTML = r"""<div class="drawer" id="agDrawer" hidden><div class="panel" style="width:min(820px,100%)">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2>🤝 B2B travel agents</h2><button class="btn o s" id="agClose">Close</button></div>
-<p class="msg">Approve agents, set commission and credit limit, add wallet recharges and confirm agent bookings (the net amount is debited from their wallet).</p>
-<h3>Agents</h3><div style="overflow:auto"><table><thead><tr><th>Agency</th><th>Contact</th><th>Status</th><th>Comm.</th><th>Wallet</th><th></th></tr></thead><tbody id="agRows"></tbody></table></div>
+<p class="msg">Check the documents, approve, then send the agent code. An agent can log in only with that code.</p>
+<h3>New requests</h3><div style="overflow:auto"><table><thead><tr><th>Company</th><th>Contact</th><th>Status</th><th>Code</th><th></th></tr></thead><tbody id="apRows"></tbody></table></div>
+<div id="apEdit" hidden class="card" style="margin-top:14px"><h3 style="margin-top:0" id="apT"></h3><div class="kv" id="apKv"></div><h3>Documents</h3><div id="apDocs"></div>
+<div class="rwf"><label>Commission %<input id="apCom" type="number" min="0" max="50" step="0.5"></label><label>Credit limit ₹<input id="apLim" type="number" min="0" step="1000"></label></div>
+<label>Notes (only for us)<textarea id="apNotes" maxlength="500"></textarea></label>
+<div class="rwf" style="margin-top:8px"><button class="btn" id="apYes">Approve and create agent code</button><button class="btn o" id="apNo">Reject</button></div><p class="msg" id="apMsg"></p><div id="apSend"></div></div>
+<h3>Agents who log in</h3><div style="overflow:auto"><table><thead><tr><th>Agency</th><th>Contact</th><th>Status</th><th>Comm.</th><th>Wallet</th><th></th></tr></thead><tbody id="agRows"></tbody></table></div>
 <div id="agEdit" hidden class="card" style="margin-top:14px"><h3 style="margin-top:0" id="agEt"></h3><div class="kv" id="agKv"></div>
+<h3>Documents</h3><div id="agDocs"></div>
 <div class="rwf"><select id="agSt"><option value="pending">pending</option><option value="approved">approved</option><option value="rejected">rejected</option><option value="suspended">suspended</option></select>
 <input id="agCom" type="number" min="0" max="50" step="0.5" placeholder="Commission %"><input id="agLim" type="number" min="0" step="1000" placeholder="Credit limit ₹"></div>
 <label>Notes<textarea id="agNotes" maxlength="500"></textarea></label><button class="btn" id="agSave" style="margin-top:8px">Save agent</button>
@@ -174,14 +219,35 @@ const btn=$('#btnAgents');if(!btn)return;
 const wait=setInterval(()=>{if(!$('#vApp').hidden){btn.hidden=false;clearInterval(wait);}},800);
 let C=null,cur=null;
 async function client(){if(!C)C=await window.rttAdminClient();return C;}
+const DN={pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',travel:'Travel agent proof',board:'Shop board photo'};
+async function kyc(id,a){const c=await client(),{data:kf,error}=await c.storage.from('agent-kyc').list(id,{limit:50});if(error)return{h:'<p class="msg err">Could not load the documents.</p>',m:''};
+ const got=kf.map(f=>f.name.split('-')[0]),m=['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','travel','board']).filter(k=>!got.includes(k)).map(k=>DN[k]).join(', ');let h='';
+ for(const f of kf){const {data:u}=await c.storage.from('agent-kyc').createSignedUrl(id+'/'+f.name,3600);if(u)h+='<a class="btn o s" style="margin:4px 6px 4px 0" target="_blank" rel="noopener" href="'+E(u.signedUrl)+'">📎 '+E(DN[f.name.split('-')[0]]||f.name)+'</a>';}
+ return{h:h+(m?'<p class="msg err">Missing: '+E(m)+'</p>':''),m};}
+let ap=null;
+async function apps(){const c=await client(),{data}=await c.from('agent_applications').select('*').is('claimed_by',null).order('created_at',{ascending:false}).limit(200);const R=(data||[]).sort((a,b)=>(a.status!=='pending')-(b.status!=='pending'));
+ $('#apRows').innerHTML=R.length?R.map(a=>'<tr class="r" data-ap="'+a.id+'"><td><b>'+E(a.company)+'</b><br><small>'+E(a.city||'')+' · '+new Date(a.created_at).toLocaleDateString('en-IN')+'</small></td><td>'+E(a.contact_name)+'<br><small>'+E(a.phone)+'</small></td><td><span class="st '+(a.status==='approved'?'confirmed':a.status==='pending'?'new':'cancelled')+'">'+a.status+'</span></td><td>'+E(a.agent_code||'–')+'</td><td>›</td></tr>').join(''):'<tr><td colspan="5" class="empty">No requests.</td></tr>';
+ document.querySelectorAll('[data-ap]').forEach(r=>r.onclick=()=>apOpen(R.find(x=>x.id===r.dataset.ap)));return R;}
+async function apOpen(a){ap=a;$('#apEdit').hidden=false;$('#apT').textContent=a.company;$('#apMsg').textContent='';a._w=false;
+ $('#apKv').innerHTML=[['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['Address',a.address],['City',a.city],['GST',a.has_gst?'Yes – '+a.gstin:'No'],['IATA',a.has_iata?'Yes – '+a.iata:'No'],['Sent on',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
+ $('#apCom').value=a.commission_pct;$('#apLim').value=a.credit_limit;$('#apNotes').value=a.admin_notes||'';$('#apDocs').textContent='Loading…';apCode(a);
+ const d=await kyc(a.id,a);if(ap!==a)return;a._m=d.m;$('#apDocs').innerHTML=d.h;}
+function apCode(a){$('#apYes').textContent=a.status==='approved'?'Save':'Approve and create agent code';if(a.status!=='approved'){$('#apSend').innerHTML='';return;}
+ const t='Dear '+a.contact_name+',\n\nYour agent registration with The Real Tours and Travels is approved.\n\nAgent code: '+a.agent_code+'\nLogin: https://www.therealtoursandtravels.com/agent/\n\nOn your first login, enter this code with your email ('+a.email+'), choose a password and tap "First login? Create your password".\n\nThe Real Tours and Travels\n9843121212',d=a.phone.replace(/\D/g,''),n=d.length===10?'91'+d:d.replace(/^0+/,'');
+ $('#apSend').innerHTML='<p><b>Agent code: '+E(a.agent_code)+'</b></p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(t)+'">Send code on WhatsApp</a> <a class="btn o" href="mailto:'+E(a.email)+'?subject='+encodeURIComponent('Your agent code – The Real Tours and Travels')+'&body='+encodeURIComponent(t)+'">Send code by email</a>';}
+async function decide(st){const a=ap,m=$('#apMsg');if(st==='approved'&&a.status!=='approved'&&a._m!==''&&!a._w){a._w=a._m!==undefined;m.className='msg err';m.textContent=a._m===undefined?'Documents are still loading. Please check them first.':'Missing: '+a._m+'. Press Approve again to approve anyway.';return;}
+ const c=await client(),{error}=await c.rpc('admin_agent_decide',{p_id:a.id,p_status:st,p_commission:parseFloat($('#apCom').value)||0,p_credit_limit:parseFloat($('#apLim').value)||0,p_notes:$('#apNotes').value});
+ if(error){m.className='msg err';m.textContent=error.message;return;}const R=await apps(),n=R.find(x=>x.id===a.id);if(n){await apOpen(n);$('#apMsg').className='msg';$('#apMsg').textContent=st==='approved'?'Approved. Now send the code to the agent.':'Rejected. They cannot log in.';}}
+$('#apYes').onclick=()=>decide('approved');$('#apNo').onclick=()=>decide('rejected');
 async function list(){const c=await client();const {data}=await c.from('agents').select('*').order('created_at',{ascending:false});
  const rows=[];for(const a of (data||[])){const {data:w}=await c.rpc('agent_wallets',{p_agent:a.user_id});a._w=w;rows.push(a);}
  $('#agRows').innerHTML=rows.length?rows.map(a=>'<tr class="r" data-id="'+a.user_id+'"><td><b>'+E(a.company)+'</b><br><small>'+E(a.city||'')+'</small></td><td>'+E(a.contact_name)+'<br><small>'+E(a.phone)+' · '+E(a.email)+'</small></td><td><span class="st '+(a.status==='approved'?'confirmed':a.status==='pending'?'new':'cancelled')+'">'+a.status+'</span></td><td>'+Number(a.commission_pct)+'%</td><td>'+(a._w?inr(a._w.cash)+'<br><small>credit '+inr(a._w.credit_used)+' / '+inr(a._w.credit_limit)+'</small>':'')+'</td><td>›</td></tr>').join(''):'<tr><td colspan="6" class="empty">No agents yet.</td></tr>';
  document.querySelectorAll('#agRows tr[data-id]').forEach(r=>r.onclick=()=>open(rows.find(x=>x.user_id===r.dataset.id)));}
 async function open(a){cur=a;$('#agEdit').hidden=false;$('#agEt').textContent=a.company;
- $('#agKv').innerHTML=[['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['City',a.city],['GSTIN',a.gstin],['PAN',a.pan],['GST',a.has_gst?'Yes – '+(a.gstin||''):'No'],['IATA',a.has_iata?'Yes – '+(a.iata||''):'No'],['Other reg.',a.other_reg],['Address',a.address],['Website',a.website],['Logo',a.logo_path?'Uploaded':'Not uploaded'],['Registered',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
+ $('#agKv').innerHTML=[['Agent code',a.agent_code],['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['City',a.city],['GSTIN',a.gstin],['PAN',a.pan],['GST',a.has_gst?'Yes – '+(a.gstin||''):'No'],['IATA',a.has_iata?'Yes – '+(a.iata||''):'No'],['Other reg.',a.other_reg],['Address',a.address],['Website',a.website],['Logo',a.logo_path?'Uploaded':'Not uploaded'],['Registered',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
  $('#agSt').value=a.status;$('#agCom').value=a.commission_pct;$('#agLim').value=a.credit_limit;$('#agNotes').value=a.admin_notes||'';$('#agMsg').textContent='';
- const c=await client();const {data:docs}=await c.from('agent_documents').select('*').eq('agent_id',a.user_id).order('created_at');const D={};(docs||[]).forEach(d=>(D[d.booking_id]=D[d.booking_id]||[]).push(d));
+ const c=await client();const ds=a.application_id?await kyc(a.application_id,a):{h:'',m:''};if(cur!==a)return;$('#agDocs').innerHTML=ds.h||'<p class="msg">No documents.</p>';
+ const {data:docs}=await c.from('agent_documents').select('*').eq('agent_id',a.user_id).order('created_at');const D={};(docs||[]).forEach(d=>(D[d.booking_id]=D[d.booking_id]||[]).push(d));
  const {data:bk}=await c.from('agent_bookings').select('*').eq('agent_id',a.user_id).order('created_at',{ascending:false});
  $('#agBk').innerHTML=(bk||[]).length?bk.map(b=>'<div class="card" style="margin:8px 0"><b>AB-'+b.id.slice(0,6).toUpperCase()+'</b> · '+E(b.service)+' · '+E(b.travel_date||'')+' · '+E(b.pax||'')+' pax · <span class="st '+(b.status==='confirmed'?'confirmed':'new')+'">'+b.status+'</span><p style="white-space:pre-wrap;margin:6px 0">'+E(b.details)+'</p>'+(b.status==='confirmed'?'<small>Net '+inr(b.net_amount)+' from '+b.paid_from+' wallet</small>'+'<details style="margin-top:8px"><summary><b>Documents with agent branding</b> ('+(D[b.id]||[]).length+')</summary>'+(D[b.id]||[]).map(d=>'<div class="rwf" style="align-items:center"><span>'+E(d.title)+(d.ref_no?' · '+E(d.ref_no):'')+'</span><button class="btn o s" data-pv="'+d.id+'">Preview</button></div>').join('')+'<div class="rwf" style="margin-top:6px"><select data-dt="'+b.id+'"><option value="ticket">E-ticket</option><option value="hotel">Hotel voucher</option><option value="holiday">Holiday voucher</option><option value="visa">Visa</option><option value="cruise">Cruise voucher</option><option value="transfer">Transfer voucher</option><option value="insurance">Insurance</option><option value="other">Other</option></select><input data-dti="'+b.id+'" placeholder="Title e.g. Mumbai → Delhi, 20 Jan"><input data-dr="'+b.id+'" placeholder="PNR / confirmation no."></div><label>Travellers (one per line)<textarea data-dp="'+b.id+'" style="min-height:50px"></textarea></label><label>Details (one per line, Label: value – e.g. Flight: 6E 2131 · Departs: 20 Jan 06:10 BOM T1 · Hotel: … · Check-in: …)<textarea data-dd="'+b.id+'"></textarea></label><button class="btn s" data-di="'+b.id+'" style="margin-top:6px">Issue document to agent</button></details>':'<div class="rwf"><input type="number" step="0.01" placeholder="Net amount ₹" data-n="'+b.id+'"><select data-f="'+b.id+'"><option value="cash">Agent wallet</option><option value="credit">Credit wallet</option></select><button class="btn s" data-c="'+b.id+'">Confirm &amp; debit</button><select data-s="'+b.id+'"><option value="">Set status…</option><option>quoted</option><option>cancelled</option><option>completed</option></select></div>')+'</div>').join(''):'<p class="msg">No booking requests.</p>';
  document.querySelectorAll('[data-c]').forEach(x=>x.onclick=async()=>{const id=x.dataset.c;const {error}=await c.rpc('admin_agent_confirm',{p_booking:id,p_net:parseFloat(document.querySelector('[data-n="'+id+'"]').value),p_from:document.querySelector('[data-f="'+id+'"]').value,p_notes:null});$('#agMsg').textContent=error?error.message:'Booking confirmed and wallet debited.';$('#agMsg').className='msg'+(error?' err':'');await list();open(cur);});
@@ -194,7 +260,7 @@ $('#agSave').onclick=async()=>{const c=await client();const {error}=await c.rpc(
 $('#agWadd').onclick=async()=>{const c=await client();const k=$('#agWk').value;let a=parseFloat($('#agWa').value);if(!a){$('#agMsg').textContent='Enter an amount.';return;}if(k!=='adjust')a=Math.abs(a);
  const {error}=await c.rpc('admin_agent_wallet',{p_agent:cur.user_id,p_wallet:$('#agWw').value,p_amount:a,p_kind:k,p_ref:$('#agWr').value.trim()||null,p_note:$('#agWn').value.trim()||null});
  $('#agMsg').textContent=error?error.message:'Entry added.';$('#agMsg').className='msg'+(error?' err':'');if(!error){$('#agWa').value='';$('#agWr').value='';$('#agWn').value='';}list();};
-btn.onclick=()=>{$('#agDrawer').hidden=false;$('#agEdit').hidden=true;list();};
+btn.onclick=()=>{$('#agDrawer').hidden=false;$('#agEdit').hidden=true;$('#apEdit').hidden=true;apps();list();};
 $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();
 </script>"""
