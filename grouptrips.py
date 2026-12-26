@@ -42,7 +42,7 @@ GT_CSS = """
 
 def group_trips_page(PHONE, PHONE_RAW, EMAIL, WA, cta_band):
     return f"""
-<section class="hero home-hero photo-hero" style="--hero:url(../img/h-group.jpg)"><div class="wrap"><div>
+<section class="hero home-hero photo-hero" style="--hero:url(../img/h-friends.jpg)"><div class="wrap"><div>
 <div class="crumbs"><a href="../">Home</a> › Host a Group Trip</div>
 <span class="kicker">✨ New · Host a Group Trip</span>
 <h1>Trip pe jaana hai, par group nahi mil raha? Make your own.</h1>

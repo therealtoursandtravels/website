@@ -1,0 +1,131 @@
+{
+ "rule": "Add a photo only after checking its own page: free licence, right place, no other brand.",
+ "photos": {
+  "h-manali": {
+   "page": "https://unsplash.com/photos/suhH6C9U7rs",
+   "by": "Aditya Chache",
+   "shows": "Solang Valley, Manali",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-tea": {
+   "page": "https://unsplash.com/photos/vbTM-A1Q5j4",
+   "by": "Rohit Dey",
+   "shows": "Munnar, Kerala",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-santorini": {
+   "page": "https://unsplash.com/photos/6N2mSJsKTtA",
+   "by": "James Ting",
+   "shows": "Oia, Greece",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-currency": {
+   "page": "https://unsplash.com/photos/SAYzxuS1O3M",
+   "by": "Jason Leung",
+   "shows": "Banknotes",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-drive": {
+   "page": "https://unsplash.com/photos/Bw_GF24BGyU",
+   "by": "Rama Krushna Behera",
+   "shows": "Paro, Bhutan",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-kashi": {
+   "page": "https://unsplash.com/photos/BaveYdwO6CQ",
+   "by": "Chinta Pavan Kumar",
+   "shows": "Ganga River, Uttar Pradesh",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-ranakpur": {
+   "page": "https://unsplash.com/photos/VSsoSC6a1Gw",
+   "by": "Alexander Schimmeck",
+   "shows": "Ranakpur Jain temple, Rajasthan",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-wing": {
+   "page": "https://unsplash.com/photos/84qOq203MS0",
+   "by": "Nicolas J Leclercq",
+   "shows": "Aircraft wing",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-window": {
+   "page": "https://unsplash.com/photos/p9vr45T2scg",
+   "by": "Blake Guidry",
+   "shows": "Aircraft window",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-mapplan": {
+   "page": "https://unsplash.com/photos/ZWD3Dx6aUJg",
+   "by": "Glenn Carstens-Peters",
+   "shows": "Trip planning on a map",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-luggage": {
+   "page": "https://unsplash.com/photos/TQ1lLBpy6X4",
+   "by": "Fujiphilm",
+   "shows": "Suitcase at an airport",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-sealink": {
+   "page": "https://unsplash.com/photos/Ixe28uslG2M",
+   "by": "Shamoil",
+   "shows": "Bandra-Worli Sea Link, Mumbai",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-hampi": {
+   "page": "https://unsplash.com/photos/nju45g_-XUc",
+   "by": "Abhishek Ravi",
+   "shows": "Hampi, Karnataka",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-friends": {
+   "page": "https://unsplash.com/photos/ngN4CTsIBjE",
+   "by": "Vitaly Gariev",
+   "shows": "Friends at sunset",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-singapore": {
+   "page": "https://unsplash.com/photos/7ryPpZK1qV8",
+   "by": "",
+   "shows": "Marina Bay, Singapore",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-srilanka": {
+   "page": "https://unsplash.com/photos/-E7dpukTajA",
+   "by": "llxvisuals",
+   "shows": "Nine Arch Bridge, Sri Lanka",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-thailand": {
+   "page": "https://unsplash.com/photos/j0a0i-LN3ws",
+   "by": "Yannick Apollon",
+   "shows": "Pileh Lagoon, Krabi, Thailand",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  },
+  "h-stamps": {
+   "page": "https://unsplash.com/photos/htQznS-Rx7w",
+   "by": "",
+   "shows": "Passport with entry stamps",
+   "licence": "Unsplash License (free for commercial use)",
+   "checked": "2026-12-26"
+  }
+ }
+}

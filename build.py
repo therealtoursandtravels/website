@@ -433,8 +433,13 @@ SVC_PHOTO = {"domestic-holiday-packages":"kashmir","international-holiday-packag
  "school-college-educational-tours":"heritage","police-clearance-certificate-pcc-document-services":"pcc","jain-yatra-tours-with-maharaj":"jain",
  "wildlife-safari-tours":"safari","women-only-group-tours":"women","adventure-trekking-tours":"trek"}
 PAGE_PHOTO = {f"/{k}/": v for k, v in SVC_PHOTO.items()}
-PAGE_PHOTO.update({"/beat-my-quote/":"airport","/forex/":"dubai","/car-rental/":"airport","/holiday-packages/":"kashmir","/visa/":"passport","/passport/":"planning","/insurance/":"airport","/flights-hotels/":"maldives","/customize-your-package/":"swiss",
- "/contact/":"mumbai","/about/":"mumbai","/blog/":"heritage"})
+PAGE_PHOTO.update({"/beat-my-quote/":"window","/forex/":"currency","/car-rental/":"drive","/holiday-packages/":"vietnam","/visa/":"passport","/passport/":"planning","/insurance/":"luggage","/flights-hotels/":"wing","/customize-your-package/":"mapplan",
+ "/contact/":"sealink","/about/":"mumbai","/blog/":"hampi","/domestic-holiday-packages/":"tea","/international-holiday-packages/":"santorini","/yatra-tours/":"kashi","/jain-yatra-tours-with-maharaj/":"ranakpur","/passport-visa-services/":"stamps"})
+# one photo = one page: stop the build if two pages open with the same banner
+import quote as _q
+_all = list(PAGE_PHOTO.values()) + [v[0] for v in _q.PHOTO.values()] + ["friends"]
+_dup = sorted({x for x in _all if _all.count(x) > 1})
+assert not _dup, f"same banner photo on two pages: {_dup}"
 
 def seo_title(t, limit=65):
     """Keep titles short enough for Google results: drop secondary parts before cutting."""

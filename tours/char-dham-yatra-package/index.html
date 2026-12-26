@@ -95,7 +95,7 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 </header><script>window.TRTT_FESTIVE&&TRTT_FESTIVE.strip()</script>
 <main>
 <section class="thero"><img src="../../img/h-yatra.webp" srcset="../../img/h-yatra-m.webp 900w, ../../img/h-yatra.webp 1600w" sizes="(max-width:900px) 300px, 100vw" alt="Kedarnath temple, Uttarakhand" width="1600" height="1000" fetchpriority="high"><div class="wrap"><div class="crumbs"><a href="../../">Home</a> › <a href="../../holiday-packages/">Holiday Packages</a> › Char Dham Yatra</div>
-<h1>Char Dham Yatra Package</h1><p>9 Nights / 10 Days, planned around your dates and your food.</p></div></section>
+<h1>Char Dham Yatra Package</h1><p>9 Nights / 10 Days. Four dhams, planned with care for elders.</p></div></section>
 <section class="tsec"><div class="wrap tgrid tq-on">
 <div class="tmain">
 <p class="tintro">The Char Dham Yatra covers Yamunotri, Gangotri, Kedarnath and Badrinath in Uttarakhand. We handle registration, hotels near the temples, helicopter or pony bookings where needed and a pace that suits senior citizens.</p>
@@ -110,9 +110,10 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 <h2>Best time to visit Char Dham Yatra</h2><p>May–June and September–October (temples open late April/May to Diwali).</p>
 <h2>Char Dham Yatra – frequently asked questions</h2><div class="faq tfaq"><details><summary>Is registration compulsory for Char Dham?</summary><p>Yes – every pilgrim must register with the Uttarakhand government; we help you do it.</p></details><details><summary>Can senior citizens do the Char Dham Yatra?</summary><p>Yes – with ponies, palkis or helicopters for Yamunotri and Kedarnath, and a slower itinerary.</p></details><details><summary>Do you do Do Dham (Kedarnath–Badrinath) only?</summary><p>Yes – a 5–6 night Do Dham yatra is very popular.</p></details></div>
 </div>
-<aside class="tside"><form class="sform tq" id="tqForm" data-place="Char Dham Yatra" novalidate><h2>Get your Char Dham Yatra price</h2><p class="meta">Three details. We reply with an itinerary and a price.</p>
+<aside class="tside"><form class="sform tq" id="tqForm" data-place="Char Dham Yatra" novalidate><h2>Get your Char Dham Yatra price</h2><p class="meta">A few details. We reply with an itinerary and a price.</p>
 <label>When do you want to travel?<input name="d1" type="date" required></label>
 <label>Travellers<input name="trav" type="number" min="1" max="500" value="2" inputmode="numeric" required></label>
+<label>How do you want to do the yatra?<select name="pref" data-q="How do you want to do the yatra?"><option value="">Choose (optional)</option><option>By road</option><option>By helicopter</option><option>One or two dhams only</option><option>Please suggest</option></select></label>
 <label>Mobile or email<input name="contact" required maxlength="160" placeholder="Where should we send it?" autocomplete="tel"></label>
 <label>Your name (optional)<input name="name" maxlength="120" autocomplete="name"></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
@@ -131,12 +132,12 @@ f.addEventListener('submit',async function(e){e.preventDefault();m.className='vm
  var c=f.contact.value.trim(),isEmail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c),dg=c.replace(/[^0-9]/g,''),isPhone=!isEmail&&(c[0]==='+'?dg.length>=8&&dg.length<=15:dg.length>=10&&dg.length<=13),trav=parseInt(f.trav.value)||0,er='',at;
  if(!f.d1.value||f.d1.value<today){er='Please choose your travel date. A rough date is fine.';at=f.d1;}else if(trav<1||trav>500){er='Please enter the number of travellers.';at=f.trav;}else if(!isEmail&&!isPhone){er='Please enter a valid mobile number or email so we can reply.';at=f.contact;}
  if(er){m.textContent=er;m.classList.add('err');at.focus();return;}
- var id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(h){var r=Math.random()*16|0;return (h==='x'?r:(r&3|8)).toString(16);}),ref='TQ-'+id.slice(0,6).toUpperCase(),d=new Date(f.d1.value+'T00:00'),when=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),name=f.name.value.trim();
- var row={id:id,service:(place+' tour').slice(0,60),destination:place,travel_month:d.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),travellers:trav,full_name:name||null,phone:isPhone?dg.slice(0,20):null,email:isEmail?c:null,notes:'Travel date: '+when+' | From page: '+location.pathname};
+ var id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(h){var r=Math.random()*16|0;return (h==='x'?r:(r&3|8)).toString(16);}),ref='TQ-'+id.slice(0,6).toUpperCase(),d=new Date(f.d1.value+'T00:00'),when=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),name=f.name.value.trim(),pf=f.pref.value?f.pref.dataset.q+' '+f.pref.value:'';
+ var row={id:id,service:(place+' tour').slice(0,60),destination:place,travel_month:d.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),travellers:trav,full_name:name||null,phone:isPhone?dg.slice(0,20):null,email:isEmail?c:null,notes:'Travel date: '+when+(pf?' | '+pf:'')+' | From page: '+location.pathname};
  var b=f.querySelector('button[type=submit]'),old=b.textContent;b.disabled=true;m.textContent='Sending your request…';
  try{var r=await fetch('https://byvytpxqqgjschknqpms.supabase.co/rest/v1/service_enquiries',{method:'POST',headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA',Authorization:'Bearer '+(window.RTT_TOKEN||'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5dnl0cHhxcWdqc2Noa25xcG1zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MzM0NDMsImV4cCI6MjExMDUwOTQ0M30.AyJHMAk3jHQM7GahMLLxxWYT0-mr5SUnzrhAm0J2ZGA'),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw 0;}
  catch(_){b.disabled=false;m.textContent='Sorry, that did not go through. Please try again, or WhatsApp us on 98431 21212.';m.classList.add('err');return;}
- var L=[place+' tour price request ('+ref+')','Travel date: '+when,'Travellers: '+trav,name?'Name: '+name:'','Contact: '+c].filter(Boolean);
+ var L=[place+' tour price request ('+ref+')','Travel date: '+when,'Travellers: '+trav,pf,name?'Name: '+name:'','Contact: '+c].filter(Boolean);
  try{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:place+' tour enquiry '+ref+' – '+(name||c),message:L.join('\n'),_replyto:isEmail?c:'',_template:'table',_captcha:'false',source:location.href})}).catch(function(){});}catch(_){}
  m.innerHTML='<b>We have your request. Your reference is '+ref+'.</b> We will reply with an itinerary and a price. <a target="_blank" rel="noopener">Add more details on WhatsApp</a>';m.querySelector('a').href='https://wa.me/919843121212?text='+encodeURIComponent(L.join('\n'));m.classList.add('ok');b.textContent='Sent';
  f.addEventListener('input',function(){b.disabled=false;b.textContent=old;},{once:true});
