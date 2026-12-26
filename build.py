@@ -12,6 +12,7 @@ from tools import gst_tool_page, TOOL_CSS
 import pwa
 import apphome
 import season
+import beat
 import festive
 from insurance import insurance_page
 import account
@@ -431,7 +432,7 @@ SVC_PHOTO = {"domestic-holiday-packages":"kashmir","international-holiday-packag
  "school-college-educational-tours":"heritage","police-clearance-certificate-pcc-document-services":"pcc","jain-yatra-tours-with-maharaj":"jain",
  "wildlife-safari-tours":"safari","women-only-group-tours":"women","adventure-trekking-tours":"trek"}
 PAGE_PHOTO = {f"/{k}/": v for k, v in SVC_PHOTO.items()}
-PAGE_PHOTO.update({"/forex/":"dubai","/car-rental/":"airport","/holiday-packages/":"kashmir","/visa/":"passport","/passport/":"planning","/insurance/":"airport","/flights-hotels/":"maldives","/customize-your-package/":"swiss",
+PAGE_PHOTO.update({"/beat-my-quote/":"airport","/forex/":"dubai","/car-rental/":"airport","/holiday-packages/":"kashmir","/visa/":"passport","/passport/":"planning","/insurance/":"airport","/flights-hotels/":"maldives","/customize-your-package/":"swiss",
  "/contact/":"mumbai","/about/":"mumbai","/blog/":"heritage"})
 
 def seo_title(t, limit=65):
@@ -462,7 +463,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
         _root = "../" * path.strip("/").count("/") + "../"
         body = re.sub(r'<section class="hero"(?: style="[^"]*")?>', f'<section class="hero home-hero photo-hero" style="--hero:url({_root}img/h-{_ph}.jpg)">', body, count=1)
         hero_img = f"h-{_ph}.jpg"
-    if path in ("/visa/", "/passport/", "/insurance/", "/customize-your-package/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/") or path.startswith("/tours/") or (path.startswith("/visa/") and path != "/visa/"):
+    if path in ("/visa/", "/passport/", "/insurance/", "/customize-your-package/", "/holiday-packages/", "/offers/", "/beat-my-quote/", "/forex/", "/car-rental/") or path.startswith("/tours/") or (path.startswith("/visa/") and path != "/visa/"):
         body = re.sub(r'(<section class="hero[^"]*"[^>]*>\s*<div class="wrap)(")', r'\1 fhwrap cpt\2', body, count=1)
     _nt = {"/passport/": notes.PASSPORT, "/forex/": notes.GOVT}.get(path)
     if _nt:
@@ -579,7 +580,7 @@ HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!impor
 def build():
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + offer_goa.CSS
+    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + beat.CSS + offer_goa.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
@@ -605,7 +606,7 @@ def build():
 <section class="hero home-hero" data-rs>{szn_bg}<div class="wrap homecpt"><div>
 <h1 class="rs-h1">Your Travel Agency for All Your Travel Needs – Across India &amp; Abroad</h1>
 {szn_slides}</div></div></section>{festive.call('hero')}{season.JS}
-<section class="fsec"><div class="wrap">{flight_widget("")}
+<section class="fsec"><div class="wrap">{flight_widget("").replace('<div class="grp">', season.deals("") + '<div class="grp">', 1)}
 <div class="htrust"><div><b>Since 1981</b><span>45+ years of trusted travel</span></div><div><b>{RJ["rating"]} ★ Google</b><span>rated by our travellers</span></div><div><b>24 x 7</b><span>support on call &amp; WhatsApp</span></div><div><b>Secure payments</b><span>UPI, cards &amp; net banking</span></div></div>
 <div class="hroutes"><span>Popular flights:</span><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Delhi (DEL)">Mumbai → Delhi</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Goa (GOI)">Mumbai → Goa</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bengaluru (BLR)">Mumbai → Bengaluru</button><button type="button" class="hroute" data-f="Delhi (DEL)" data-t="Mumbai (BOM)">Delhi → Mumbai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Dubai (DXB)">Mumbai → Dubai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bangkok (BKK)">Mumbai → Bangkok</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Singapore (SIN)">Mumbai → Singapore</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="London (LHR)">Mumbai → London</button></div>
 <script>document.querySelectorAll('.hroute').forEach(b=>b.addEventListener('click',()=>{{const t=document.querySelector('.ftab[data-k=flight]');if(t)t.click();const f=document.querySelector('form[data-kind=flight]');if(!f)return;[['from',b.dataset.f],['to',b.dataset.t]].forEach(([n,v])=>{{const i=f.querySelector('input[name='+n+']');if(i){{i.value=v;i.dispatchEvent(new Event('input',{{bubbles:true}}));i.dispatchEvent(new Event('change',{{bubbles:true}}));i.blur();}}}});document.querySelectorAll('.fac').forEach(d=>d.remove());const d=f.querySelector('input[name=depart]');document.getElementById('flight-search').scrollIntoView({{behavior:'smooth',block:'start'}});setTimeout(()=>{{if(d){{try{{d.showPicker()}}catch(_){{}}}}}},500);}}));</script></div></section>
@@ -765,7 +766,7 @@ def build():
         write(f"/blog/{a['slug']}/", page(f"/blog/{a['slug']}/", a["title"] + " | The Real Tours and Travels", a["desc"], body, [art_ld, faq_ld, crumbs], a["img"]))
     # Flights & hotels enquiry page
     fh = f"""<section class="hero"><div class="wrap fhwrap"><div><div class="crumbs"><a href="../">Home</a> › Flights, Hotels &amp; Cruise</div><h1>Flight Tickets, Hotels &amp; Cruise Bookings</h1><p>Search below and request a quote – our team replies with the best options on WhatsApp or email.</p></div></div></section>
-<section class="fsec"><div class="wrap">{flight_widget("../")}</div></section>
+<section class="fsec"><div class="wrap">{flight_widget("../").replace('<div class="grp">', beat.band("../") + '<div class="grp">', 1)}</div></section>
 <section><div class="wrap two"><div><h2>Why book with The Real Tours and Travels</h2><ul class="ticks"><li>We compare fares across airlines and hotels for you</li><li>Group bookings, family seats together and special meals arranged</li><li>Changes, cancellations and web check-in help – one call away</li><li>Visas and travel insurance in the same place</li></ul></div>
 <div><h2>How it works</h2><ul class="ticks"><li>1. Enter your trip details and tap <b>Get Quote</b></li><li>2. We reply with the best options on WhatsApp / email</li><li>3. Confirm and pay – your tickets and vouchers are issued by our team</li></ul></div></div></section>{cta_band()}"""
     write("/flights-hotels/", page("/flights-hotels/", "Flight Tickets, Hotel & Cruise Booking | The Real Tours and Travels", "Book domestic and international flight tickets and hotels with The Real Tours and Travels. Search and request a quote – we reply with the best fares on WhatsApp.", fh, None, "flight.jpg"))
@@ -782,6 +783,8 @@ def build():
         u = f"/visa/{slug}/"; VISA_URLS.append((u, nm, fl))
         what = "Arrival Card" if card else "Visa"
         write(u, page(u, f"{nm} {what} for Indians – Documents, Price & How to Apply", f"{nm} {what.lower()} for Indian passport holders: documents required, when to apply, processing time and price. Upload documents and pay online with The Real Tours and Travels.", vb, vld, "h-passport.jpg"))
+    beat_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":x}} for q, x in beat.FAQS]}
+    write("/beat-my-quote/", page("/beat-my-quote/", "Beat My Quote – Flights, Hotels & Holidays | The Real Tours and Travels", "Found a lower price for a flight, hotel, cruise or holiday? Send it to The Real Tours and Travels and we will check the same trip and try to beat it.", beat.beat_page("../"), [beat_ld], "flight.jpg"))
     write("/car-rental/", page("/car-rental/", "Car Rental India & Abroad – Airport Transfers, Outstation Cabs | The Real Tours and Travels", "Book airport transfers, outstation cabs, cars with driver, Tempo Travellers and self-drive cars in India and abroad with The Real Tours and Travels.", carp.cars_page("../", svc_form("car-rental"), cta_band), None, "flight.jpg"))
     write("/forex/", page("/forex/", "Forex Card & Foreign Currency for Travel Abroad | The Real Tours and Travels", "Get a forex travel card or foreign currency notes for your trip abroad, arranged by The Real Tours and Travels with RBI-authorised partners, along with flights, visa and travel insurance.", fxp.forex_page("../", svc_form("forex"), cta_band), None, "flight.jpg"))
     write("/offers/", page("/offers/", "Offers, Coupons & Reward Points | The Real Tours and Travels", "Travel offers from The Real Tours and Travels – 100 welcome points, refer & earn, reward points on every flight, hotel, holiday, visa and passport booking, and coupon codes.", ofr.offers_page("../", cta_band), None, "g-maldives.jpg"))
@@ -897,7 +900,7 @@ def build():
     for old_p, new_p in {"/weekend-getaways-from-mumbai/": "/weekend-getaways/", "/blog/best-december-holidays-from-mumbai/": "/blog/best-december-family-holidays/", "/police-clearance-certificate-pcc-document-services/": "/passport/", "/review/": "https://search.google.com/local/writereview?placeid=ChIJn8v1TlS45zsRAQu5MAlfr1U"}.items():
         write(old_p, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{new_p if new_p.startswith('http') else SITE+new_p}"><meta http-equiv="refresh" content="0; url={new_p}"><title>Moved</title></head><body><a href="{new_p}">This page has moved</a></body></html>')
     # sitemap / robots / CNAME
-    urls = ["/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/blog/", "/visa/", "/passport/", "/insurance/", "/about/", "/flights-hotels/", "/customize-your-package/", "/group-trips/", "/holiday-packages/", "/offers/", "/forex/", "/car-rental/", "/agent/"] + TOUR_URLS + [u for u, _, _ in VISA_URLS] + [f"/blog/{a['slug']}/" for a in ARTICLES] + ["/contact/", "/travel-agent-mulund-west-mumbai/", "/terms/", "/privacy-policy/", "/cancellation-refund-policy/"]
+    urls = ["/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/blog/", "/visa/", "/passport/", "/insurance/", "/about/", "/flights-hotels/", "/customize-your-package/", "/group-trips/", "/holiday-packages/", "/offers/", "/beat-my-quote/", "/forex/", "/car-rental/", "/agent/"] + TOUR_URLS + [u for u, _, _ in VISA_URLS] + [f"/blog/{a['slug']}/" for a in ARTICLES] + ["/contact/", "/travel-agent-mulund-west-mumbai/", "/terms/", "/privacy-policy/", "/cancellation-refund-policy/"]
     def _img(u):
         k = "hero-travel.jpg" if u == "/" else (f"h-{PAGE_PHOTO[u]}.jpg" if u in PAGE_PHOTO else None)
         return f"<image:image><image:loc>{SITE}/img/{k}</image:loc></image:image>" if k else ""

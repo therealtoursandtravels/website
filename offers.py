@@ -1,7 +1,7 @@
 """Offers & rewards page (/offers/): welcome bonus, refer & earn, points per service, live coupon codes (from Supabase)."""
 from visa import SB_URL, SB_KEY
 from account import STORE_KEY
-import season, offer_goa
+import season, offer_goa, beat
 
 POINTS = [("Holiday / customised package", 500), ("Cruise booking", 250), ("Flight booking", 100), ("Hotel booking", 100),
           ("Visa", 50), ("Passport", 50), ("Travel insurance", 25)]
@@ -12,6 +12,7 @@ def offers_page(root, cta_band):
 {offer_goa.section(root)}
 <section class="ofsec"><div class="wrap">
 {season.offers(root)}
+{beat.band(root)}
 <div class="ofgrid">
 <div class="ofcard of1"><span class="ofic">🎁</span><h3>100 welcome points</h3><p>Create your free account and get 100 reward points straight away.</p><a class="btn gold" href="{root}account/#signup">Create free account</a></div>
 <div class="ofcard of2"><span class="ofic">🤝</span><h3>Refer &amp; earn</h3><p>Share your code from My Account. When your friend makes their first booking, you <b>both</b> get 100 points.</p><a class="btn outline" href="{root}account/">Get my referral code</a></div>

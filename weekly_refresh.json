@@ -2,6 +2,10 @@
  "about": "Log of the weekly website refresh. Read this first and do not repeat last week's themes. Banner text lives in season.py; app slides in apphome.py (SLIDES).",
  "weeks": [
   {
+   "date": "2026-12-26",
+   "note": "Owner request, not the weekly run: offer cards under the home search box (DEALS in season.py), new page /beat-my-quote/ (beat.py), link on /offers/ and /flights-hotels/, app slide. Keep DEALS to offers that are really running; themes of 2026-12-19 are still live."
+  },
+  {
    "date": "2026-12-19",
    "home_hero": [
     "Republic Day weekend – Rajasthan/Udaipur",

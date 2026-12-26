@@ -29,6 +29,16 @@ STRIP = [
 ]
 STRIP_TITLE = "Where to go from January to May"
 
+# Offer cards right under the search box on the home page. Only real offers that are running now (coupons must be active in Supabase).
+# (small label, headline, line, link text, link, until)
+DEALS = [
+ ("Best price", "Seen a lower price elsewhere?", "Show us the quote. We will try to beat it.", "Send my quote", "beat-my-quote/", ""),
+ ("Till 10 January", "₹500 off winter holidays", "On holiday packages of ₹40,000 or more.", "Log in for the code", "offers/#ofList", "2027-01-10"),
+ ("Till 20 January", "₹300 off Republic Day trips", "Travel 23–26 January, bookings of ₹15,000 or more.", "Log in for the code", "offers/#ofList", "2027-01-20"),
+ ("New members", "₹100 in welcome points", "Yours when you create a free account.", "Join free", "account/#signup", ""),
+ ("Refer a friend", "₹100 in points for both of you", "Added after your friend's first booking.", "Get my referral code", "account/", ""),
+]
+
 from html import escape as E
 
 FIRST_PHOTO = HERO[0][5]
@@ -49,6 +59,13 @@ def hero(root=""):
 def strip(root=""):
     c = "".join(f'<a class="szc" href="{root}{l}"><img src="{root}img/{p}.jpg" alt="{E(a)}" loading="lazy" width="640" height="420"><span><small>{E(w)}</small><b>{E(n)}</b><em>{E(d)}</em></span></a>' for w, n, d, l, p, a in STRIP)
     return f'<section class="szn"><div class="wrap"><h2>{E(STRIP_TITLE)}</h2><div class="szg">{c}</div></div></section>'
+
+
+def deals(root=""):
+    """Offers beside the search box. Expired cards remove themselves; the row keeps the first four that are left."""
+    c = "".join(f'<a class="dlc{" dl1" if i == 0 else ""}" href="{root}{l}"{_until(u)}><small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span><i>{E(a)} ›</i></a>' for i, (k, h, t, a, l, u) in enumerate(DEALS))
+    return (f'<div class="dls" aria-label="Offers running now"><div class="dlh"><h2>Offers for you</h2><a href="{root}offers/">All offers ›</a></div><div class="dlg">{c}</div></div>'
+            "<script>(function(){var d=new Date(Date.now()+330*6e4).toISOString().slice(0,10),g=document.querySelector('.dlg');g.querySelectorAll('[data-until]').forEach(function(x){if(x.dataset.until<d)x.remove();});[].slice.call(g.children,4).forEach(function(x){x.remove();});})();</script>")
 
 
 def offers(root):
@@ -85,6 +102,12 @@ CSS = """
 .szn{padding:34px 0 10px!important}.szn h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 16px;text-align:left}
 .szg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.szc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}.szc:hover b{color:#9b3a3f}
 .szc img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.szc span{display:block;padding:14px 16px 18px}.szc small{display:block;color:#9b3a3f;font-weight:600;font-size:13.5px}.szc b{display:block;font-family:'Playfair Display',serif;font-size:21px;margin:2px 0 4px}.szc em{font-style:normal;color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.dls{margin:20px 0 22px}.dlh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}.dlh h2{font-size:clamp(22px,2.2vw,27px);margin:0;text-align:left}.dlh a{color:#9b3a3f;font-weight:600;text-decoration:none;white-space:nowrap}
+.dlg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.dlc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s}.dlc:hover{border-color:#9b3a3f}
+.dlc small{color:#6a6062;font-size:13.5px}.dlc b{font-family:'Playfair Display',serif;font-size:20px;line-height:1.25;margin:4px 0 6px}.dlc span{color:var(--muted);font-size:15px;line-height:1.45;flex:1}.dlc i{font-style:normal;font-weight:600;color:#9b3a3f;margin-top:12px;font-size:15px}
+.dlc.dl1{background:#7d2f35;border-color:#7d2f35;color:#fff}.dlc.dl1 small,.dlc.dl1 span{color:#f3dfdc}.dlc.dl1 i{color:#fff}
+@media(max-width:900px){.dlg{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 6px;scroll-padding:0 18px;scrollbar-width:none}.dlg::-webkit-scrollbar{display:none}.dlc{flex:0 0 70%;scroll-snap-align:start}}
+html.is-app .dls{display:none!important}
 html.is-app .szn{display:none!important}
 @media(max-width:900px){.rs-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,32,34,.5),rgba(40,32,34,.72))}
 .homecpt h1.rs-h1{font-size:13px!important;color:#f4efec;margin-bottom:10px!important}.homecpt .rs h2{color:#fff;font-size:27px}.homecpt .rs-tag{color:#f3dcd9;font-size:14px}.homecpt .rs-line{display:none}

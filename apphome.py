@@ -30,7 +30,7 @@ def _search_index(icons):
              ("Trekking & adventure", "adventure-trekking-tours/"), ("School & college tours", "school-college-educational-tours/"),
              ("FIT & MICE tours", "fit-mice-tours/"), ("Destination weddings", "destination-weddings-family-functions/"),
              ("Airport transfers & cabs", "airport-transfers-outstation-cabs/"), ("Police clearance (PCC)", "police-clearance-certificate-pcc-document-services/"),
-             ("Contact us", "contact/"), ("My account / Login", "account/")]
+             ("Beat my quote", "beat-my-quote/"), ("Contact us", "contact/"), ("My account / Login", "account/")]
     idx += [list(x) for x in extra]
     vdir = os.path.join(HERE, "visa")
     if os.path.isdir(vdir):
@@ -48,6 +48,7 @@ def _search_index(icons):
 
 SLIDES = [  # (tab, tag, title, line, cta, link, photo, tint)  – no prices; refreshed weekly (see weekly_refresh.json)
  ("holidays", "Christmas &amp; New Year offer", "Win a Goa getaway!", "Book an international holiday and enter the lucky draw – book by 31 Dec", "See the offer", "offers/#goa-offer", "h-goa", "58,44,48"),
+ ("flights", "Best price", "Seen a Lower Price?", "Show us the quote you found. We will try to beat it", "Send my quote", "beat-my-quote/", "h-dubai", "70,34,40"),
  ("holidays", "23–26 January", "Republic Day in Rajasthan", "Take Monday off and get four days of lakes, forts and cool weather", "See trips", "tours/rajasthan-tour-package/", "h-udaipur", "74,50,36"),
  ("holidays", "Snow season", "Gulmarg in January", "Ride the gondola, play in the snow and stay on a houseboat", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "38,52,66"),
  ("holidays", "Winter sun", "Andaman Beaches", "Havelock, Neil Island and easy ferry rides for the whole family", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "36,60,62"),
