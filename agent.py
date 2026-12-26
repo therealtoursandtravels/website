@@ -14,6 +14,10 @@ AGENT_CSS = """
 .ag-tbl .neg{color:var(--red)}.ag-tbl .pos{color:#1b7f3b}
 .ag-msg{min-height:18px;font-size:14px}.ag-msg.err{color:var(--red)}.ag-msg.ok{color:#1b7f3b}
 .ag-prev{border:1px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:16px}.ag-prev .ah{display:flex;gap:14px;align-items:center}.ag-prev .ah b{font-size:19px;display:block}.ag-prev .ah em,.ag-prev .ah small{display:block;color:var(--muted);font-size:13.5px}
+.ag-top{padding:26px 0 40px!important}.ag-gate{max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.ag-gate h1{font-size:28px;margin:0 0 14px;text-align:center;line-height:1.2}
+.ag-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.ag-pick button{min-height:52px;border:1.5px solid #9b3a3f;border-radius:12px;background:#fff;color:#9b3a3f;font:600 17px 'Jost',sans-serif;cursor:pointer}.ag-pick button.on{background:#9b3a3f;color:#fff}.ag-pick button:focus-visible{outline:3px solid #d9a9ab;outline-offset:2px}
+.ag-gate .ag-form button{justify-self:stretch;justify-content:center;text-align:center;box-shadow:none}.ag-gate .btn.outline{background:#fff;border:1px solid var(--line)!important;color:var(--ink)}.ag-gate .ag-msg{margin:0}.ag-form[hidden]{display:none}
+.ag-get{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.ag-get b{display:block;font-size:18px}
 .ag-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ag-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555}.ag-tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
 """
 
@@ -30,24 +34,22 @@ BRAND_FIELDS = """<div class="ag-row"><label>Agency / company name*<input name="
 
 
 def agent_page(root, WA, PHONE, cta_band):
-    return f"""<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="{root}">Home</a> › Travel Agents (B2B)</div>
-<span class="kicker">B2B partner portal</span><h1>Travel Agent Login &amp; Registration</h1>
-<p>Partner with The Real Tours and Travels – holidays, Jain yatras, group tours, flights, hotels, visas and cruises at agent net rates, with your own dashboard, wallet and booking history.</p></div></div></section>
-<section><div class="wrap" style="max-width:1000px" id="ag">
-<div id="ag_load" class="meta">Loading…</div>
+    return f"""<section class="ag-top"><div class="wrap" style="max-width:1000px" id="ag">
+<div id="ag_load" class="meta" hidden>Loading…</div>
 
-<div id="ag_out" hidden><div class="ag-grid">
-<form class="ag-card ag-form" id="ag_login" novalidate><h2 style="margin:0">Agent login</h2>
+<div id="ag_out"><div class="ag-gate"><h1>Travel agents</h1>
+<div class="ag-pick" role="tablist"><button type="button" role="tab" id="agt_r" aria-controls="ag_signup" aria-selected="false" data-pick="signup">Register now</button><button type="button" role="tab" id="agt_l" aria-controls="ag_login" aria-selected="true" class="on" data-pick="login">Log in</button></div>
+<form class="ag-form" id="ag_login" role="tabpanel" aria-labelledby="agt_l" onsubmit="return false" novalidate>
 <label>Email<input name="email" type="email" required autocomplete="username"></label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
-<button class="btn gold" type="submit">Log in</button><button class="btn outline" type="button" data-google>Continue with Google</button><p class="ag-msg"></p></form>
-<form class="ag-card ag-form" id="ag_signup" novalidate><h2 style="margin:0">New agent? Create a login</h2><p class="meta" style="margin:0">Step 1 of 2 – then fill in your agency details for approval.</p>
+<button class="btn gold" type="submit">Log in</button><button class="btn outline" type="button" data-google>Continue with Google</button><p class="ag-msg" role="status"></p></form>
+<form class="ag-form" id="ag_signup" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Password (min. 8 characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-<button class="btn gold" type="submit">Create login</button><p class="ag-msg"></p></form>
+<label>Choose a password (8 characters or more)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+<button class="btn gold" type="submit">Register now</button><button class="btn outline" type="button" data-google>Continue with Google</button><p class="ag-msg" role="status"></p></form>
 </div></div>
 
-<form id="ag_reg" class="ag-card ag-form" hidden novalidate><h2 style="margin:0">Register your agency</h2><p class="meta" style="margin:0">Step 2 of 2 – our team checks your details and activates your agent account. Your logo and details are printed on the tickets and vouchers you download.</p>
+<form id="ag_reg" class="ag-card ag-form" hidden novalidate><h2 style="margin:0">Register your agency</h2><p class="meta" style="margin:0">Our team checks your details and activates your agent account. Your logo and details are printed on the tickets and vouchers you download.</p>
 {BRAND_FIELDS}
 <button class="btn gold" type="submit">Submit for approval</button><p class="ag-msg"></p></form>
 
@@ -76,13 +78,19 @@ def agent_page(root, WA, PHONE, cta_band):
 <p class="meta">We send you a secure Razorpay payment link (UPI, cards, net banking). The amount is added to your wallet as soon as the payment is received.</p></div>
 </div>
 </div></section>
-{cta_band()}
+<section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
+<ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
+<p class="meta">New agents: register, fill in your agency details, and our team checks them and activates your account. Need help? Call or WhatsApp {PHONE}.</p></div></section>
 <script src="/js/agentdoc.js?v=1"></script>
 <script>
 (function(){{
+const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b.dataset.pick===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);}});document.getElementById('ag_login').hidden=k!=='login';document.getElementById('ag_signup').hidden=k!=='signup';}};
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{{pick(b.dataset.pick);document.querySelector('#ag_'+b.dataset.pick+' input').focus({{preventScroll:true}});}});
+if(location.hash==='#register')pick('signup');
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Number(n||0)).toLocaleString('en-IN',{{maximumFractionDigits:2}});
-const show=id=>['#ag_load','#ag_out','#ag_reg','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);
+const show=id=>{{['#ag_load','#ag_out','#ag_reg','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);$('#ag_more').hidden=id!=='#ag_out';}};
+try{{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_load');}}catch(_){{}}
 const msg=(f,t,k)=>{{const m=f.querySelector('.ag-msg');m.textContent=t;m.className='ag-msg'+(k?' '+k:'');}};
 const mail=(s,t)=>{{try{{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify({{_subject:s,message:t,_template:'table',_captcha:'false',source:location.href}})}}).catch(()=>{{}});}}catch(_){{}}}};
 const tog=f=>{{f.querySelector('.ag-gst').hidden=f.has_gst.value!=='true';f.querySelector('.ag-iata').hidden=f.has_iata.value!=='true';}};
@@ -137,7 +145,7 @@ window.rttClient().then(async c=>{{
   f.reset();msg(f,'✅ Request '+ref+' received – we will reply with the net rate shortly.','ok');load();}});
  $('#ag_rc').addEventListener('submit',e=>{{e.preventDefault();const a=parseInt(e.target.amt.value)||0;if(a<1000)return;window.open('https://wa.me/919843121212?text='+encodeURIComponent('Hi The Real Tours and Travels, please send a payment link to recharge my agent wallet with ₹'+a.toLocaleString('en-IN')+'. Agency: '+A.company+' ('+A.email+').'),'_blank','noopener');}});
  c.auth.onAuthStateChange(()=>render());render();
-}}).catch(()=>{{$('#ag_load').textContent='Could not load. Please refresh the page.';}});
+}}).catch(()=>{{show('#ag_load');$('#ag_load').textContent='Could not load. Please refresh the page.';}});
 }})();
 </script>"""
 
