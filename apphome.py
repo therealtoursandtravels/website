@@ -158,11 +158,11 @@ def html(root=""):
                      f'<span><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>' for (_t, tag, title, line, cta, link, ph, _c) in SLIDES)
     occ = "".join(f'<a class="ah-oc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{t}" loading="lazy" width="56" height="56"><span><b>{t}</b><small>{d}</small></span><i>›</i></a>'
                   for t, d, link, ph in OCCASIONS if os.path.exists(os.path.join(HERE, "img", ph + ".jpg")))
-    heroes = json.dumps([[f"{root}img/{h}.jpg", n] for h, n in HERO_PHOTOS if os.path.exists(os.path.join(HERE, "img", h + ".jpg"))])
+    heroes = json.dumps([[f"{root}img/{h}-m.webp", n] for h, n in HERO_PHOTOS if os.path.exists(os.path.join(HERE, "img", h + ".jpg"))])
     idx = json.dumps(_search_index(icons), ensure_ascii=False)
     from visa import SB_URL as SBU, SB_KEY as SBK
     return f"""<section class="app-home" aria-label="App home">
-<div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" src="{root}img/h-kashmir.jpg" alt="Holiday destination photo"></div>
+<div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" alt="Holiday destination photo"></div>
 <div class="ah-hero-t"><p class="ah-hi"><span id="ahHi">Namaste</span>, <span id="ahNm">traveller</span></p><h2>Where shall we take you next?</h2><p class="ah-pl" id="ahPl">📍 Kashmir</p></div>
 <form class="ah-search" id="ahSearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="ahQ" type="search" autocomplete="off" placeholder="Try “Dubai”, “visa”, “Jain yatra”…" aria-label="Search"><ul id="ahList" hidden></ul></form></div>
@@ -182,7 +182,7 @@ def html(root=""):
 </section>
 {__import__('festive').call('app')}
 <script>(function(){{const h=new Date().getHours();const g=document.getElementById('ahHi');if(g)g.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-const HP={heroes};try{{let k=+(sessionStorage.getItem('rtt_hp')||-1);k=(k+1)%HP.length;sessionStorage.setItem('rtt_hp',k);document.getElementById('ahPh').src=HP[k][0];document.getElementById('ahPl').textContent='📍 '+HP[k][1];}}catch(e){{}}
+const HP={heroes};if(document.documentElement.classList.contains('is-app'))try{{let k=+(sessionStorage.getItem('rtt_hp')||-1);k=(k+1)%HP.length;sessionStorage.setItem('rtt_hp',k);document.getElementById('ahPh').src=HP[k][0];document.getElementById('ahPl').textContent='📍 '+HP[k][1];}}catch(e){{}}
 const nmT=setInterval(()=>{{const p=window.RTT_PROFILE;if(p&&p.name){{document.getElementById('ahNm').textContent=p.name.split(' ')[0];clearInterval(nmT);}}}},400);setTimeout(()=>clearInterval(nmT),8000);
 const I={idx},q=document.getElementById('ahQ'),L=document.getElementById('ahList'),R='{root}';
 function show(){{const v=q.value.trim().toLowerCase();if(!v){{L.hidden=true;return;}}const m=I.filter(x=>x[0].toLowerCase().includes(v)).slice(0,7);

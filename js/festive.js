@@ -26,7 +26,7 @@ var CHIPS=[['Gulmarg','/tours/kashmir-tour-package/'],['Manali','/tours/manali-t
 var E=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
 function el(h){var d=D.createElement('div');d.innerHTML=h;return d.firstChild;}
 
-if(location.pathname==='/'&&!H.classList.contains('is-app')){var l=D.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href='/img/'+SLIDES[0][0]+'.webp';D.head.appendChild(l);}
+if(location.pathname==='/'&&!H.classList.contains('is-app')){var l=D.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href='/img/'+SLIDES[0][0]+(innerWidth<=900?'-m':'')+'.webp';D.head.appendChild(l);}
 
 /* thin wish strip: above the header on the website, under it in the app (keeps clear of the phone's status bar) */
 F.strip=function(){
@@ -40,7 +40,7 @@ F.hero=function(){
  bg.querySelectorAll('.on').forEach(function(x){x.classList.remove('on');x.loading='lazy';});st.querySelectorAll('.on').forEach(function(x){x.classList.remove('on');});
  var b0=bg.firstChild,s0=st.firstChild;
  SLIDES.forEach(function(x,i){
-  bg.insertBefore(el('<img class="'+(i?'':'on')+'" '+(i?'loading="lazy" ':'')+'src="/img/'+x[0]+'.webp" alt="'+E(x[1])+'" width="1600" height="1000">'),b0);
+  bg.insertBefore(el('<img class="'+(i?'':'on')+'" data-src="/img/'+x[0]+'.webp" alt="'+E(x[1])+'" width="1600" height="1000">'),b0);
   var mid=x[4]?'<span class="rs-line">'+E(x[4])+'</span>':'<div class="fx-chips">'+CHIPS.map(function(c){return '<a href="'+c[1]+'">'+c[0]+'</a>';}).join('')+'</div>';
   st.insertBefore(el('<div class="rs'+(i?'':' on')+'"><span class="rs-tag fx-tag">'+ICON+E(x[2])+'</span><h2>'+E(x[3])+'</h2>'+mid+'<a class="btn gold" href="'+x[6]+'">'+E(x[5])+'</a></div>'),s0);
  });

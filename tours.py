@@ -128,11 +128,12 @@ def dest_page(d, root):
     hl = "".join(f"<li>{E(x)}</li>" for x in d["hl"])
     faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in d["faqs"])
     others = "".join(f'<a class="tlink" href="{root}tours/{o["slug"]}/">{E(o["name"])}</a>' for o in DEST if o is not d)
-    body = f"""<section class="hero"><div class="wrap"><div><div class="crumbs"><a href="{root}">Home</a> › <a href="{root}holiday-packages/">Holiday Packages</a> › {E(d['name'])}</div>
-<h1>{E(d['name'])} Tour Package</h1><p>{E(d['intro'])}</p></div></div></section>
-<section class="tsec"><div class="wrap tgrid">
+    import quote
+    body = f"""{quote.hero(d, root)}
+<section class="tsec"><div class="wrap tgrid tq-on">
 <div class="tmain">
-<div class="tfacts"><div><small>Duration</small><b>{E(d['nights'])}</b></div><div><small>Best time</small><b>{E(d['best'].split(';')[0])}</b></div><div><small>Price</small><b>On request</b></div></div>
+<p class="tintro">{E(d['intro'])}</p>
+<div class="tfacts"><div><small>Duration</small><b>{E(d['nights'])}</b></div><div><small>Best time</small><b>{E(d['best'].split(';')[0])}</b></div><div><small>Food</small><b>Vegetarian and Jain meals on request</b></div></div>
 <h2>Sample {E(d['name'])} itinerary</h2><ol class="tdays">{days}</ol>
 <p class="meta">Every trip is customised – add or remove days, change hotels or add flights, visas and insurance.</p>
 <h2>Highlights</h2><ul class="ticks">{hl}</ul>
@@ -140,11 +141,9 @@ def dest_page(d, root):
 <h2>Best time to visit {E(d['name'])}</h2><p>{E(d['best'])}.</p>
 <h2>{E(d['name'])} – frequently asked questions</h2><div class="faq tfaq">{faqs}</div>
 </div>
-<aside class="tside"><div class="tbook"><b>Plan your {E(d['name'])} trip</b><p class="meta">Tell us your dates and travellers – we reply with a detailed itinerary and price.</p>
-<a class="btn gold" href="{root}customize-your-package/">✨ Customise this trip</a><a class="btn outline" href="{_wa(d['name'])}" target="_blank" rel="noopener">💬 Get a quote on WhatsApp</a><a class="btn ghost" href="tel:+919843121212">📞 Call 98431 21212</a>
-<p class="meta">🎁 Earn 500 reward points on holiday packages. <a href="{root}offers/">Offers</a></p></div></aside>
+<aside class="tside">{quote.form(d, root, _wa(d['name']))}</aside>
 </div></section>
-<section class="alt"><div class="wrap"><h2>More holiday ideas</h2><div class="tlinks">{others}</div></div></section>"""
+<section class="alt"><div class="wrap"><h2>More holiday ideas</h2><div class="tlinks">{others}</div></div></section>{quote.JS}"""
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faqs"]]},
           {"@context": "https://schema.org", "@type": "TouristTrip", "name": f"{d['name']} Tour Package", "description": d["intro"], "touristType": "Families, couples, groups",
            "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x} for i, x in enumerate(d["days"])]},

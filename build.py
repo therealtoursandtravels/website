@@ -8,6 +8,7 @@ from flights import flight_widget, FLIGHT_CSS
 import packages as hpk
 import offers as ofr
 import tours
+import quote
 from tools import gst_tool_page, TOOL_CSS
 import pwa
 import apphome
@@ -333,7 +334,7 @@ html,body{overflow-x:clip}
 .lcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
 .lcard>b{font-family:'Playfair Display',serif;font-size:30px;color:var(--red);font-weight:600}.lcard h3{font-size:19px;margin:6px 0 8px}.lcard p{margin:0;color:var(--muted)}
 .feat2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
-.fcard{position:relative;display:block;min-height:240px;border-radius:20px;overflow:hidden;padding:26px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72)),var(--fi) center/cover}
+@media(max-width:900px){.hero:before{background-image:var(--herom,var(--hero,none))!important}.fcard.fcard{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72)),var(--fim) center/cover}}.fcard{position:relative;display:block;min-height:240px;border-radius:20px;overflow:hidden;padding:26px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72)),var(--fi) center/cover}
 .fcard span{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
 .fcard h3{color:#fff;font-size:23px;margin:70px 0 8px}.fcard p{margin:0 0 10px;opacity:.92}.fcard em{font-style:normal;font-weight:600}
 .trust{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -493,7 +494,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{og}">
 <meta property="og:locale" content="en_IN"><meta property="og:image:alt" content="{NAME}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}">
-<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">{f'<link rel="preload" as="image" href="img/{season.FIRST_PHOTO}.webp" type="image/webp" fetchpriority="high">' if path=="/" else ''}
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">
 <meta name="theme-color" content="#ffffff">
 {pwa.HEAD}
 {apphome.HEAD_JS}
@@ -503,7 +504,6 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css?v={CSSV}">
 {ld}
-<link rel="preload" as="image" href="/img/logo-512.png">
 {festive.head()}</head><body>
 {apphome.SPLASH_EARLY}{festive.call('splash')}
 
@@ -555,7 +555,19 @@ def webpify(html):
         return html
     rest = _IMG_SRC.sub(lambda m: m.group(1) + '.webp"' if os.path.exists(os.path.join(os.path.dirname(__file__), "img", m.group(1).split("img/")[-1] + ".webp")) else m.group(0), rest)
     rest = _IMG_URL.sub(lambda m: m.group(1) + '.webp)', rest)
+    # phones get a smaller copy (h-xxx-m.webp) of every banner photo
+    rest = re.sub(r'(--(?:hero|fi)):url\(([^)]*img/h-[a-z]+)\.webp\)', r'\1:url(\2.webp);\1m:url(\2-m.webp)', rest)
+    rest = re.sub(r'<img ((?:[^>]*? )?)src="([^"]*img/h-[a-z]+)\.webp"', r'<img \1src="\2.webp" srcset="\2-m.webp 900w, \2.webp 1600w" sizes="(max-width:900px) 300px, 100vw"', rest)
     return head + sep + rest
+
+def phone_photos():
+    """Makes img/h-xxx-m.webp (900 px wide) for every banner photo that has none yet."""
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img")
+    for f in sorted(os.listdir(d)):
+        if re.fullmatch(r"h-[a-z]+\.webp", f) and not os.path.exists(os.path.join(d, f[:-5] + "-m.webp")):
+            from PIL import Image
+            im = Image.open(os.path.join(d, f)).convert("RGB")
+            im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS).save(os.path.join(d, f[:-5] + "-m.webp"), quality=66, method=6)
 
 def write(path, html):
     html = webpify(html)
@@ -578,9 +590,10 @@ VXV = "0"
 HDR_FIX = "@media(max-width:560px){header.site .brand b{white-space:nowrap!important;font-size:clamp(13px,4.1vw,17px)!important;letter-spacing:0}header.site .brand small{letter-spacing:1.4px!important;font-size:clamp(8.5px,2.5vw,11px)!important;white-space:nowrap}}\n"
 
 def build():
+    phone_photos()
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + beat.CSS + offer_goa.CSS
+    css_all = tours.CSS + quote.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + beat.CSS + offer_goa.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
@@ -775,7 +788,7 @@ def build():
     for d in tours.DEST:
         tb, tld = tours.dest_page(d, "../../")
         u = f"/tours/{d['slug']}/"; TOUR_URLS.append(u)
-        write(u, page(u, f"{d['name']} Tour Package – {d['nights']} Itinerary & Best Time | The Real Tours and Travels", f"{d['name']} tour package by The Real Tours and Travels (since 1981): {d['nights']} sample itinerary, best time to visit, highlights and FAQs. Customise your {d['name']} trip – call/WhatsApp 98431 21212.", tb, tld, d["img"] + ".jpg"))
+        write(u, page(u, f"{d['name']} Tour Package – {d['nights']} Itinerary & Best Time | The Real Tours and Travels", f"{d['name']} tour package by The Real Tours and Travels (since 1981): {d['nights']} sample itinerary, best time to visit, highlights and FAQs. Customise your {d['name']} trip – call/WhatsApp 98431 21212.", tb, tld, "h-" + quote.PHOTO[d["slug"]][0] + ".jpg"))
     import json as _json
     _cat = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visa_catalog.json")))
     VISA_URLS = []

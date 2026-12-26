@@ -50,7 +50,7 @@ def _until(u):
 
 def hero(root=""):
     """Background photos + rotating headlines for the home page. The h1 stays fixed for Google."""
-    bg = "".join(f'<img class="{"on" if i == 0 else ""}" src="{root}img/{s[5]}.jpg" alt="{E(s[6])}" width="1600" height="1000"{"" if i == 0 else " loading=lazy"}{_until(s[7])}>' for i, s in enumerate(HERO))
+    bg = "".join(f'<img class="{"on" if i == 0 else ""}" data-src="{root}img/{s[5]}.webp" alt="{E(s[6])}" width="1600" height="1000"{_until(s[7])}>' for i, s in enumerate(HERO))
     sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{root}{t[4]}">{E(t[3])}</a></div>' for i, t in enumerate(HERO))
     return (f'<div class="rs-bg">{bg}</div>',
             f'<div class="rs-stage" aria-label="Holiday ideas this season">{sl}</div><div class="rs-dots"></div>')
@@ -77,7 +77,8 @@ JS = """<script>document.querySelectorAll('[data-rs]').forEach(function(H){
 var td=new Date(Date.now()+330*6e4).toISOString().slice(0,10);H.querySelectorAll('[data-until]').forEach(function(x){if(x.dataset.until<td)x.remove();});
 var S=[].slice.call(H.querySelectorAll('.rs')),B=[].slice.call(H.querySelectorAll('.rs-bg img')),D=H.querySelector('.rs-dots'),c=0,hold=false,x0=null;
 if(!S.length){if(H.classList.contains('rs-box'))H.remove();return;}
-function go(i){c=(i+S.length)%S.length;[S,B,[].slice.call(D.children)].forEach(function(L){L.forEach(function(e,k){e.classList.toggle('on',k===c);});});S.forEach(function(e,k){e.inert=k!==c;});}
+function ph(e){if(e&&e.dataset.src){e.src=innerWidth<=900?e.dataset.src.replace('.webp','-m.webp'):e.dataset.src;e.removeAttribute('data-src');}}
+function go(i){c=(i+S.length)%S.length;ph(B[c]);if(B.length>1&&!B[(c+1)%B.length].src)setTimeout(function(){ph(B[(c+1)%B.length]);},2500);[S,B,[].slice.call(D.children)].forEach(function(L){L.forEach(function(e,k){e.classList.toggle('on',k===c);});});S.forEach(function(e,k){e.inert=k!==c;});}
 S.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show banner '+(k+1)+' of '+S.length);b.onclick=function(){hold=true;go(k);};D.appendChild(b);});
 go(0);if(S.length<2){D.remove();return;}
 var G=H.querySelector('.rs-stage');
