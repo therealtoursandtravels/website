@@ -5,7 +5,7 @@
 //   RAZORPAY_WEBHOOK_SECRET (optional)     – Razorpay Dashboard → Webhooks (URL = this function's URL)
 //
 // Actions (POST JSON {action, ...}):
-//   create  – customer: visa / passport / car. Works out the price from the application/quote + the
+//   create  – customer: visa / passport / car, agent: wallet top-up. Works out the price from the application/quote + the
 //             published price list (/pay_catalog.json), applies coupon & reward points, creates a Razorpay order.
 //   verify  – customer: after checkout, checks the signature + the amount with Razorpay, marks the payment paid.
 //   link    – admin: Razorpay payment link for any confirmed amount (tours, flights, visas on request…).
@@ -146,6 +146,17 @@ async function create(b: any, req: Request) {
     desc = `${label} – ${n} applicant${n > 1 ? "s" : ""} × ${inr(each)} (ref ${ref})`.slice(0, 250);
     name = app.full_name; phone = app.phone; email = app.email;
     Object.assign(details, { each, applicants: n, application_id: app.id, country: app.country });
+  } else if (kind === "agent_wallet") {
+    const u = await userFrom(req);
+    if (!u) throw new UserErr("Please log in again to add money.", 401);
+    const { data: a } = await db.from("agents").select("company,contact_name,phone,email,status,agent_code").eq("user_id", u.id).maybeSingle();
+    if (!a || a.status !== "approved") throw new UserErr("Only approved agents can add money to a wallet.", 403);
+    base = Math.round(Number(b.amount));
+    if (!(base >= 1000 && base <= 500000)) throw new UserErr("Enter an amount between ₹1,000 and ₹5,00,000.");
+    ref = "AW-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+    desc = `Agent wallet top-up – ${a.company} (${a.agent_code || ""})`.slice(0, 250);
+    name = a.contact_name; phone = a.phone; email = a.email;
+    b.coupon = null; b.use_points = false;
   } else {
     throw new UserErr("Unknown payment type.");
   }
@@ -189,8 +200,17 @@ async function create(b: any, req: Request) {
 }
 
 // ---------- mark paid (shared by verify / refresh / webhook) ----------
+// adds a paid top-up to the agent wallet; the database lets each payment in only once, so calling again is safe
+async function creditWallet(row: any) {
+  if (row.kind !== "agent_wallet") return;
+  const { error } = await db.rpc("agent_wallet_topup", { p_payment: row.id });
+  if (error) {
+    console.error("wallet top-up", row.id, error);
+    throw new UserErr("Your payment is received, but the wallet balance is not updated yet. We will add it shortly.", 500);
+  }
+}
 async function markPaid(row: any, paymentId: string, paidPaise: number) {
-  if (row.status === "paid") return row;
+  if (row.status === "paid") { await creditWallet(row); return row; }
   if (Math.round(paidPaise) !== Math.round(Number(row.amount) * 100)) {
     console.error("amount mismatch", row.id, paidPaise, row.amount);
     await db.from("payments").update({ status: "failed", rzp_payment_id: paymentId, updated_at: new Date().toISOString(),
@@ -199,7 +219,8 @@ async function markPaid(row: any, paymentId: string, paidPaise: number) {
   }
   const { data: upd } = await db.from("payments").update({ status: "paid", rzp_payment_id: paymentId, paid_at: new Date().toISOString(), updated_at: new Date().toISOString() })
     .eq("id", row.id).neq("status", "paid").select().maybeSingle();
-  if (!upd) return row; // already marked by another path
+  if (!upd) { await creditWallet(row); return row; } // already marked by another path
+  await creditWallet(upd);
   if (row.points > 0 && row.user_id) {
     await db.from("reward_ledger").insert({ user_id: row.user_id, points: -row.points, kind: "redeem", ref: row.ref.slice(0, 60), note: "Used on booking (paid online)" });
   }
@@ -276,6 +297,9 @@ async function refresh(req: Request) {
       }
     } catch (e) { console.error("refresh", r.id, e); }
   }
+  // any paid top-up that did not reach the wallet
+  const { data: tops } = await db.from("payments").select("id,kind").eq("kind", "agent_wallet").eq("status", "paid").gte("paid_at", new Date(Date.now() - 30 * 86400_000).toISOString()).limit(200);
+  for (const t of tops || []) { try { await creditWallet(t); } catch (_) { /* logged above */ } }
   return { ok: true, updated: n };
 }
 
