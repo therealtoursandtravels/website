@@ -4,6 +4,91 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "singapore-family-trip-planning-guide",
+"img": "h-singapore.jpg",
+"img_alt": "Marina Bay skyline in Singapore at dusk, a favourite stop on a family trip",
+"date": "2026-12-28",
+"title": "Singapore Family Trip Guide: 5-Day Itinerary, Visa Documents and Tips",
+"h1": "How to Plan a Family Trip to Singapore",
+"desc": "Planning Singapore with kids or parents? A simple 5-day family itinerary, the best time to go, visa documents for Indians, the SG Arrival Card, vegetarian food tips and packing advice.",
+"intro": "Singapore is one of the easiest international holidays for Indian families. Flights are short, the city is spotlessly clean and safe, public transport is excellent and vegetarian food is easy to find. Children love Sentosa and Universal Studios, while grandparents enjoy the gardens, the river cruise and the calm pace. Summer holidays and Diwali breaks fill up quickly, so the winter months are a good time to start planning. Here is a practical guide to help your family get it right.",
+"body": """
+<h2>Why Singapore works so well for families</h2>
+<ul class="ticks">
+<li><b>Short flights:</b> direct flights operate from many Indian cities, including Mumbai, Delhi, Chennai, Bengaluru, Kolkata and Hyderabad, so there is very little travel fatigue for children and senior citizens.</li>
+<li><b>Safe and easy to get around:</b> the MRT metro, buses and taxis are clean and reliable, and most attractions are well connected.</li>
+<li><b>Something for every age:</b> theme parks and wildlife for children, shopping and food for teenagers, gardens and cruises for parents and grandparents.</li>
+<li><b>Familiar food:</b> Little India and many restaurants across the city serve North and South Indian vegetarian food, and Jain meals can be arranged with some planning.</li>
+</ul>
+
+<h2>Best time to visit Singapore</h2>
+<p>Singapore is warm and humid all year, usually in the low 30s °C during the day, so there is no real "off" season. Rain can come at any time, often as a short afternoon shower.</p>
+<ul class="ticks">
+<li><b>February to April:</b> often among the drier, more comfortable months – a good choice if your dates are flexible.</li>
+<li><b>May and June:</b> the most popular time for Indian families because of the school summer holidays. Book hotels and attraction tickets early.</li>
+<li><b>October and November:</b> Diwali in Little India is festive and colourful, and the city is less crowded than in summer.</li>
+<li><b>November to January:</b> the northeast monsoon brings more frequent rain, but the Christmas lights on Orchard Road and Gardens by the Bay make December special. Keep an indoor plan for wet afternoons.</li>
+</ul>
+
+<h2>A relaxed 5-day Singapore itinerary for families</h2>
+<h3>Day 1: Arrival and Marina Bay</h3>
+<p>Check in and rest. In the evening, walk around Marina Bay, see the Merlion and watch the evening light and water show near Marina Bay Sands. Changi Airport's Jewel, with its indoor waterfall, is worth a stop when you land or before you fly home.</p>
+<h3>Day 2: Gardens by the Bay and city tour</h3>
+<p>Visit the Flower Dome and Cloud Forest in the morning when it is cooler. Take a city tour covering Chinatown, Little India and the civic district, and end with a Singapore River cruise. The Supertree Grove light show in the evening is a family favourite.</p>
+<h3>Day 3: Sentosa Island</h3>
+<p>Spend a full day on Sentosa. Ride the cable car, visit the Singapore Oceanarium at Resorts World Sentosa – a much larger, rebuilt version of the old S.E.A. Aquarium – and relax at the beach. Wings of Time, the evening show on the waterfront, is a lovely way to end the day.</p>
+<h3>Day 4: Universal Studios Singapore</h3>
+<p>Keep this day just for Universal Studios on Sentosa. Arrive early, check the height limits for rides if you have young children, and plan a lunch break in the shade. If your family is not into theme parks, swap this for a shopping day on Orchard Road and a visit to the Botanic Gardens.</p>
+<h3>Day 5: Mandai wildlife and departure</h3>
+<p>The Mandai wildlife area has Singapore Zoo, Bird Paradise, River Wonders and the Night Safari. Choose one or two parks based on your flight time – the Night Safari works best if you have a late-night departure. Leave enough time for airport check-in.</p>
+<p>With more days, add a day trip to Malaysia, or combine Singapore with Bali or Thailand. Our <a href="/tours/singapore-tour-package/">Singapore tour package</a> can be adjusted to your dates, or you can <a href="/customize-your-package/">customise your own package</a>.</p>
+
+<h2>Visa documents for Indian travellers</h2>
+<p>Indian passport holders need a Singapore tourist visa before they travel. Every family member, including infants, needs their own application. Most families should prepare:</p>
+<ul class="ticks">
+<li><b>Passport</b> valid for at least six months from your return date, with at least two blank pages.</li>
+<li><b>Recent photograph</b>, 35 × 45 mm, with a white background and matte finish.</li>
+<li><b>Visa application form</b> and a short covering letter explaining your trip.</li>
+<li><b>Return flight booking and hotel bookings</b> for the whole stay.</li>
+<li><b>Recent bank statements</b> showing you can pay for the trip.</li>
+<li><b>For business visits:</b> an invitation letter from the Singapore company.</li>
+</ul>
+<p><b>When to apply:</b> at least three to four weeks before your travel date, and earlier in the May–June peak. <b>Biometrics:</b> not required for the Singapore tourist visa, so there is no fingerprint appointment. See our <a href="/visa/singapore/">Singapore visa page</a> for the latest document checklist, and our <a href="/blog/passport-and-visa-checklist-for-indian-travellers/">passport and visa checklist</a> to check that every family member's passport is in order.</p>
+
+<h2>Don't forget the SG Arrival Card</h2>
+<p>Every traveller entering Singapore must submit the SG Arrival Card, which includes a health declaration, within three days before arrival. Use only the official Immigration and Checkpoints Authority (ICA) website or the official MyICA Mobile app, and fill in a card for each family member, including children. Keep the confirmation on your phone.</p>
+
+<h2>Food tips for vegetarian and Jain families</h2>
+<ul class="ticks">
+<li><b>Little India</b> has many pure vegetarian restaurants serving thalis, dosas and North Indian food.</li>
+<li><b>Hawker centres</b> are a great experience – look for stalls marked vegetarian, and ask about eggs, fish sauce and onion or garlic.</li>
+<li><b>Jain food</b> is available at some Indian restaurants with advance notice. Tell us your needs and we will plan hotels and meals around them. Our <a href="/blog/jain-yatra-guide-tirths-and-jain-food/">Jain travel guide</a> has more tips.</li>
+<li><b>Carry snacks</b> for children for long theme-park days.</li>
+</ul>
+
+<h2>Practical tips before you fly</h2>
+<ul class="ticks">
+<li><b>Choose a central hotel:</b> staying near an MRT station saves time and tired legs. Ask for connecting or family rooms when booking.</li>
+<li><b>Pack light cotton clothes,</b> comfortable walking shoes, sunscreen, caps and a small umbrella. Malls and attractions are air-conditioned, so carry a light layer for grandparents.</li>
+<li><b>Follow local rules:</b> Singapore is strict about littering and chewing gum, and smoking is allowed only in marked areas. Teach children to keep the city clean.</li>
+<li><b>Money:</b> cards are accepted almost everywhere. A <a href="/forex/">forex card</a> with some Singapore dollars in cash is handy for hawker stalls.</li>
+<li><b>Travel insurance:</b> medical care in Singapore is excellent but expensive for visitors. A good <a href="/insurance/">travel insurance</a> policy is wise, especially for senior citizens and young children.</li>
+<li><b>Medicines:</b> carry regular medicines in their original packaging with a doctor's prescription.</li>
+</ul>
+<p>Browse our <a href="/holiday-packages/">holiday packages</a> and latest <a href="/offers/">offers</a>, or read our <a href="/blog/senior-citizen-travel-tips/">senior citizen travel tips</a> if grandparents are joining you.</p>
+
+<h2>Plan your Singapore family holiday with The Real Tours and Travels</h2>
+<p>We help families from across India plan Singapore holidays – flights, family-friendly hotels, Sentosa and Universal Studios days, vegetarian and Jain meals, travel insurance and a clear visa document checklist for every family member. Share your dates, your city and who is travelling. Call or WhatsApp us on <b>98431 21212</b> and our team will plan the trip around your family.</p>
+""",
+"faqs": [
+["How many days are enough for a family trip to Singapore?", "Four to five days covers Marina Bay, Gardens by the Bay, Sentosa, Universal Studios and the Mandai wildlife parks at a relaxed pace. Add two or three more days to include Malaysia, Bali or Thailand."],
+["Do Indian children need a separate Singapore visa?", "Yes. Every family member, including infants, needs their own passport, visa application and SG Arrival Card."],
+["How early should we apply for a Singapore visa?", "Apply at least three to four weeks before travel, and earlier if you are travelling in the May–June summer holidays. Biometrics are not required."],
+["Is vegetarian food easy to find in Singapore?", "Yes. Little India and many restaurants across the city serve vegetarian Indian food, and Jain meals can be arranged at some restaurants with advance notice."]
+],
+"related": ["international-holiday-packages", "passport-visa-services", "travel-insurance"],
+},
+{
 "slug": "uk-visitor-visa-documents-for-indians",
 "img": "c-passport.jpg",
 "img_alt": "Indian passport and travel documents laid out on a table, ready for a UK visitor visa application",
