@@ -32,8 +32,8 @@ insert into public.agent_commission_rates(service) values ('flight'),('hotel'),(
 alter table public.agent_commission_rates enable row level security;
 revoke all on public.agent_commission_rates from anon, authenticated;
 grant select, update on public.agent_commission_rates to authenticated;
-create policy "admin or approved agent reads rates" on public.agent_commission_rates for select to authenticated
-  using (public.is_admin() or exists (select 1 from public.agents a where a.user_id=(select auth.uid()) and a.status='approved'));
+-- rates are office-only until the supplier tie-ups are done; agents do not see any percentage
+create policy "admin reads rates" on public.agent_commission_rates for select to authenticated using (public.is_admin());
 create policy "admin updates rates" on public.agent_commission_rates for update to authenticated using (public.is_admin()) with check (public.is_admin());
 
 create or replace function public.agent_wallets(p_agent uuid default auth.uid())

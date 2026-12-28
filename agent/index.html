@@ -210,7 +210,8 @@ window.rttClient().then(async c=>{
  }
  async function load(){
   const {data:w}=await c.rpc('agent_wallets');if(w){$('#w_cash').textContent=inr(w.cash);$('#w_com').textContent=inr(w.commission);$('#w_fy').textContent=' · earned this financial year '+inr(w.commission_fy);$('#pw_both').textContent=inr(Number(w.cash)+Number(w.commission));$('#pw_cash').textContent=inr(w.cash);$('#pw_com').textContent=inr(w.commission);}
-  const {data:rt}=await c.from('agent_commission_rates').select('*');const rl=Number(A.commission_pct)?[Number(A.commission_pct)+'% on every service']:SV.map(([k,n])=>{const x=(rt||[]).find(y=>y.service===k);return x&&Number(x.value)?n+' '+(x.kind==='pct'?Number(x.value)+'%':inr(x.value)):''}).filter(Boolean);
+  // agents cannot read the rates for now (database rule), so no percentage is shown
+  const {data:rt}=await c.from('agent_commission_rates').select('*');const rl=!(rt||[]).length?[]:Number(A.commission_pct)?[Number(A.commission_pct)+'% on every service']:SV.map(([k,n])=>{const x=(rt||[]).find(y=>y.service===k);return x&&Number(x.value)?n+' '+(x.kind==='pct'?Number(x.value)+'%':inr(x.value)):''}).filter(Boolean);
   $('#w_rates').textContent=rl.length?'Your commission: '+rl.join(' · ')+'. It is added to your commission balance as soon as the booking is confirmed, and you can use it for any booking with us.':'';
   fill($('#ag_brand'),A);$('#ag_prev').innerHTML=rttAgentHeader(A);
   const {data:docs}=await c.from('agent_documents').select('*').order('created_at');const D={};(docs||[]).forEach(d=>(D[d.booking_id]=D[d.booking_id]||[]).push(d));window.__agD=docs||[];
