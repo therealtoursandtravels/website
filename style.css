@@ -933,6 +933,7 @@ header.site .brand b{display:block;white-space:nowrap}
 
 .ag-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
 .ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ag-pw{position:relative;display:block}.ag-pw input{padding-right:54px!important}.ag-pw button{position:absolute;right:4px;top:0;bottom:0;margin:auto 0;width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}.ag-pw button[aria-pressed=true]{color:var(--red)}.ag-pw button[aria-pressed=false] .sl{display:none}.ag-form .ag-keep{display:flex;align-items:center;gap:10px;font-weight:500}.ag-form .ag-keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--red)}
 .ag-stat b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--red)}.ag-stat span{color:var(--muted);font-size:14px}
 .ag-form{display:grid;gap:12px}.ag-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
 .ag-form input,.ag-form select,.ag-form textarea{font:500 15.5px 'Jost',sans-serif;color:var(--ink);padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;min-width:0}

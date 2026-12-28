@@ -5,6 +5,7 @@ admin_agent_update, admin_agent_wallet, admin_agent_confirm."""
 AGENT_CSS = """
 .ag-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
 .ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ag-pw{position:relative;display:block}.ag-pw input{padding-right:54px!important}.ag-pw button{position:absolute;right:4px;top:0;bottom:0;margin:auto 0;width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}.ag-pw button[aria-pressed=true]{color:var(--red)}.ag-pw button[aria-pressed=false] .sl{display:none}.ag-form .ag-keep{display:flex;align-items:center;gap:10px;font-weight:500}.ag-form .ag-keep input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--red)}
 .ag-stat b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--red)}.ag-stat span{color:var(--muted);font-size:14px}
 .ag-form{display:grid;gap:12px}.ag-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
 .ag-form input,.ag-form select,.ag-form textarea{font:500 15.5px 'Jost',sans-serif;color:var(--ink);padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;min-width:0}
@@ -53,7 +54,8 @@ def agent_page(root, WA, PHONE, cta_band):
 <form class="ag-form" id="ag_login" role="tabpanel" aria-labelledby="agt_l" onsubmit="return false" novalidate>
 <label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="TRTT-XXXXXX"></label>
 <label>Email<input name="email" type="email" required autocomplete="username"></label>
-<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<label>Password<span class="ag-pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" id="ag_eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></span></label>
+<label class="ag-keep"><input type="checkbox" name="keep" checked> Save my login on this device</label>
 <button class="btn gold" type="submit">Log in</button><p class="ag-msg" role="status"></p>
 <p class="ag-lnk"><button type="button" id="ag_new">First login? Create your password</button><button type="button" id="ag_forgot">Forgot password?</button></p></form>
 <form class="ag-form" id="ag_reg" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
@@ -132,6 +134,9 @@ window.rttClient().then(async c=>{{
  async function render(){{
   const {{data:{{session}}}}=await c.auth.getSession();U=session&&session.user;
   if(!U)return show('#ag_out');
+  // "Save my login" was off: a new visit starts logged out
+  let one=false;try{{one=!!localStorage.getItem('rtt_agent_once')&&!sessionStorage.getItem('rtt_agent_tab')}}catch(_){{}}
+  if(one){{await c.auth.signOut();U=null;return show('#ag_out');}}
   const {{data}}=await c.from('agents').select('*').eq('user_id',U.id).maybeSingle();A=data;
   if(!A)return show('#ag_out');
   if(A.status!=='approved')return show('#ag_wait');
@@ -148,20 +153,25 @@ window.rttClient().then(async c=>{{
   $('#ag_tx').innerHTML=(tx||[]).length?tx.map(t=>'<tr><td>'+new Date(t.created_at).toLocaleDateString('en-IN',{{dateStyle:'medium'}})+'</td><td>'+'Agent wallet'+'</td><td>'+E(t.kind)+(t.note?'<br><small>'+E(t.note)+'</small>':'')+'</td><td>'+E(t.ref||'')+'</td><td class="'+(t.amount<0?'neg':'pos')+'">'+inr(t.amount)+'</td></tr>').join(''):'<tr><td colspan="5" class="meta">No transactions yet.</td></tr>';
  }}
  document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);}});
- document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{{await c.auth.signOut();render();}});
+ document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{{await c.auth.signOut();LF.password.value='';render();}});
  const LF=$('#ag_login'),lv=()=>({{code:LF.code.value.trim().toUpperCase(),email:LF.email.value.trim(),pw:LF.password.value}});
  let busy=false;
+ // saved login: agent code and email only. The password is kept by the phone's or browser's own password saver.
+ const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(_){{return null}}}},set:(k,v)=>{{try{{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}}catch(_){{}}}}}};
+ try{{const v=JSON.parse(st.get('rtt_agent_login')||'null');if(v){{if(!LF.code.value)LF.code.value=v.code||'';if(!LF.email.value)LF.email.value=v.email||'';}}if(st.get('rtt_agent_once'))LF.keep.checked=false;}}catch(_){{}}
+ const keep=v=>{{const k=LF.keep.checked;st.set('rtt_agent_login',k?JSON.stringify({{code:v.code,email:v.email}}):null);st.set('rtt_agent_once',k?null:'1');try{{sessionStorage.setItem('rtt_agent_tab','1')}}catch(_){{}}}};
+ $('#ag_eye').onclick=()=>{{const p=LF.password,on=p.type==='password',b=$('#ag_eye');p.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password');p.focus();}};
  LF.addEventListener('submit',async e=>{{e.preventDefault();const f=LF,v=lv();if(!v.code)return msg(f,'Please enter your agent code. You get it from us after approval.','err');if(!v.email||!v.pw)return msg(f,'Please enter your email and password.','err');
   msg(f,'Logging in…');busy=true;const {{error}}=await c.auth.signInWithPassword({{email:v.email,password:v.pw}});
   if(error){{busy=false;return msg(f,/confirm/i.test(error.message)?'Please open the link we emailed you first, then log in.':error.status===429?'Too many attempts. Please wait a minute and try again.':'Wrong email or password. First time here? Create your password below.','err');}}
   const {{data:ok}}=await c.rpc('agent_claim',{{p_code:v.code}});if(!ok)await c.auth.signOut();busy=false;
-  if(!ok){{show('#ag_out');return msg(f,'This agent code does not match this email, or it is not approved yet.','err');}}render();}});
+  if(!ok){{show('#ag_out');return msg(f,'This agent code does not match this email, or it is not approved yet.','err');}}keep(v);if(LF.password.type==='text')$('#ag_eye').click();render();}});
  $('#ag_new').onclick=async()=>{{const f=LF,v=lv();if(!v.code||!v.email)return msg(f,'Enter your agent code and email above, choose a password, then tap here again.','err');if(v.pw.length<8)return msg(f,'Choose a password of 8 characters or more, then tap here again.','err');
   msg(f,'Checking…');const {{data:ok}}=await c.rpc('agent_code_check',{{p_email:v.email,p_code:v.code}});if(!ok)return msg(f,'This agent code does not match this email, or it is not approved yet.','err');
   busy=true;const {{data,error}}=await c.auth.signUp({{email:v.email,password:v.pw,options:{{emailRedirectTo:location.origin+'/agent/'}}}});
   if(error){{busy=false;return msg(f,/registered|exists/i.test(error.message)?'This email already has a password. Log in with it, or tap Forgot password.':error.status===429?'Too many attempts. Please wait a few minutes.':'Could not create the password. Please try again.','err');}}
   if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){{busy=false;return msg(f,'This email already has a password. Log in with it, or tap Forgot password.','err');}}
-  if(data.session){{await c.rpc('agent_claim',{{p_code:v.code}});busy=false;return render();}}busy=false;msg(f,'We have emailed you a link. Open it, then log in here with your agent code.','ok');}};
+  keep(v);if(data.session){{await c.rpc('agent_claim',{{p_code:v.code}});busy=false;return render();}}busy=false;msg(f,'We have emailed you a link. Open it, then log in here with your agent code.','ok');}};
  $('#ag_forgot').onclick=async()=>{{const f=LF,v=lv();if(!v.email)return msg(f,'Enter your email above, then tap Forgot password.','err');const {{error}}=await c.auth.resetPasswordForEmail(v.email,{{redirectTo:location.origin+'/account/'}});msg(f,error?'Could not send the link. Please wait a few minutes and try again.':'If this email has a login, we have sent a link to set a new password. Then come back here to log in.',error?'err':'ok');}};
  let APP=null;
  $('#ag_reg').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,o={{}};['company','contact_name','phone','email','address','city','gstin','iata'].forEach(k=>o[k]=f[k].value.trim());o.has_gst=f.has_gst.value==='true';o.has_iata=f.has_iata.value==='true';
