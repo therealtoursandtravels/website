@@ -7,6 +7,9 @@ HIDE = """<script>(function(){var d=new Date(Date.now()+330*6e4).toISOString().s
 
 
 def section(root):
+    import season
+    if season.TODAY > NOTE_UNTIL:
+        return ""
     return f"""<section class="goasec" id="goa-offer"><div class="wrap"><div class="goa" data-goa-until="{UNTIL}">
 <img src="{root}img/h-goa.jpg" alt="Palm trees along a beach in Goa" width="1600" height="1000">
 <div class="goat"><span class="goak">Christmas &amp; New Year offer · 20–31 December 2026</span><h2>Book an international holiday, win a Goa getaway!</h2>
@@ -19,7 +22,10 @@ def section(root):
 
 
 def popup(root):
-    """Small bar on every page, once per visitor per day (not while the visitor is already reading the offer)."""
+    """Small bar on every page except home, once per visitor per day (not while the visitor is already reading the offer)."""
+    import season
+    if season.TODAY > UNTIL:
+        return ""
     return f"""<aside class="goap" id="goaPop" hidden aria-label="Christmas and New Year offer"><a href="{root}offers/#goa-offer"><b>Christmas &amp; New Year offer</b><span>Book an international holiday by 31 Dec, win a Goa stay</span><i>See the offer ›</i></a><button type="button" aria-label="Close offer">×</button></aside>
 <script>(function(){{var p=document.getElementById('goaPop'),d=new Date(Date.now()+330*6e4).toISOString().slice(0,10),K='trt_goa_pop';if(!p)return;
 if(d>'{UNTIL}'||document.getElementById('goa-offer')){{p.remove();return;}}

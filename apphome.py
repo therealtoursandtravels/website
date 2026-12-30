@@ -15,7 +15,7 @@ def _icons():
     return out
 
 
-BIG = [("Flights", "Flights"), ("Hotels", "Hotels"), ("Holiday Packages", "Holidays"), ("Visa", "Visa")]
+BIG = [("Flights", "Flights"), ("Hotels", "Hotels"), ("Holidays", "Holidays"), ("Visa", "Visa")]
 SMALL = [("Cruise", "Cruise"), ("Cars", "Cars"), ("Passport", "Passport"), ("Travel Insurance", "Insurance"),
          ("Forex", "Forex Card"), ("Customized Packages", "Customize Trip"), ("Jain Yatra", "Jain Yatra"), ("Offers", "Offers")]
 
@@ -116,7 +116,7 @@ def _drawer(root):
 <p class="ah-dw-v">The Real Tours and Travels · Estd. 1981<br>enquiry@therealtoursandtravels.com</p></aside></div>"""
 
 
-SERVICES = [("Flights", "Flights"), ("Hotels", "Hotels"), ("Holiday Packages", "Holidays"), ("Visa", "Visa"),
+SERVICES = [("Flights", "Flights"), ("Hotels", "Hotels"), ("Holidays", "Holidays"), ("Visa", "Visa"),
             ("Passport", "Passport"), ("Cruise", "Cruise"), ("Cars", "Cars"), ("Travel Insurance", "Insurance"),
             ("Forex", "Forex"), ("Customized Packages", "Custom Trip"), ("Jain Yatra", "Jain Yatra"), ("Offers", "Offers")]
 
@@ -155,13 +155,13 @@ def html(root=""):
         tickets += (f'<a class="ah-tk" href="{root}holiday-packages/"><img src="{root}img/{img}.jpg" alt="{p["name"]}" loading="lazy" width="300" height="200">'
                     f'<span class="ah-tk-b"><b>{p["name"]}</b><small>{sub}</small><i>View plan ›</i></span></a>')
     slides = "".join(f'<a class="ah-pc" data-until="{APP_UNTIL.get(title, "")}" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{title} – The Real Tours and Travels" loading="lazy"><em>{tag}</em>'
-                     f'<span><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>' for (_t, tag, title, line, cta, link, ph, _c) in SLIDES)
+                     f'<span><b>{title}</b><small>{line}</small><i>{cta} ›</i></span></a>' for (_t, tag, title, line, cta, link, ph, _c) in SLIDES if not APP_UNTIL.get(title) or APP_UNTIL[title] >= __import__("season").TODAY)
     occ = "".join(f'<a class="ah-oc" href="{root}{link}"><img src="{root}img/{ph}.jpg" alt="{t}" loading="lazy" width="56" height="56"><span><b>{t}</b><small>{d}</small></span><i>›</i></a>'
                   for t, d, link, ph in OCCASIONS if os.path.exists(os.path.join(HERE, "img", ph + ".jpg")))
     heroes = json.dumps([[f"{root}img/{h}-m.webp", n] for h, n in HERO_PHOTOS if os.path.exists(os.path.join(HERE, "img", h + ".jpg"))])
     idx = json.dumps(_search_index(icons), ensure_ascii=False)
     from visa import SB_URL as SBU, SB_KEY as SBK
-    return f"""<section class="app-home" aria-label="App home">
+    page = f"""<section class="app-home" aria-label="App home">
 <div class="ah-hero" id="ahHero"><div class="ah-ph"><img id="ahPh" alt="Holiday destination photo"></div>
 <div class="ah-hero-t"><p class="ah-hi"><span id="ahHi">Namaste</span>, <span id="ahNm">traveller</span></p><h2>Where shall we take you next?</h2><p class="ah-pl" id="ahPl">📍 Kashmir</p></div>
 <form class="ah-search" id="ahSearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -202,6 +202,11 @@ bars();auto();
 const W=document.getElementById('ahDw');document.body.appendChild(W);function dw(o){{W.hidden=!o;document.documentElement.classList.toggle('dw-open',o);}}W.addEventListener('click',e=>{{if(e.target.hasAttribute('data-x'))dw(false);}});
 const r=document.querySelector('header.site .hrow');if(r&&!document.querySelector('.ah-burger')){{const b=document.createElement('button');b.type='button';b.className='ah-burger';b.setAttribute('aria-label','Menu');b.innerHTML='<i></i><i></i><i></i>';b.onclick=()=>dw(true);r.prepend(b);}}
 }})();</script>"""
+    # Only the app opens this part. On the website it stays as unread text, so visitors, screen readers and Google do not get every offer twice.
+    safe = page.replace("</script", "<\\/script").replace("<!--", "<\\!--")
+    return ('<script type="text/plain" id="ahT">' + safe + "</script><script>(function(){var t=document.getElementById('ahT');"
+            "if(document.documentElement.classList.contains('is-app')){var r=document.createRange();r.selectNode(t);"
+            "t.parentNode.insertBefore(r.createContextualFragment(t.textContent.replace(/<\\\\\\//g,'</').replace(/<\\\\!--/g,'<!--')),t);}t.remove();})();</script>")
 
 
 CSS = """

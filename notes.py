@@ -92,7 +92,7 @@ TOUR_MAP = {"dubai-tour-package": "dubai-uae", "thailand-tour-package": "thailan
 
 CASH_JS = r"""<script>(function(){var D=__D__,T=__T__;
 var m=location.pathname.match(/^\/(visa|tours)\/([^\/]+)\//),k=m?(m[1]==='tours'?(T[m[2]]||'india'):m[2]):'';
-var host=document.querySelector('.vnwrap'),inHero=null;if(!host){inHero=document.querySelector('main .hero .wrap > div');if(!inHero){host=document.querySelector('main > section');if(!host)return;}}
+var host=document.querySelector('.vnwrap'),inHero=null;if(!host&&location.pathname==='/')host=document.querySelector('.fsec');if(!host){inHero=document.querySelector('main .hero .wrap > div');if(!inHero){host=document.querySelector('main > section');if(!host)return;}}
 var opts=Object.keys(D).sort(function(a,b){return D[a][0]<D[b][0]?-1:1;}).map(function(x){return '<option value="'+x+'"'+(x===k?' selected':'')+'>'+D[x][0]+'</option>';}).join('');opts='<option value="india"'+(k==='india'?' selected':'')+'>Within India (domestic travel)</option>'+opts;
 var s=document.createElement('div');s.style.padding='0 0 10px';
 s.innerHTML='<div class="wrap"><details class="mynote cashbox"><summary>💵 <b>'+(k==='india'?'Cash you can carry within India':k&&D[k]?'Cash you can carry to '+D[k][0]:'How much cash can I carry abroad?')+'</b> – per person <span class="rd">· '+(k&&(D[k]||k==='india')?'Read':'Check')+'</span></summary></details></div>';

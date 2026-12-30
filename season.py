@@ -1,18 +1,22 @@
-"""Seasonal banners – THE file to edit in every weekly refresh (then log it in weekly_refresh.json and run build.py).
-HERO   = home page slideshow          OFFERS = slideshow on /offers/
-STRIP  = "Where to go" cards on home  (the app home slideshow is SLIDES in apphome.py)
+"""Seasonal content – THE file to edit in every weekly refresh (then log it in weekly_refresh.json and run build.py).
+HERO    = the one photo, headline and button on top of the home page (kept to one of each: owner, 30 Dec 2026)
+DEALS   = offer cards on the home page      STRIP = "Where to go" cards      SPECIAL = our speciality tours (home page)
+OFFERS  = slideshow on /offers/             (the app home slideshow is SLIDES in apphome.py)
+ONE CARD PER OFFER on the home page: a place or offer may appear in only one of DEALS, STRIP and SPECIAL. The build stops if a link repeats.
 Rules: no prices, no new discounts, only coupons that are active in Supabase and never print the code itself (customers log in to see it); photos must be from the place named.
-`until` (YYYY-MM-DD) hides a banner by itself after that date; "" = no end date."""
+`until` (YYYY-MM-DD) is the last day of an offer. It hides by itself at midnight India time and the next build leaves it out for good. Every seasonal offer must have one."""
+import datetime
 
-# (tag, headline, line, button, link, photo in img/, photo description, until)
-HERO = [
- ("Christmas & New Year offer", "Book an international holiday, win a Goa getaway!", "Enter the lucky draw – book by 31 Dec", "See the offer", "offers/#goa-offer", "h-goa", "Palm trees along a beach in Goa", "2026-12-31"),
- ("Republic Day · 23–26 January", "Take Monday off. Get four days in Rajasthan.", "Lake palaces in Udaipur, the fort in Jodhpur and cool, sunny days. Long-weekend hotels fill early, so plan now.", "See Rajasthan trips", "tours/rajasthan-tour-package/", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-22"),
- ("Snow season", "January is Gulmarg's snow month.", "Ride the gondola, play in the snow and warm up on a Srinagar houseboat.", "See Kashmir trips", "tours/kashmir-tour-package/", "h-kashmir", "Gulmarg gondola over the snow, Kashmir", ""),
- ("Winter sun", "Swap your sweater for the Andaman sea.", "Havelock's beaches, Neil Island's coral and short ferry rides that suit children and grandparents.", "See Andaman trips", "tours/andaman-tour-package/", "h-andaman", "Beach on Havelock Island, Andaman", ""),
- ("Planned around you", "Vietnam, with your kind of food.", "Hanoi, Ha Long Bay and Da Nang at your pace, with vegetarian and Jain meals arranged.", "Plan my Vietnam trip", "customize-your-package/", "h-vietnam", "Ha Long Bay, Vietnam", ""),
- ("Jain yatra", "Travel with Maharaj. Eat pure Jain food every day.", "Palitana, Shikharji, Girnar and more, with meals cooked fresh for your group.", "View Jain yatras", "jain-yatra-tours-with-maharaj/", "h-jain", "Carved Jain temple in India", ""),
-]
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).strftime("%Y-%m-%d")
+
+
+def live(rows, pos=-1):
+    """Leaves out everything whose last day is over."""
+    return [x for x in rows if not x[pos] or x[pos] >= TODAY]
+
+
+# photo in img/, photo description, headline, button, link
+HERO = ("h-kashmir", "Gulmarg gondola over the snow, Kashmir", "Your Travel Agency for All Your Travel Needs, Across India &amp; Abroad", "Plan my holiday", "customize-your-package/")
 
 OFFERS = [
  ("Republic Day weekend", "A members' coupon for 23–26 January trips", "Book by 20 January. Log in or register to get your code.", "Get my code", "#ofList", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-20"),
@@ -22,16 +26,25 @@ OFFERS = [
 
 # (when, place, line, link, photo, photo description)
 STRIP = [
- ("January – February", "Dubai", "Pleasant weather for the desert safari and evenings outdoors.", "tours/dubai-tour-package/", "h-dubai", "Dubai skyline"),
+ ("January – February", "Gulmarg, Kashmir", "The snow months. Ride the gondola and stay on a houseboat.", "tours/kashmir-tour-package/", "c-kashmir", "Snow in Kashmir"),
+ ("January – March", "Andaman", "Havelock's beaches and short ferry rides that suit the whole family.", "tours/andaman-tour-package/", "h-andaman", "Beach on Havelock Island, Andaman"),
  ("January – March", "Kerala", "Houseboats, tea hills and dry, sunny days before the summer heat.", "tours/kerala-tour-package/", "g-kerala", "Houseboat on the Kerala backwaters"),
- ("February – April", "Vietnam", "Ha Long Bay, Hoi An and Da Nang. Check the visa documents first.", "visa/vietnam/", "c-vietnam", "Ha Long Bay, Vietnam"),
- ("Plan now for May", "Switzerland & Europe", "Summer visa appointments go quickly. Start your papers in January.", "tours/europe-tour-package/", "g-swiss", "Lakeside village in Switzerland"),
+ ("February – April", "Vietnam", "Ha Long Bay, Hoi An and Da Nang, with vegetarian and Jain meals arranged.", "customize-your-package/", "c-vietnam", "Ha Long Bay, Vietnam"),
+]
+
+# Our speciality tours: (headline, line, link text, link, photo)
+SPECIAL = [
+ ("Jain Yatra with our own Maharaj", "Palitana, Shikharji, Girnar and more, with pure Jain food cooked fresh every day.", "See Jain yatras", "jain-yatra-tours-with-maharaj/", "h-jain"),
+ ("Europe packages", "Paris, Switzerland and beyond. Summer visa appointments go quickly, so start in January.", "See the Europe plan", "tours/europe-tour-package/", "h-swiss"),
+ ("Senior citizen tours", "Shorter drives, fewer hotel changes and wheelchair help at airports.", "See senior tours", "senior-citizen-tours/", "c-senior"),
+ ("Group tours", "For families, societies and friends. Join a group or travel in your own.", "See group tours", "group-tours/", "h-group"),
 ]
 STRIP_TITLE = "Where to go from January to May"
 
 # Offer cards right under the search box on the home page. Only real offers that are running now (coupons must be active in Supabase).
 # (small label, headline, line, link text, link, until)
 DEALS = [
+ ("Till 31 December", "Win a Goa getaway", "Book an international holiday and enter our lucky draw.", "See the offer", "offers/#goa-offer", "2026-12-31"),
  ("Best price", "Seen a lower price elsewhere?", "Show us the quote. We will try to beat it.", "Send my quote", "beat-my-quote/", ""),
  ("Till 10 January", "₹500 off winter holidays", "On holiday packages of ₹40,000 or more.", "Log in for the code", "offers/#ofList", "2027-01-10"),
  ("Till 20 January", "₹300 off Republic Day trips", "Travel 23–26 January, bookings of ₹15,000 or more.", "Log in for the code", "offers/#ofList", "2027-01-20"),
@@ -41,19 +54,22 @@ DEALS = [
 
 from html import escape as E
 
-FIRST_PHOTO = HERO[0][5]
-
-
 def _until(u):
     return f' data-until="{u}"' if u else ""
 
 
 def hero(root=""):
-    """Background photos + rotating headlines for the home page. The h1 stays fixed for Google."""
-    bg = "".join(f'<img class="{"on" if i == 0 else ""}" data-src="{root}img/{s[5]}.webp" alt="{E(s[6])}" width="1600" height="1000"{_until(s[7])}>' for i, s in enumerate(HERO))
-    sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{root}{t[4]}">{E(t[3])}</a></div>' for i, t in enumerate(HERO))
-    return (f'<div class="rs-bg">{bg}</div>',
-            f'<div class="rs-stage" aria-label="Holiday ideas this season">{sl}</div><div class="rs-dots"></div>')
+    """One photo, one headline (the page's h1) and one button. The search box follows straight after it."""
+    ph, alt, head, btn, link = HERO
+    return (f'<section class="hero home-hero hone"><img class="hone-bg" src="{root}img/{ph}.webp" srcset="{root}img/{ph}-m.webp 900w, {root}img/{ph}.webp 1600w" sizes="100vw" alt="{E(alt)}" width="1600" height="1000" fetchpriority="high">'
+            f'<div class="wrap homecpt"><div><h1>{head}</h1><a class="btn gold" href="{root}{link}">{E(btn)}</a></div></div></section>')
+
+
+def special(root=""):
+    c = "".join(f'<a class="fcard" href="{root}{l}" style="--fi:url({root}img/{p}.jpg)"><h3>{E(h)}</h3><p>{E(d)}</p><em>{E(a)} ›</em></a>' for h, d, a, l, p in SPECIAL)
+    links = [x[4].split("#")[0] for x in live(DEALS) if not x[4].startswith(("offers/", "account/"))] + [x[3] for x in STRIP] + [x[3] for x in SPECIAL]
+    assert len(links) == len(set(links)), "season.py: the same offer or place is on the home page twice"
+    return f'<section class="spc"><div class="wrap"><h2>Our speciality tours</h2><div class="feat2">{c}</div></div></section>'
 
 
 def strip(root=""):
@@ -63,13 +79,13 @@ def strip(root=""):
 
 def deals(root=""):
     """Offers beside the search box. Expired cards remove themselves; the row keeps the first four that are left."""
-    c = "".join(f'<a class="dlc{" dl1" if i == 0 else ""}" href="{root}{l}"{_until(u)}><small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span><i>{E(a)} ›</i></a>' for i, (k, h, t, a, l, u) in enumerate(DEALS))
+    c = "".join(f'<a class="dlc{" dl1" if i == 0 else ""}" href="{root}{l}"{_until(u)}><small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span><i>{E(a)} ›</i></a>' for i, (k, h, t, a, l, u) in enumerate(live(DEALS)))
     return (f'<div class="dls" aria-label="Offers running now"><div class="dlh"><h2>Offers for you</h2><a href="{root}offers/">All offers ›</a></div><div class="dlg">{c}</div></div>'
             "<script>(function(){var d=new Date(Date.now()+330*6e4).toISOString().slice(0,10),g=document.querySelector('.dlg');g.querySelectorAll('[data-until]').forEach(function(x){if(x.dataset.until<d)x.remove();});[].slice.call(g.children,4).forEach(function(x){x.remove();});})();</script>")
 
 
 def offers(root):
-    sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><img src="{root}img/{t[5]}.jpg" alt="{E(t[6])}"{"" if i == 0 else " loading=lazy"} width="1600" height="1000"><div><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{t[4] if t[4].startswith("#") else root + t[4]}">{E(t[3])}</a></div></div>' for i, t in enumerate(OFFERS))
+    sl = "".join(f'<div class="rs{" on" if i == 0 else ""}"{_until(t[7])}><img src="{root}img/{t[5]}.jpg" alt="{E(t[6])}"{"" if i == 0 else " loading=lazy"} width="1600" height="1000"><div><span class="rs-tag">{E(t[0])}</span><h2>{E(t[1])}</h2><span class="rs-line">{E(t[2])}</span><a class="btn gold" href="{t[4] if t[4].startswith("#") else root + t[4]}">{E(t[3])}</a></div></div>' for i, t in enumerate(live(OFFERS)))
     return f'<div class="rs-box" data-rs><div class="rs-stage" aria-label="Current offers">{sl}</div><div class="rs-dots"></div></div>{JS}'
 
 
@@ -88,6 +104,16 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function()
 });</script>"""
 
 CSS = """
+.hero.home-hero.hone{padding:0!important;min-height:0!important;overflow:hidden}.hone-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hone.home-hero:has(.homecpt):before{display:none!important}.hero.home-hero.hone:has(.homecpt):after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.84) 45%,rgba(255,255,255,.1) 80%)!important}
+.hone .homecpt{padding-top:44px!important;padding-bottom:112px!important}.hone .homecpt h1{font-size:clamp(27px,3.1vw,42px)!important;line-height:1.16;max-width:680px;margin:0 0 18px!important;color:var(--wine);text-wrap:balance}
+.hone .homecpt .btn{background:#9b3a3f;border-color:#9b3a3f;box-shadow:none;padding:12px 24px;font-size:16px}
+.spc{padding:34px 0 40px!important}.spc h2{font-size:clamp(24px,2.6vw,32px);margin:0;text-align:left}.spc .feat2{grid-template-columns:repeat(4,1fr);margin-top:16px}
+.svcmore{margin-top:22px}.svcmore>summary{list-style:none;cursor:pointer;margin:0 auto;width:max-content;max-width:100%;border:1.5px solid #9b3a3f;color:#9b3a3f;border-radius:999px;padding:12px 26px;font-weight:600}.svcmore>summary::-webkit-details-marker{display:none}.svcmore[open]>summary{margin-bottom:22px}
+@media(max-width:1000px){.spc .feat2{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero.home-hero.hone:has(.homecpt):after{background:linear-gradient(180deg,rgba(40,32,34,.34),rgba(40,32,34,.72))!important}.hone .homecpt{padding-top:22px!important;padding-bottom:62px!important}.hone .homecpt h1{color:#fff;font-size:25px!important;margin-bottom:14px!important}.hone .homecpt .btn{padding:10px 20px;font-size:15px}
+.home-hero.hone:has(.homecpt)+.fsec{margin-top:-40px}}
+@media(max-width:560px){.spc .feat2{grid-template-columns:1fr}.spc .fcard{min-height:200px!important}}
 .rs-bg{position:absolute;inset:0}.rs-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.rs-bg img.on{opacity:1}.rs-bg img[src*=andaman]{object-position:50% 88%}
 .rs-stage{display:grid}.rs{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s}.rs.on{opacity:1;visibility:visible}
 .homecpt h1.rs-h1{font-family:inherit;font-size:15px!important;font-weight:500;line-height:1.5;color:#4a4546;margin:0 0 14px!important}

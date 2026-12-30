@@ -1,6 +1,16 @@
 {
- "about": "Log of the weekly website refresh. Read this first and do not repeat last week's themes. Banner text lives in season.py; app slides in apphome.py (SLIDES).",
+ "about": "Log of the weekly website refresh. Read this first and do not repeat last week's themes. All seasonal content is in season.py; app slides in apphome.py (SLIDES).",
  "weeks": [
+  {
+   "date": "2026-12-30",
+   "note": "Owner's cleanup list (30 Dec 2026), keep it this way: menu = 6 items + More; home page top = ONE photo, ONE headline, ONE button (HERO in season.py, no slideshow), then the search box; every offer or place has only ONE card on the home page (DEALS, STRIP, SPECIAL; the build stops on a repeat); every seasonal offer needs an `until` date and disappears by itself. Extra form fields go inside More options. For the weekly refresh change the HERO photo, DEALS, STRIP and OFFERS.",
+   "home_strip": [
+    "Gulmarg",
+    "Andaman",
+    "Kerala",
+    "Vietnam"
+   ]
+  },
   {
    "date": "2026-12-26",
    "note": "Owner request, not the weekly run: offer cards under the home search box (DEALS in season.py), new page /beat-my-quote/ (beat.py), link on /offers/ and /flights-hotels/, app slide. Keep DEALS to offers that are really running; themes of 2026-12-19 are still live."
