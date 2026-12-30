@@ -523,7 +523,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <meta property="og:locale" content="en_IN"><meta property="og:image:alt" content="{NAME}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{sh_title}"><meta name="twitter:description" content="{sh_desc}"><meta name="twitter:image" content="{og}">
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff">{'<meta name="business-profile-verification" content="uuzp6Vtt-9K2dIte9un4TlglvTs1KwsHsgHvXhda_8A">' if path == "/" else ""}
 {pwa.HEAD}
 {apphome.HEAD_JS}
 {account.SITE_JS}
