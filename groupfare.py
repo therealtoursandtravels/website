@@ -6,9 +6,11 @@ SHORT = ["Non-refundable, non-changeable and non-cancellable after booking",
          "Web check-in is compulsory, and airline charges may apply",
          "Check the airport: Mumbai or Navi Mumbai, Goa Dabolim or Goa Mopa"]
 
-def notice(root, agent=False):
-    who = "Tell your client before you book" if agent else "Please read before you book"
-    return f"""<div class="gfn" role="note"><b>Group fare tickets: {who[0].lower()+who[1:]}</b><p>Some of our lower fares are group fares. We always tell you when a fare is a group fare.</p><ul>{''.join(f'<li>{x}</li>' for x in SHORT)}</ul><a href="{root}group-fare-rules/">Read the full group fare rules</a></div>"""
+def popup(root):
+    """rttGroupFare(yes, agent): shown only when someone picks a group fare ticket. Nothing about group fares shows on the pages themselves."""
+    li = "".join(f"<li>{x}</li>" for x in SHORT)
+    return f"""<dialog class="gfd" id="gfd" aria-labelledby="gfd_t"><h3 id="gfd_t" tabindex="-1" autofocus>This is a group fare ticket</h3><p id="gfd_p"></p><ul>{li}</ul><a href="{root}group-fare-rules/" target="_blank" rel="noopener">Read the full rules</a><div class="gfd-b"><button type="button" class="btn gold" data-y>I agree, continue</button><button type="button" class="btn outline" data-n>Choose another flight</button></div></dialog>
+<script>window.rttGroupFare=(yes,agent)=>{{const d=document.getElementById('gfd');document.getElementById('gfd_p').textContent=agent?'Please tell your client these rules before you book.':'Please read these rules before you book.';d.querySelector('[data-y]').onclick=()=>{{d.close();yes();}};d.querySelector('[data-n]').onclick=()=>d.close();d.showModal();}};</script>"""
 
 PAGE = """
 <p>Group fares (also called series fares) are seats booked in bulk on selected flights and dates. They can cost less than regular fares, but the rules are stricter. We tell you when a fare is a group fare, and these rules apply to it whether you book as a customer or as a travel agent.</p>
@@ -18,4 +20,4 @@ PAGE = """
 <h2>If the airline changes or cancels the flight</h2><p>Airlines can change timings or cancel a flight. We will pass on any update we receive, but please also check directly with the airline before you leave for the airport. If the airline cancels the flight, we will pass on the refund or other option given for your ticket, as per the airline's rules and the law.</p>
 <h2>For travel agents</h2><ul class="ticks"><li>Share these rules with your client and get their agreement before you send us the booking.</li><li>Do not advertise a group fare on fare comparison websites. Airlines can charge a penalty for this.</li></ul>
 <p>These rules apply along with our <a href="../terms/">Terms &amp; Conditions</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>. If you want a ticket that can be changed or cancelled, ask us for a regular fare.</p>"""
-CSS = """.gfn{margin:14px 0 0;padding:14px 16px;border:1px solid #e3d3d4;border-left:4px solid var(--red);border-radius:12px;background:#fbf6f6;font-size:14px;line-height:1.55;text-align:left}.gfn b{color:var(--wine)}.gfn p{margin:4px 0 6px}.gfn ul{margin:0 0 8px;padding-left:18px}.gfn li{margin:2px 0}.gfn a{font-weight:600;text-decoration:underline}"""
+CSS = """.gfd{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:18px;padding:22px;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:15px;line-height:1.5}.gfd::backdrop{background:rgba(30,20,20,.55)}.gfd h3{outline:0;margin:0 0 6px;color:var(--wine)}.gfd p{margin:0 0 10px}.gfd ul{margin:0 0 12px;padding-left:20px}.gfd li{margin:5px 0}.gfd a{font-weight:600;text-decoration:underline}.gfd-b .outline{background:#fff}.gfd-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.gfd-b .btn{border:1px solid var(--red);flex:1 1 170px;justify-content:center;text-align:center}"""

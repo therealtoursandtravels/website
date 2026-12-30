@@ -149,7 +149,7 @@ def price_box(rate, wa, label):
     if g is not None or gt:
         rows += f'<div class="vrow"><span>{label}</span><b>{inr(g) if g is not None else gt}</b></div>' + (f'<small>{gn}</small>' if gn else "")
     incl = (rate or {}).get("service_incl_gst"); per = (rate or {}).get("per") or "per form"
-    rows += (f'<div class="vrow"><span>Our service charge</span><b>{inr(sc)} <em>{per} · {"incl. GST" if incl else "+ 18% GST"}</em></b></div>' if sc is not None
+    rows += (f'<div class="vrow"><span>Our service charge</span><b>{inr(sc)} <em>{per} · {"incl. taxes" if incl else "+ taxes"}</em></b></div>' if sc is not None
              else '<div class="vrow"><span>Our service charge</span><b class="ask">on request</b></div>')
     return f'<div class="vprice vrates"><div class="vrt">{rows}</div><a class="btn gold" href="{wa}" target="_blank" rel="noopener">Apply / Enquire</a></div>'
 
@@ -244,7 +244,7 @@ $('vfind').addEventListener('submit',()=>{{msg.className='vmsg';msg.textContent=
   '<div class="vcprice'+(o.price?' vcp2':'')+'">'+p+'</div>'+
   '<details class="vcdocs"><summary>📄 Document checklist</summary><ul class="ticks">'+(dl||'<li>We share the exact checklist on WhatsApp.</li>')+'</ul></details>'+
   '<div class="vcbtn"><button type="button" class="btn outline" data-share="'+i+'">Share quote</button>'+(o.price?'':'<a class="btn ghost" target="_blank" rel="noopener" href="'+wa('Hi The Real Tours and Travels, please share the price for: '+r.n+' – '+o.name+' ('+o.entry+'), jurisdiction '+j.value+'. Travellers:  Travel date: ')+'">Get price</a>')+'<button type="button" class="btn gold" data-apply="'+i+'">Apply now</button></div></article>';}}).join('')+
-  '<p class="meta vfnote">Visa price per applicant includes the embassy / government fee unless stated otherwise. Our service charge of ₹250 + 18% GST per applicant is shown separately. Embassy fees and processing times are set by the embassy and can change – we confirm everything before you pay.</p>';
+  '<p class="meta vfnote">Visa price per applicant includes the embassy / government fee unless stated otherwise. Our service charge of ₹250 + taxes per applicant is shown separately. Embassy fees and processing times are set by the embassy and can change – we confirm everything before you pay.</p>';
  out.scrollIntoView({{behavior:'smooth',block:'start'}});
  out.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{{const o=r.o[b.dataset.share];
   const t=r.n+' – '+o.name+'\\nEntry: '+o.entry+'\\nStay: '+o.stay+'\\nValidity: '+o.validity+'\\nProcessing: '+o.proc+'\\nVisa price: '+(o.price?inr(o.price)+' per applicant'+(D.sc?'\\nService charge: '+inr(D.sc)+' + '+D.gst+'% GST per applicant\\nTotal: '+inr(o.price+Math.round(D.sc*(1+D.gst/100)))+' per applicant':'')+(o.note?' ('+o.note+')':''):'on request')+'\\n\\nThe Real Tours and Travels · Call/WhatsApp 98431 21212\\nwww.therealtoursandtravels.com/visa/';
@@ -282,7 +282,7 @@ def visa_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band, mode="visa"):
         panels += f"""<div class="vpanel" data-c="{c}"{'' if i==0 else ' hidden'}>
 <div class="vhead"><div><h3>{f} {n}</h3>{badges}{f'<p class="meta">{how}</p>' if P else ''}{f'<p class="vwhen">⏱️ <b>When to apply:</b> {WHEN[c]}.</p>' if (not P and c in WHEN) else ''}{f'<p class="vwhen">⏱️ <b>When to apply:</b> {CARD_WHEN[c]}.</p>' if (not P and c in CARD_WHEN) else ''}{f'<p class="vwhen">⚡ <b>Express visa:</b> {EXPRESS[c]}.</p>' if (not P and c in EXPRESS) else ''}{f'<p class="vwhen">🖐️ <b>Biometrics:</b> {BIOMETRICS[c]}.</p>' if (not P and c in BIOMETRICS) else ''}</div>
 {pass_box(c, RATES[c]) if (P and RATES.get(c) and RATES[c].get("govt_fee") is not None) else price_box(RATES.get(c), wa_free(n, card) if free else wa, "Government fee" if P else "Embassy / visa fee")}</div>
-<p class="meta" style="margin:8px 0 0">{"Price = our service fee + 18% GST." if free else ("Tap <b>Apply now</b> to upload your documents and pay online." if P else "Price = government / embassy fee (no GST) + our service fee + 18% GST on the service fee. Rupee amounts are approximate – the embassy charges at its exchange rate on the day.")}</p><h4>Documents required</h4><ul class="ticks">{lis}</ul>
+<p class="meta" style="margin:8px 0 0">{"Price = our service fee + taxes." if free else ("Tap <b>Apply now</b> to upload your documents and pay online." if P else "Price = government / embassy fee + our service fee + taxes. Rupee amounts are approximate – the embassy charges at its exchange rate on the day.")}</p><h4>Documents required</h4><ul class="ticks">{lis}</ul>
 {"" if P or free or not card else f'<p class="meta">📲 The {card} is also required before you land.</p>'}<p class="meta">{"Requirements are set by Passport Seva (Ministry of External Affairs) and can change. We confirm the final checklist for your case before you apply." if P else "Rules for Indian passport holders – last checked November 2026 and reviewed every week. Requirements can change and may differ for business, student or family visits; we confirm the final checklist for your case before you travel."}</p>
 {'<p class="meta">🛡️ Schengen visas need travel insurance with at least €30,000 medical cover. <a href="../insurance/?cover=schengen#ins-form">Get a Schengen insurance quote →</a></p>' if c=="schengen" and not P else ""}{"" if free else f'<p><a class="btn outline" href="#upload" data-pick="{c}">Upload documents for {n}</a></p>'}</div>"""
     opts = "".join(f'<option value="{n}">{n}</option>' for (_,_,n,_,_) in ITEMS) + ('' if P else '<option value="Other">Other country – type below</option>')
@@ -296,13 +296,13 @@ def visa_page(PHONE, PHONE_RAW, EMAIL, seal, cta_band, mode="visa"):
 <div class="vother"><label>Which country are you visiting?<input id="voc_country" maxlength="60" autocomplete="off" placeholder="e.g. Japan, Taiwan, Cambodia"></label>
 <a class="btn gold" id="voc_wa" href="https://wa.me/919843121212" target="_blank" rel="noopener">Request Price</a></div>
 <p id="voc_msg" class="vmsg" role="status" aria-live="polite"></p>
-<p class="meta" style="margin:8px 0 0">Price = our service fee + 18% GST. We confirm exactly what is required for your trip before we apply.</p></div>"""
+<p class="meta" style="margin:8px 0 0">Price = our service fee + taxes. We confirm exactly what is required for your trip before we apply.</p></div>"""
         panels += f"""<div class="vpanel" data-c="other" hidden>
 <div class="vhead"><div><h3>🌐 Other country</h3><p class="meta">Travelling somewhere not listed above? Type the country – our visa team will send you the exact documents, fee and processing time for it.</p></div></div>
 <div class="vother"><label>Which country are you visiting?<input id="vo_country" maxlength="60" autocomplete="off" placeholder="e.g. Kenya, Bhutan, Brazil, South Korea"></label>
 <a class="btn gold" id="vo_wa" href="https://wa.me/919843121212" target="_blank" rel="noopener">Request checklist &amp; price</a></div>
 <p id="vo_msg" class="vmsg" role="status" aria-live="polite"></p>
-<p class="meta" style="margin:8px 0 0">Price = government / embassy fee (no GST) + our service fee + 18% GST on the service fee. Requirements differ by country and visa type – we confirm the final checklist for your case before you apply.</p>
+<p class="meta" style="margin:8px 0 0">Price = government / embassy fee + our service fee + taxes. Requirements differ by country and visa type – we confirm the final checklist for your case before you apply.</p>
 <p><a class="btn outline" href="#upload" id="vo_up">Upload documents for this country</a></p></div>"""
     T = dict(
       crumb="Passport Services" if P else "Visa Services",

@@ -1,4 +1,4 @@
-.gfn{margin:14px 0 0;padding:14px 16px;border:1px solid #e3d3d4;border-left:4px solid var(--red);border-radius:12px;background:#fbf6f6;font-size:14px;line-height:1.55;text-align:left}.gfn b{color:var(--wine)}.gfn p{margin:4px 0 6px}.gfn ul{margin:0 0 8px;padding-left:18px}.gfn li{margin:2px 0}.gfn a{font-weight:600;text-decoration:underline}
+.gfd{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:18px;padding:22px;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:15px;line-height:1.5}.gfd::backdrop{background:rgba(30,20,20,.55)}.gfd h3{outline:0;margin:0 0 6px;color:var(--wine)}.gfd p{margin:0 0 10px}.gfd ul{margin:0 0 12px;padding-left:20px}.gfd li{margin:5px 0}.gfd a{font-weight:600;text-decoration:underline}.gfd-b .outline{background:#fff}.gfd-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.gfd-b .btn{border:1px solid var(--red);flex:1 1 170px;justify-content:center;text-align:center}
 .tsec{padding-top:28px!important}
 .tgrid{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
 .tmain h2{margin:26px 0 10px;font-size:clamp(22px,2.6vw,28px)}
@@ -332,7 +332,7 @@ footer .fcon h4{margin-top:22px}footer dl{margin:0 0 18px}footer dt{font-size:13
 .fpriv,.vpriv{margin:2px 0 0;font-size:12.5px;color:var(--muted)}.fpriv a,.vpriv a{color:var(--crimson)}
 .fages{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
 .fagesel{display:flex;flex-wrap:wrap;gap:6px}.fagesel select{font:500 14.5px 'Jost',sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-.gstline{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
 .btabs{display:flex;gap:6px;margin:-4px 0 14px;border-bottom:1px solid var(--line)}
 .btab{border:0;background:none;font:600 16px 'Jost',sans-serif;color:var(--muted);padding:8px 16px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .btab.on{color:var(--crimson);border-bottom-color:var(--red)}

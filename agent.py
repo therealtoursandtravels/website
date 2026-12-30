@@ -92,7 +92,6 @@ def agent_page(root, WA, PHONE, cta_band):
 <label>Travel date<input name="travel_date" type="date"></label></div>
 <div class="ag-row"><label>Number of travellers<input name="pax" type="number" min="1" max="500" value="2"></label><label>Client / lead passenger name<input name="client_name" maxlength="120"></label></div>
 <label>Details*<textarea name="details" rows="4" maxlength="2000" required placeholder="Route & dates, flight / hotel preference, package name, room type, special requests…"></textarea></label>
-<div id="ag_gf">{groupfare.notice(root, True)}</div>
 <fieldset class="ag-pay"><legend>Pay from</legend>
 <label><input type="radio" name="pay_with" value="both" checked><span><b>Wallet + commission together</b><small>Commission is used first, the rest from your wallet</small></span><em id="pw_both"></em></label>
 <label><input type="radio" name="pay_with" value="cash"><span><b>Agent wallet only</b><small>Your commission stays for later</small></span><em id="pw_cash"></em></label>
@@ -115,14 +114,14 @@ def agent_page(root, WA, PHONE, cta_band):
 <section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
 <p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code. You can log in only with that code. Need help? Call or WhatsApp {PHONE}.</p></div></section>
-<script src="/js/agentdoc.js?v=1"></script>
+{groupfare.popup(root)}<script src="/js/agentdoc.js?v=1"></script>
 <script>
 (function(){{
 const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b.dataset.pick===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);}});['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=x!==k);document.getElementById('ag_ty').hidden=true;}};
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
 if(location.hash==='#register')pick('reg');
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
-const gs=$('#ag_book').service,gf=()=>{{$('#ag_gf').hidden=gs.value!=='flight';}};gs.addEventListener('change',gf);$('#ag_book').addEventListener('reset',()=>setTimeout(gf));
+
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Number(n||0)).toLocaleString('en-IN',{{maximumFractionDigits:2}});
 const show=id=>{{['#ag_load','#ag_out','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);$('#ag_more').hidden=id!=='#ag_out';}};
 try{{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_load');}}catch(_){{}}
