@@ -1,4 +1,4 @@
-
+.gfn{margin:14px 0 0;padding:14px 16px;border:1px solid #e3d3d4;border-left:4px solid var(--red);border-radius:12px;background:#fbf6f6;font-size:14px;line-height:1.55;text-align:left}.gfn b{color:var(--wine)}.gfn p{margin:4px 0 6px}.gfn ul{margin:0 0 8px;padding-left:18px}.gfn li{margin:2px 0}.gfn a{font-weight:600;text-decoration:underline}
 .tsec{padding-top:28px!important}
 .tgrid{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
 .tmain h2{margin:26px 0 10px;font-size:clamp(22px,2.6vw,28px)}

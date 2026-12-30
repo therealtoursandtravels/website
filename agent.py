@@ -2,6 +2,8 @@
 Data: Supabase tables agents, agent_wallet_ledger, agent_bookings (RLS) + RPCs agent_wallets,
 admin_agent_update, admin_agent_wallet, admin_agent_confirm."""
 
+import groupfare
+
 AGENT_CSS = """
 .ag-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--red)}
 .ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -89,6 +91,7 @@ def agent_page(root, WA, PHONE, cta_band):
 <label>Travel date<input name="travel_date" type="date"></label></div>
 <div class="ag-row"><label>Number of travellers<input name="pax" type="number" min="1" max="500" value="2"></label><label>Client / lead passenger name<input name="client_name" maxlength="120"></label></div>
 <label>Details*<textarea name="details" rows="4" maxlength="2000" required placeholder="Route & dates, flight / hotel preference, package name, room type, special requests…"></textarea></label>
+<div id="ag_gf">{groupfare.notice(root, True)}</div>
 <fieldset class="ag-pay"><legend>Pay from</legend>
 <label><input type="radio" name="pay_with" value="both" checked><span><b>Wallet + commission together</b><small>Commission is used first, the rest from your wallet</small></span><em id="pw_both"></em></label>
 <label><input type="radio" name="pay_with" value="cash"><span><b>Agent wallet only</b><small>Your commission stays for later</small></span><em id="pw_cash"></em></label>
@@ -114,6 +117,7 @@ const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
 if(location.hash==='#register')pick('reg');
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
+const gs=$('#ag_book').service,gf=()=>{{$('#ag_gf').hidden=gs.value!=='flight';}};gs.addEventListener('change',gf);$('#ag_book').addEventListener('reset',()=>setTimeout(gf));
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Number(n||0)).toLocaleString('en-IN',{{maximumFractionDigits:2}});
 const show=id=>{{['#ag_load','#ag_out','#ag_wait','#ag_in'].forEach(x=>$(x).hidden=x!==id);$('#ag_more').hidden=id!=='#ag_out';}};
 try{{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_load');}}catch(_){{}}

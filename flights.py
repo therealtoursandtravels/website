@@ -1,5 +1,6 @@
 """Offline flight enquiry bar: client searches -> enquiry saved -> sent to agent on WhatsApp -> agent quotes & tickets offline."""
 from visa import SB_URL, SB_KEY
+import groupfare
 
 import json
 
@@ -267,6 +268,7 @@ def flight_widget(root):
 {flight}{hotel}{cruise}
 <script type="application/json" id="fapts">{opts}</script><datalist id="hcities">{hc}</datalist>
 <p class="fnote" data-for="flight">Tell us what you need – we check all airlines and reply with the best options on WhatsApp or email. Tickets issued by The Real Tours and Travels. Email: <a href="mailto:booking@therealtoursandtravels.com">booking@therealtoursandtravels.com</a><br><span class="gstline">GST as applicable: airline taxes as charged by the airline (economy 5%, premium classes 18%) + 18% GST on our service fee.</span></p>
+<div class="fnote" data-for="flight">{groupfare.notice(root)}</div>
 <p class="fnote" data-for="hotel" hidden>Tell us what you need – we check hotels, resorts and villas and reply with the best options on WhatsApp or email. Bookings made by The Real Tours and Travels. Email: <a href="mailto:hotels@therealtoursandtravels.com">hotels@therealtoursandtravels.com</a><br><span class="gstline">GST as applicable: hotel taxes as charged by the hotel (rooms up to ₹7,500/night 5%, above 18%) + 18% GST on our service fee.</span></p>
 <p class="fnote" data-for="cruise" hidden>Tell us what you need – we check all major cruise lines and reply with the best sailings on WhatsApp or email. Bookings made by The Real Tours and Travels. Email: <a href="mailto:booking@therealtoursandtravels.com">booking@therealtoursandtravels.com</a><br><span class="gstline">GST as applicable: taxes and port charges as charged by the cruise line + 18% GST on our service fee. Overseas tour packages attract 2% TCS.</span></p>
 </div>

@@ -1,0 +1,20 @@
+"""Group (series) fare rules – one source for the rules page, the flight page notice and the agent portal.
+Never name the supplier here. Update RULES when the supplier confirms new conditions in writing."""
+SHORT = ["Non-refundable, non-changeable and non-cancellable after booking",
+         "Names cannot be changed later, so check every spelling with the ID or passport",
+         "Names usually show in the airline's system about 24 hours before departure",
+         "Web check-in is compulsory, and airline charges may apply"]
+
+def notice(root, agent=False):
+    who = "Tell your client before you book" if agent else "Please read before you book"
+    return f"""<div class="gfn" role="note"><b>Group fare tickets: {who[0].lower()+who[1:]}</b><p>Some of our lower fares are group fares. We always tell you when a fare is a group fare.</p><ul>{''.join(f'<li>{x}</li>' for x in SHORT)}</ul><a href="{root}group-fare-rules/">Read the full group fare rules</a></div>"""
+
+PAGE = """
+<p>Group fares (also called series fares) are seats booked in bulk on selected flights and dates. They can cost less than regular fares, but the rules are stricter. We tell you when a fare is a group fare, and these rules apply to it whether you book as a customer or as a travel agent.</p>
+<h2>No refund, change or cancellation</h2><ul class="ticks"><li>A group fare ticket is 100% non-refundable, non-changeable and non-cancellable once booked. This includes the date, flight, route and passenger.</li><li>No refund is given if you do not travel or miss the flight, except any amount the airline must return by law and passes on to us.</li><li>The fare is agreed at the time of booking. If fares go up or down later, the price of your ticket does not change.</li></ul>
+<h2 id="names">Passenger names</h2><ul class="ticks"><li>Give every name exactly as on the government photo ID, or on the passport for international flights. Names cannot be changed or corrected after booking.</li><li>Names are usually updated in the airline's system about 24 hours before departure. Until then, the airline's website or app may not show your name or your booking. Your ticket from us is your confirmation.</li><li>For international flights, send us the passport details of all passengers at the time of booking.</li></ul>
+<h2>Before you fly</h2><ul class="ticks"><li>Web check-in is compulsory to board. Contact us 24 hours before departure if you need help. The airline may charge for seats or check-in.</li><li>Check your flight timing and passenger details with the airline before departure. Tell us about any mistake at least 24 hours before departure, as we may not be able to help after that.</li><li>Every passenger must carry a valid government photo ID, and a passport and visa where needed.</li><li>The check-in and cabin baggage allowance is written on your ticket. Extra baggage is charged by the airline.</li></ul>
+<h2>If the airline changes or cancels the flight</h2><p>Airlines can change timings or cancel a flight. We will pass on any update we receive, but please also check directly with the airline before you leave for the airport. If the airline cancels the flight, we will pass on the refund or other option given for your ticket, as per the airline's rules and the law.</p>
+<h2>For travel agents</h2><ul class="ticks"><li>Share these rules with your client and get their agreement before you send us the booking.</li><li>Do not advertise a group fare on fare comparison websites. Airlines can charge a penalty for this.</li></ul>
+<p>These rules apply along with our <a href="../terms/">Terms &amp; Conditions</a> and <a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>. If you want a ticket that can be changed or cancelled, ask us for a regular fare.</p>"""
+CSS = """.gfn{margin:14px 0 0;padding:14px 16px;border:1px solid #e3d3d4;border-left:4px solid var(--red);border-radius:12px;background:#fbf6f6;font-size:14px;line-height:1.55;text-align:left}.gfn b{color:var(--wine)}.gfn p{margin:4px 0 6px}.gfn ul{margin:0 0 8px;padding-left:18px}.gfn li{margin:2px 0}.gfn a{font-weight:600;text-decoration:underline}"""
