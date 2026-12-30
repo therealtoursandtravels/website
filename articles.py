@@ -4,6 +4,83 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "sammed-shikharji-yatra-guide",
+"img": "h-jain.jpg",
+"img_alt": "Carved marble Jain temple wall with a seated Tirthankara idol, a reminder of the Sammed Shikharji yatra",
+"date": "2026-12-30",
+"title": "Sammed Shikharji Yatra Guide: How to Reach, Parikrama, Best Time and Tips",
+"h1": "Sammed Shikharji Yatra: A Complete Guide for Pilgrims",
+"desc": "Planning a Sammed Shikharji yatra? How to reach Madhuban, what the 27 km parikrama of Parasnath hill involves, the best time to go, doli options for elders, Jain food and a simple 4-day plan.",
+"intro": "Sammed Shikharji, on Parasnath hill in Jharkhand, is the most sacred tirth for many Jains. Twenty of the twenty-four Tirthankaras, including Bhagwan Parshvanath, attained nirvana on this hill, and Jains believe that a vandana here with a pure heart is a lifetime blessing. The winter months are the most comfortable time for the long parikrama, so this is the season when families and sanghs from across India plan the yatra. Here is a practical guide to help you prepare.",
+"body": """
+<h2>About Sammed Shikharji</h2>
+<p>Sammed Shikharji (also written Shikharji or Sammet Shikhar) is in Giridih district of Jharkhand. Parasnath hill rises to about 1,365 metres, the highest point in the state. Spread across the hilltop are the tonks – small shrines that hold the charan (footprints) of the Tirthankaras and other revered souls. The most sacred is the Parshvanath tonk, built on Suvarnabhadra Kut, the summit where Bhagwan Parshvanath attained moksha.</p>
+<p>The base town is <b>Madhuban</b>, at the foot of the hill. It has many Digambar and Shwetambar temples and dharamshalas, bhojanshalas serving Jain food, and the shops and doli stands that pilgrims need before the climb.</p>
+
+<h2>How to reach Madhuban</h2>
+<ul class="ticks">
+<li><b>By train:</b> the nearest station is <b>Parasnath (station code PNME)</b> at Isri, on the Grand Chord line between Asansol and Gaya. Many trains between Delhi and Howrah stop here. Madhuban is a short drive from the station by taxi or shared jeep. Dhanbad and Giridih are other rail options with longer road transfers.</li>
+<li><b>By air:</b> Deoghar airport is the closest, about three hours away by road. Ranchi airport (around four and a half hours) and Durgapur airport (around four hours) are other choices. Many pilgrims also fly to Kolkata and continue by train.</li>
+<li><b>By road:</b> Madhuban is connected by road to Giridih, Dhanbad and Ranchi. A private car with a driver is the most comfortable option for families and senior citizens.</li>
+</ul>
+<p>Need flights or train-linked transfers from your city? See our <a href="/flights-hotels/">flights and hotels</a> service.</p>
+
+<h2>The parikrama: what to expect</h2>
+<p>The full vandana of Shikharji is a trek of about <b>27 km</b>: the climb from Madhuban to the hilltop, the walk around the tonks, and the descent back to Madhuban. The path is paved, but it is steep in places and long, so most healthy adults take somewhere between eight and twelve hours.</p>
+<ul class="ticks">
+<li><b>Start early:</b> pilgrims traditionally begin in the very early hours, well before sunrise, so that the vandana is complete and they are back down before evening. Carry a good torch.</li>
+<li><b>The order of tonks:</b> most pilgrims visit the tonks in sequence and finish at the Parshvanath tonk, the highest point. Follow the guidance of your dharamshala or a local guide on the route.</li>
+<li><b>Jal Mandir:</b> the Jal Mandir on the hill is another important stop on the way.</li>
+<li><b>Fasting tradition:</b> many devotees keep a fast and do not eat during the vandana, out of respect for the sanctity of the hill. Follow your own tradition, but avoid carrying food wrappers or plastic onto the hill.</li>
+</ul>
+
+<h3>Doli for elders and children</h3>
+<p>Not everyone can walk 27 km. <b>Dolis</b> (litters carried by doliwallahs) are available at Madhuban for senior citizens, children and anyone with knee or health problems. Book the doli the evening before through your dharamshala, agree on the full route clearly, and keep a family member close by. Some pilgrims walk the climb and use a doli only for the descent.</p>
+
+<h2>Best time for the Shikharji yatra</h2>
+<ul class="ticks">
+<li><b>October to March:</b> the most comfortable period. Days are pleasant for walking, though early mornings on the hill are cold in December and January – carry warm layers, a cap and gloves.</li>
+<li><b>April to June:</b> it gets hot, so start even earlier and carry enough water.</li>
+<li><b>Monsoon (July to September):</b> the hill is green and beautiful, but the path can be slippery and rain can slow the walk. Many Jain families also avoid travel during Chaturmas.</li>
+</ul>
+<p>Kartik Purnima and festive days bring large crowds and dharamshalas fill up, so book early if you want to travel then.</p>
+
+<h2>A simple 4-day Shikharji plan</h2>
+<ul class="ticks">
+<li><b>Day 1:</b> arrive at Parasnath station or Deoghar airport and transfer to Madhuban. Darshan at the Madhuban temples, early dinner, and rest.</li>
+<li><b>Day 2:</b> parikrama day. Start in the early hours, complete the vandana of the tonks and return to Madhuban by afternoon or evening.</li>
+<li><b>Day 3:</b> a rest day for tired legs, with more darshan in Madhuban – or a buffer day if weather or health means you need to do the vandana a day later.</li>
+<li><b>Day 4:</b> depart, or continue to other tirths in Bihar such as Pawapuri, where Bhagwan Mahavir attained nirvana, and Rajgir. Many families make this a combined Shikharji–Pawapuri–Rajgir yatra.</li>
+</ul>
+<p>You can shape this into your own trip on our <a href="/customize-your-package/">customise your package</a> page, or look at our <a href="/tours/jain-yatra-package/">Jain yatra package</a>.</p>
+
+<h2>Jain food and stay</h2>
+<p>Madhuban has dharamshalas run by Jain trusts, from simple rooms to more comfortable blocks, and bhojanshalas that serve pure Jain food without onion, garlic or root vegetables, with meals finished before sunset. Rooms are limited in the peak season, so reserve in advance. For larger family groups or sanghs, travelling with your own cook is the easiest way to keep food exactly as you follow it – read about our <a href="/jain-yatra-tours-with-maharaj/">Jain yatra tours with Maharaj</a>.</p>
+
+<h2>Packing and practical tips</h2>
+<ul class="ticks">
+<li><b>Footwear:</b> comfortable walking shoes or sandals with good grip. Shoes are removed at each tonk, so wear something easy to take off.</li>
+<li><b>Clothing:</b> modest, comfortable clothes, plus a warm layer for the early start in winter.</li>
+<li><b>Carry:</b> a torch, a small backpack, a water bottle, a walking stick, any regular medicines and a light raincoat.</li>
+<li><b>Prepare your body:</b> walk daily for a few weeks before the trip. Elders should check with their doctor before deciding whether to walk or take a doli.</li>
+<li><b>Respect the tirth:</b> Parasnath hill is a place of worship. Keep the hill clean, avoid loud music and follow temple rules at every tonk.</li>
+<li><b>Insurance:</b> domestic <a href="/insurance/">travel insurance</a> with medical cover is a sensible choice, especially for senior citizens.</li>
+</ul>
+<p>Travelling with parents? Our <a href="/blog/senior-citizen-travel-tips/">senior citizen travel tips</a> and the wider <a href="/blog/jain-yatra-guide-tirths-and-jain-food/">Jain yatra guide</a> will help you plan.</p>
+
+<h2>Plan your Sammed Shikharji yatra with The Real Tours and Travels</h2>
+<p>We plan Shikharji yatras for families, senior citizens and sanghs from across India – train or flight bookings, transfers to Madhuban, dharamshala or hotel stays, doli arrangements, pure Jain food and add-ons like Pawapuri and Rajgir. Tell us your city, dates and group size. Call or WhatsApp us on <b>98431 21212</b> and our team will plan the yatra around your family.</p>
+""",
+"faqs": [
+ ("How long is the Sammed Shikharji parikrama?", "The full vandana from Madhuban to the hilltop tonks and back is about 27 km. Most healthy adults take eight to twelve hours, starting before sunrise."),
+ ("Which is the nearest railway station to Shikharji?", "Parasnath station (PNME) at Isri, on the Grand Chord line between Asansol and Gaya, is the nearest. Madhuban, the base town, is a short drive from there."),
+ ("Can senior citizens do the Shikharji yatra?", "Yes. Dolis carried by doliwallahs are available at Madhuban, so elders can complete the vandana without walking the full distance. Check with a doctor before the trip."),
+ ("What is the best time to visit Sammed Shikharji?", "October to March is the most comfortable season for the parikrama. Winter mornings on the hill are cold, so carry warm clothes."),
+ ("How many days are needed for a Shikharji yatra?", "Plan at least three to four days including travel and a rest day. Add two or three days to include Pawapuri and Rajgir in Bihar."),
+],
+"related": ["jain-yatra-tours-with-maharaj", "yatra-tours", "senior-citizen-tours"],
+},
+{
 "slug": "singapore-family-trip-planning-guide",
 "img": "h-singapore.jpg",
 "img_alt": "Marina Bay skyline in Singapore at dusk, a favourite stop on a family trip",
