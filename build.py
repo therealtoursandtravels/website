@@ -14,6 +14,11 @@ import pwa
 import apphome
 import expert, season
 import groupfare
+import sharecard
+# title and text shown under the picture when the link is shared
+SHARE = {"/": ("The Real Tours and Travels | Holidays, Flights, Hotels & Visas", "A travel expert plans your trip with you, from flights and hotels to visas and insurance. Serving families since 1981."),
+ "/account/": ("Your Travel Account | The Real Tours and Travels", "Keep your trips, enquiries and passport dates in one place. Log in or sign up here."),
+ "/agent/": ("Travel Agent Portal | The Real Tours and Travels", "For travel agents: agent net rates, your own wallet and tickets with your name and logo.")}
 import svcplan
 import beat
 import festive
@@ -501,7 +506,9 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     depth = path.strip("/").count("/") + (1 if path.strip("/") else 0)
     root = "../" * depth if depth else ""
-    og = SITE + "/img/" + (hero_img or "logo-512.png")
+    _sc = sharecard.card(path, title, hero_img)
+    og = SITE + "/" + (_sc or "img/" + (hero_img or "logo-512.png")); og_size = '<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if _sc else ""
+    sh_title, sh_desc = SHARE.get(path, (title, desc))
     nav = "".join(f'<li><a href="{root}{s["slug"]}/">{s["short"]}</a></li>' for s in SERVICES) + f'<li><a href="{root}customize-your-package/">Customized Packages</a></li>'
     return f"""<!doctype html>
 <html lang="en-IN"><head>
@@ -511,10 +518,10 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="en-IN" href="{canonical}"><link rel="alternate" hreflang="x-default" href="{canonical}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{canonical}"><meta property="og:image" content="{og}">
+<meta property="og:title" content="{sh_title}"><meta property="og:description" content="{sh_desc}">
+<meta property="og:url" content="{canonical}"><meta property="og:image" content="{og}">{og_size}
 <meta property="og:locale" content="en_IN"><meta property="og:image:alt" content="{NAME}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{sh_title}"><meta name="twitter:description" content="{sh_desc}"><meta name="twitter:image" content="{og}">
 <meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Mulund West, Mumbai">
 <meta name="theme-color" content="#ffffff">
 {pwa.HEAD}
@@ -936,6 +943,7 @@ def build():
     write("/offline/", page("/offline/", "Offline | The Real Tours and Travels", "You are offline.", pwa.offline_body(PHONE, PHONE_RAW, WA)).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex">'))
     open(os.path.join(root, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(root, "CNAME"), "w").write("www.therealtoursandtravels.com\n")
+    sharecard.clean()
     print("built", len(urls), "pages")
 
 if __name__ == "__main__":
