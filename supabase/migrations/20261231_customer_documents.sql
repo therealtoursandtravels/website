@@ -1,0 +1,2 @@
+-- Applied as migration "customer_documents": table public.customer_documents (customer reads own rows, office reads, adds and deletes)
+-- and private storage bucket customer-docs (PDF, JPG, PNG up to 10 MB; first folder = customer's user id). Full text is in the Supabase migration history.

@@ -159,15 +159,30 @@ async function open(i){
  +'<dl class="kv">'+kv+'</dl><div class="files" id="files"></div>'
  +'<label>Status<select id="eSt">'+STAT.map(s=>'<option value="'+s+'"'+(s===x.status?' selected':'')+'>'+STL[s]+'</option>').join('')+'</select></label>'
  +'<label>Office notes <small style="font-weight:400;color:var(--muted)">(only admins see this)</small><textarea id="eNotes" placeholder="e.g. Quote sent on WhatsApp, PNR, hotel confirmation no., payment received…">'+esc(r.admin_notes||'')+'</textarea></label>'
- +'<button class="btn" id="eSave" style="margin-top:12px">Save</button> <span class="msg" id="eMsg"></span>';
+ +'<button class="btn" id="eSave" style="margin-top:12px">Save</button> <span class="msg" id="eMsg"></span>'
+ +'<h3>Tickets and documents for the customer</h3>'+(r.user_id?'<p class="msg">The customer sees these in My Account and can open or print them.</p><div id="cdL"></div><form id="cdF" class="rwf"><select name="doc_type"><option value="ticket">E-ticket</option><option value="hotel">Hotel voucher</option><option value="holiday">Holiday voucher</option><option value="visa">Visa</option><option value="cruise">Cruise voucher</option><option value="transfer">Transfer voucher</option><option value="insurance">Travel insurance</option><option value="invoice">Invoice</option><option value="other">Other</option></select><input name="title" required minlength="2" maxlength="160" placeholder="Title, e.g. Mumbai to Goa, 8 Feb"><input name="ref_no" maxlength="60" placeholder="PNR / reference (optional)"><input name="file" type="file" accept="application/pdf,image/jpeg,image/png" required><button class="btn s">Add to customer account</button></form><p class="msg" id="cdM"></p>':'<p class="msg">This customer booked without logging in, so there is no account to put tickets in. Please send them on WhatsApp or email.</p>');
  $('#drawer').hidden=false;
  if(Array.isArray(r.files)&&r.files.length){$('#files').innerHTML='<b>Uploaded documents</b>';
   for(const p of r.files){const {data}=await c.storage.from('visa-documents').createSignedUrl(p,3600);$('#files').insertAdjacentHTML('beforeend',data?'<a href="'+data.signedUrl+'" target="_blank" rel="noopener">📎 '+esc(p.split('/').pop())+'</a>':'<div>📎 '+esc(p.split('/').pop())+' (cannot open)</div>');}}
+ if(r.user_id)custDocs(x);
  $('#eSave').onclick=async()=>{$('#eMsg').textContent='Saving…';
   const upd={status:$('#eSt').value,admin_notes:$('#eNotes').value.trim()||null};
   const {data,error}=await c.from(x.table).update(upd).eq('id',x.id).select().maybeSingle();
   if(error||!data){$('#eMsg').textContent='Could not save: '+(error?error.message:'no permission');$('#eMsg').className='msg err';return;}
   x.row=data;x.status=data.status;$('#eMsg').textContent='✅ Saved';$('#eMsg').className='msg';render();};
+}
+async function custDocs(x){
+ const u=x.row.user_id,m=(t,e)=>{$('#cdM').className='msg'+(e?' err':'');$('#cdM').textContent=t;};
+ const list=async()=>{const {data,error}=await c.from('customer_documents').select('*').eq('user_id',u).order('created_at',{ascending:false}).limit(50);
+  $('#cdL').innerHTML=error?'<p class="msg err">Could not load.</p>':(data||[]).map(d=>'<div class="card" style="margin:6px 0"><b>'+esc(d.title)+'</b>'+(d.booking_ref?' <span class="ref">'+esc(d.booking_ref)+'</span>':'')+(d.ref_no?' · '+esc(d.ref_no):'')+'<br><button type="button" class="btn o s" data-co="'+esc(d.file_path)+'">Open</button> <button type="button" class="btn o s" data-cx="'+d.id+'" data-p="'+esc(d.file_path)+'">Remove</button></div>').join('')||'<p class="msg">No documents added yet.</p>';};
+ $('#cdL').onclick=async e=>{const o=e.target.closest('[data-co]'),d=e.target.closest('[data-cx]');
+  if(o){const w=window.open('','_blank');const {data}=await c.storage.from('customer-docs').createSignedUrl(o.dataset.co,600);if(data&&w)w.location=data.signedUrl;else{if(w)w.close();m('Could not open the file.',1);}}
+  if(d){if(d.dataset.ok!=='1'){d.dataset.ok='1';d.textContent='Tap again to remove';return;}const r1=await c.from('customer_documents').delete().eq('id',d.dataset.cx);if(r1.error)return m('Could not remove: '+r1.error.message,1);await c.storage.from('customer-docs').remove([d.dataset.p]);m('Removed.');list();}};
+ $('#cdF').onsubmit=async e=>{e.preventDefault();const f=e.target,fl=f.file.files[0],b=f.querySelector('button');if(!fl)return m('Choose the ticket file.',1);if(fl.size>10485760)return m('The file is over 10 MB.',1);if(!['application/pdf','image/jpeg','image/png'].includes(fl.type))return m('Use a PDF, JPG or PNG file.',1);
+  b.disabled=true;m('Uploading…');const ext={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png'}[fl.type],p=u+'/'+crypto.randomUUID()+'.'+ext;const up=await c.storage.from('customer-docs').upload(p,fl,{contentType:fl.type});
+  let er=up.error;if(!er){const ins=await c.from('customer_documents').insert({user_id:u,booking_ref:x.ref,doc_type:f.doc_type.value,title:f.title.value.trim(),ref_no:f.ref_no.value.trim()||null,file_path:p});er=ins.error;if(er)await c.storage.from('customer-docs').remove([p]);}
+  b.disabled=false;if(er)return m('Could not add: '+er.message,1);f.reset();m('Added. The customer can see it in My Account now.');list();};
+ list();
 }
 function csv(){
  const L=filtered(),H=['Ref','Service','Status','Name','Mobile','Email','Trip','Travellers','Travel date','Received','Customer notes','Office notes'];
