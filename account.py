@@ -140,7 +140,7 @@ def account_page(PHONE, PHONE_RAW, EMAIL, WA, seal, cta_band):
 </div></div>
 </div></section>
 <script src="{SBJS}"></script>
-<script src="/js/statement.js?v=1"></script><script>
+<script src="/js/statement.js?v=2"></script><script>
 (function(){{
 const $=s=>document.querySelector(s),show=(id,on)=>{{const e=$(id);if(e)e.hidden=!on;}};
 const msg=(f,t,cls)=>{{const m=f.querySelector('.vmsg');m.className='vmsg'+(cls?' '+cls:'');m.textContent=t;}};

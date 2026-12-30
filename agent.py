@@ -115,7 +115,7 @@ def agent_page(root, WA, PHONE, cta_band):
 <section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
 <p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code. You can log in only with that code. Need help? Call or WhatsApp {PHONE}.</p></div></section>
-{groupfare.popup(root)}<script src="/js/agentdoc.js?v=1"></script><script src="/js/statement.js?v=1"></script>
+{groupfare.popup(root)}<script src="/js/agentdoc.js?v=1"></script><script src="/js/statement.js?v=2"></script>
 <script>
 (function(){{
 const pick=k=>{{document.querySelectorAll('[data-pick]').forEach(b=>{{const on=b.dataset.pick===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);}});['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=x!==k);document.getElementById('ag_ty').hidden=true;}};

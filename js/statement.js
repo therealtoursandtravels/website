@@ -9,6 +9,9 @@
     var num = s.num || [], cell = function (t, v, i) { return '<' + t + (num.indexOf(i) >= 0 ? ' class="n"' : '') + '>' + esc(v) + '</' + t + '>'; };
     return '<h2>' + esc(s.title) + '</h2>' + (s.rows.length || s.foot ? '<div class="x"><table><thead><tr>' + s.cols.map(function (c, i) { return cell('th', c, i); }).join('') + '</tr></thead><tbody>' + (s.rows.length ? s.rows.map(function (r) { return '<tr>' + r.map(function (v, i) { return cell('td', v, i); }).join('') + '</tr>'; }).join('') : '<tr><td colspan="' + s.cols.length + '">Nothing in this period.</td></tr>') + '</tbody>' + (s.foot ? '<tfoot>' + s.foot.map(function (r) { return '<tr>' + r.map(function (v, i) { return cell('td', v, i); }).join('') + '</tr>'; }).join('') + '</tfoot>' : '') + '</table></div>' : '<p>Nothing in this period.</p>');
   }
+  // the logo is read in advance and placed inside the document, so it always prints
+  var LOGO = W.location.origin + '/img/logo-permanent.png';
+  fetch('/img/logo-permanent.png').then(function (r) { return r.ok ? r.blob() : Promise.reject(); }).then(function (b) { var f = new FileReader(); f.onload = function () { LOGO = f.result; }; f.readAsDataURL(b); }).catch(function () {});
   W.rttDoc = {
     esc: esc, inr: inr, day: day,
     open: function () {
@@ -16,7 +19,7 @@
       w.document.write('<p style="font:16px Arial;padding:30px">Preparing your document…</p>');
       return { close: function () { w.close(); }, fill: function (d) {
         w.document.open();
-        w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(d.title) + ' - The Real Tours and Travels</title><style>' + CSS + '</style></head><body><div class="h"><img src="' + W.location.origin + '/img/logo-512.png" alt=""><div><b>The Real Tours and Travels</b><small>204, B10, Rachana Building, Govardhan Nagar, LBS Marg, Mulund West, Mumbai 400080</small><small>+91 98431 21212 · enquiry@therealtoursandtravels.com · www.therealtoursandtravels.com</small><small>GSTIN 27AMUPK4723E1ZU</small></div></div><h1>' + esc(d.title) + '</h1><p class="to">' + d.lines.filter(Boolean).map(esc).join('<br>') + '</p>' + d.sections.map(table).join('') + '<p class="f">' + esc(d.note || '') + ' Printed on ' + esc(day(new Date())) + '.</p><button onclick="print()">Print / Save as PDF</button></body></html>');
+        w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(d.title) + ' - The Real Tours and Travels</title><style>' + CSS + '</style></head><body><div class="h"><img src="' + LOGO + '" alt=""><div><b>The Real Tours and Travels</b><small>204, B10, Rachana Building, Govardhan Nagar, LBS Marg, Mulund West, Mumbai 400080</small><small>+91 98431 21212 · enquiry@therealtoursandtravels.com · www.therealtoursandtravels.com</small><small>GSTIN 27AMUPK4723E1ZU</small></div></div><h1>' + esc(d.title) + '</h1><p class="to">' + d.lines.filter(Boolean).map(esc).join('<br>') + '</p>' + d.sections.map(table).join('') + '<p class="f">' + esc(d.note || '') + ' Printed on ' + esc(day(new Date())) + '.</p><button onclick="print()">Print / Save as PDF</button></body></html>');
         w.document.close();
       } };
     },
