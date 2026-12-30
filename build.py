@@ -18,7 +18,7 @@ import sharecard
 # title and text shown under the picture when the link is shared
 SHARE = {"/": ("The Real Tours and Travels | Holidays, Flights, Hotels & Visas", "A travel expert plans your trip with you, from flights and hotels to visas and insurance. Serving families since 1981."),
  "/account/": ("Your Travel Account | The Real Tours and Travels", "Keep your trips, enquiries and passport dates in one place. Log in or sign up here."),
- "/agent/": ("Travel Agent Portal | The Real Tours and Travels", "For travel agents: agent net rates, your own wallet and tickets with your name and logo.")}
+ "/agent/": ("Travel Agents, Partner With Us | The Real Tours and Travels", "Agent net rates, your own wallet, and tickets with your logo and name. Register here.")}
 import svcplan
 import beat
 import festive

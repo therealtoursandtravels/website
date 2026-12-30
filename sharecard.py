@@ -6,7 +6,7 @@ USED = set()
 # short headline and line for the card; other pages use their own title
 CARD = {"/": ("Travel, planned with care", "Holidays, flights, hotels and visas", "h-ladakh.jpg"),
  "/account/": ("Your travel account", "Trips, enquiries and passport dates in one place", "h-window.jpg"),
- "/agent/": ("Travel agent portal", "For our B2B travel partners", "h-airport.jpg"),
+ "/agent/": ("Travel agents, partner with us", "Net rates, own wallet, your logo on tickets", "h-singapore.jpg"),
  "/flights-hotels/": ("Flights, hotels and cruises", "Tell us your dates, we find the best option"),
  "/about/": ("About us", "A family travel company from Mumbai"), "/contact/": ("Talk to us", "A real travel expert, on call and WhatsApp"),
  "/visa/": ("Visa services", "Documents and guidance"), "/offers/": ("Offers and rewards", "For your next holiday"),
