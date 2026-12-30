@@ -22,7 +22,7 @@ KB.forEach(it=>{utter.push([T(it.a)]);utter.push([T(it.a)+SUF()]);(it.l||[]).for
 DESTS.forEach(x=>['visa','best time',''].forEach(q=>{const r=destAnswer(x,q);utter.push([r.a]);utter.push([r.a+SUF()]);r.l.forEach(l=>T(l.t));}));
 // literal T('...') texts in the code
 const re=/T\('((?:[^'\\]|\\.)*)'\s*[,)]/g;let k;const lits=[];while((k=re.exec(src)))lits.push(k[1].replace(/\\'/g,"'"));
-const UI=new Set(['Type or tap the mic…','Travel assistant · Online 24/7','Speaking…','Listening… say your number slowly','Listening… speak now','Tap the mic when you are ready to speak.','Microphone is blocked – please allow it in your browser, or type.',"I didn't hear anything.",'Voice needs internet – please type, or try again.','No microphone found – please type.',"Voice input isn't supported in this browser – please type.",'Also send on WhatsApp','Please continue.']);
+const UI=new Set(['Type or tap the mic…','AI assistant · Online 24/7','Speaking…','Listening… say your number slowly','Listening… speak now','Tap the mic when you are ready to speak.','Microphone is blocked – please allow it in your browser, or type.',"I didn't hear anything.",'Voice needs internet – please type, or try again.','No microphone found – please type.',"Voice input isn't supported in this browser – please type.",'Also send on WhatsApp','Please continue.']);
 const tmpl=/\{\w+\}/;
 lits.forEach(s=>{if(!tmpl.test(s)&&!UI.has(s))utter.push([T(s)]);else T(s);});
 CHIPS.forEach(c=>T(c));['Domestic holidays','International holidays'].forEach(c=>T(c));

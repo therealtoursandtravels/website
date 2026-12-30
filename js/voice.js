@@ -82,7 +82,7 @@ var LANGS=[['en','English','en-IN'],['hi','हिंदी','hi-IN'],['mr','म�
 try{LG=localStorage.getItem('rtt_vx_lang')||'';}catch(_){}
 if(!/^(en|hi|mr|gu)$/.test(LG)){var nl=(navigator.language||'').slice(0,2);LG=/^(hi|mr|gu)$/.test(nl)?nl:'en';}
 function T(s,v){var t=(LG!=='en'&&TR[LG]&&TR[LG][s])||s;if(v)t=t.replace(/\{(\w+)\}/g,function(_,k){return v[k]!=null?v[k]:'';});return t;}
-var i18nP=null;function loadI18n(){if(!i18nP)i18nP=fetch('/js/jaya-i18n.json?v=a866267f').then(function(r){return r.json();}).then(function(j){
+var i18nP=null;function loadI18n(){if(!i18nP)i18nP=fetch('/js/jaya-i18n.json?v=67fdc5f9').then(function(r){return r.json();}).then(function(j){
  TR=j.t||{};var k=j.k||{};KB.forEach(function(it){if(k[it.id])it.k=it.k.concat(k[it.id]);});
  var a=j.a||{};DESTS.forEach(function(x){if(a[x.n])x.a=x.a.concat(a[x.n]);});}).catch(function(){});return i18nP;}
 
