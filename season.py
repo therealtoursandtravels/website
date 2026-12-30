@@ -6,6 +6,7 @@ ONE CARD PER OFFER on the home page: a place or offer may appear in only one of 
 Rules: no prices, no new discounts, only coupons that are active in Supabase and never print the code itself (customers log in to see it); photos must be from the place named.
 `until` (YYYY-MM-DD) is the last day of an offer. It hides by itself at midnight India time and the next build leaves it out for good. Every seasonal offer must have one."""
 import datetime
+import expert
 
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).strftime("%Y-%m-%d")
 
@@ -15,8 +16,8 @@ def live(rows, pos=-1):
     return [x for x in rows if not x[pos] or x[pos] >= TODAY]
 
 
-# photo in img/, photo description, headline, button, link
-HERO = ("h-kashmir", "Gulmarg gondola over the snow, Kashmir", "Your Travel Agency for All Your Travel Needs, Across India &amp; Abroad", "Plan my holiday", "customize-your-package/")
+# photo in img/, photo description, headline (the button is always the WhatsApp expert button)
+HERO = ("h-kashmir", "Gulmarg gondola over the snow, Kashmir", "Safe, stress-free trips, planned personally for your family")
 
 OFFERS = [
  ("Republic Day weekend", "A members' coupon for 23–26 January trips", "Book by 20 January. Log in or register to get your code.", "Get my code", "#ofList", "h-udaipur", "City Palace on Lake Pichola, Udaipur", "2027-01-20"),
@@ -29,15 +30,15 @@ STRIP = [
  ("January – February", "Gulmarg, Kashmir", "The snow months. Ride the gondola and stay on a houseboat.", "tours/kashmir-tour-package/", "c-kashmir", "Snow in Kashmir"),
  ("January – March", "Andaman", "Havelock's beaches and short ferry rides that suit the whole family.", "tours/andaman-tour-package/", "h-andaman", "Beach on Havelock Island, Andaman"),
  ("January – March", "Kerala", "Houseboats, tea hills and dry, sunny days before the summer heat.", "tours/kerala-tour-package/", "g-kerala", "Houseboat on the Kerala backwaters"),
- ("February – April", "Vietnam", "Ha Long Bay, Hoi An and Da Nang, with vegetarian and Jain meals arranged.", "customize-your-package/", "c-vietnam", "Ha Long Bay, Vietnam"),
+ ("February – April", "Vietnam", "Ha Long Bay, Hoi An and Da Nang, with vegetarian and Jain meals arranged.", "international-holiday-packages/", "c-vietnam", "Ha Long Bay, Vietnam"),
 ]
 
 # Our speciality tours: (headline, line, link text, link, photo)
 SPECIAL = [
  ("Jain Yatra with our own Maharaj", "Palitana, Shikharji, Girnar and more, with pure Jain food cooked fresh every day.", "See Jain yatras", "jain-yatra-tours-with-maharaj/", "h-jain"),
- ("Europe packages", "Paris, Switzerland and beyond. Summer visa appointments go quickly, so start in January.", "See the Europe plan", "tours/europe-tour-package/", "h-swiss"),
- ("Senior citizen tours", "Shorter drives, fewer hotel changes and wheelchair help at airports.", "See senior tours", "senior-citizen-tours/", "c-senior"),
- ("Group tours", "For families, societies and friends. Join a group or travel in your own.", "See group tours", "group-tours/", "h-group"),
+ ("Senior citizen tours", "A comfortable pace, fewer hotel changes and wheelchair help at airports.", "See senior tours", "senior-citizen-tours/", "c-senior"),
+ ("Trips made for your family", "Your own places, dates, hotels and meals, with time for children and grandparents.", "Plan our trip", "customize-your-package/", "h-friends"),
+ ("Europe and multi-country trips", "Several countries in one plan, with visas, trains and vegetarian meals looked after.", "See the Europe plan", "tours/europe-tour-package/", "h-swiss"),
 ]
 STRIP_TITLE = "Where to go from January to May"
 
@@ -58,20 +59,20 @@ def _until(u):
     return f' data-until="{u}"' if u else ""
 
 
-def hero(root="", rating="4.8"):
+def hero(root="", rating="4.8", wa="", tel="", phone=""):
     """One photo, one headline (the page's h1), one line of trust points and one button. The search box follows straight after it."""
-    ph, alt, head, btn, link = HERO
+    ph, alt, head = HERO
     trust = (f'<ul class="htl" aria-label="Why travellers trust us"><li>Since 1981</li><li>{rating} ★ on Google</li><li>24×7 support</li>'
              f'<li><a href="{root}jain-yatra-tours-with-maharaj/">Jain food tours with our own Maharaj</a></li></ul>')
     return (f'<section class="hero home-hero hone"><img class="hone-bg" src="{root}img/{ph}.webp" srcset="{root}img/{ph}-m.webp 900w, {root}img/{ph}.webp 1600w" sizes="100vw" alt="{E(alt)}" width="1600" height="1000" fetchpriority="high">'
-            f'<div class="wrap homecpt"><div><h1>{head}</h1>{trust}<a class="btn gold" href="{root}{link}">{E(btn)}</a></div></div></section>')
+            f'<div class="wrap homecpt"><div><h1>{head}</h1>{trust}<div class="hcall"><a class="btn gold" href="{wa}" target="_blank" rel="noopener">{expert.ASK}</a><a href="tel:{tel}">or call {phone}</a></div></div></div></section>')
 
 
 def special(root=""):
     c = "".join(f'<a class="fcard" href="{root}{l}" style="--fi:url({root}img/{p}.jpg)"><h3>{E(h)}</h3><p>{E(d)}</p><em>{E(a)} ›</em></a>' for h, d, a, l, p in SPECIAL)
     links = [x[4].split("#")[0] for x in live(DEALS) if not x[4].startswith(("offers/", "account/"))] + [x[3] for x in STRIP] + [x[3] for x in SPECIAL]
     assert len(links) == len(set(links)), "season.py: the same offer or place is on the home page twice"
-    return f'<section class="spc"><div class="wrap"><h2>Our speciality tours</h2><div class="feat2">{c}</div></div></section>'
+    return f'<section class="spc"><div class="wrap"><h2>What we do best</h2><p class="spl">Trips that need a person to plan them.</p><div class="feat2">{c}</div></div></section>'
 
 
 def strip(root=""):
@@ -82,7 +83,7 @@ def strip(root=""):
 def deals(root=""):
     """Offers beside the search box. Expired cards remove themselves; the row keeps the first four that are left."""
     c = "".join(f'<a class="dlc{" dl1" if i == 0 else ""}" href="{root}{l}"{_until(u)}><small>{E(k)}</small><b>{E(h)}</b><span>{E(t)}</span><i>{E(a)} ›</i></a>' for i, (k, h, t, a, l, u) in enumerate(live(DEALS)))
-    return (f'<div class="dls" aria-label="Offers running now"><div class="dlh"><h2>Offers for you</h2><a href="{root}offers/">All offers ›</a></div><div class="dlg">{c}</div></div>'
+    return (f'<div class="dls" aria-label="Offers running now"><div class="dlh"><h2>Current offers</h2><a href="{root}offers/">All offers ›</a></div><div class="dlg">{c}</div></div>'
             "<script>(function(){var d=new Date(Date.now()+330*6e4).toISOString().slice(0,10),g=document.querySelector('.dlg');g.querySelectorAll('[data-until]').forEach(function(x){if(x.dataset.until<d)x.remove();});[].slice.call(g.children,4).forEach(function(x){x.remove();});})();</script>")
 
 
@@ -112,6 +113,7 @@ CSS = """
 .hone .homecpt .btn{background:#9b3a3f;border-color:#9b3a3f;box-shadow:none;padding:12px 24px;font-size:16px}
 .htl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 20px;padding:0;font-size:16px;font-weight:500;color:#3d3638}.htl li{display:flex;align-items:center;white-space:nowrap}.htl li+li:before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55;margin:0 12px}.htl a{color:inherit;text-decoration:none}.htl a:hover{text-decoration:underline}
 .spc{padding:48px 0 56px!important}.spc h2{font-size:clamp(24px,2.6vw,32px);margin:0;text-align:left}.spc .feat2{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:22px}
+.spl{color:#4a4546;font-size:17px;margin:8px 0 0}
 .svcmore{margin-top:22px}.svcmore>summary{list-style:none;cursor:pointer;margin:0 auto;width:max-content;max-width:100%;border:1.5px solid #9b3a3f;color:#9b3a3f;border-radius:999px;padding:12px 26px;font-weight:600}.svcmore>summary::-webkit-details-marker{display:none}.svcmore[open]>summary{margin-bottom:22px}
 @media(max-width:1000px){.spc .feat2{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.hero.home-hero.hone:has(.homecpt):after{background:linear-gradient(180deg,rgba(40,32,34,.46),rgba(40,32,34,.76))!important}.hone .homecpt{padding-top:22px!important;padding-bottom:62px!important}.hone .homecpt h1{color:#fff;font-size:25px!important;margin-bottom:14px!important}.hone .homecpt .btn{padding:10px 20px;font-size:15px}
@@ -136,7 +138,6 @@ CSS = """
 .dls{margin:34px 0 34px}.dlh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}.dlh h2{font-size:clamp(22px,2.2vw,27px);margin:0;text-align:left}.dlh a{color:#9b3a3f;font-weight:600;text-decoration:none;white-space:nowrap}
 .dlg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.dlc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;text-decoration:none;color:var(--ink);transition:border-color .15s}.dlc:hover{border-color:#9b3a3f}
 .dlc small{color:#6a6062;font-size:13.5px}.dlc b{font-family:'Playfair Display',serif;font-size:20px;line-height:1.25;margin:8px 0 10px}.dlc span{color:var(--muted);font-size:15px;line-height:1.45;flex:1}.dlc i{font-style:normal;font-weight:600;color:#9b3a3f;margin-top:18px;font-size:15px}
-.dlc.dl1{background:#7d2f35;border-color:#7d2f35;color:#fff}.dlc.dl1 small,.dlc.dl1 span{color:#f3dfdc}.dlc.dl1 i{color:#fff}
 @media(max-width:900px){.dlg{gap:16px;display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 6px;scroll-padding:0 18px;scrollbar-width:none}.dlg::-webkit-scrollbar{display:none}.dlc{flex:0 0 76%;scroll-snap-align:start}}
 html.is-app .dls{display:none!important}
 html.is-app .szn{display:none!important}

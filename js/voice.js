@@ -166,7 +166,7 @@ var fab=el('button','vx-fab',I.mic);fab.type='button';fab.setAttribute('aria-lab
 var tip=el('div','vx-tip','🎙️ Talk to Jaya');
 var back=el('div','vx-back');
 var pan=el('div','vx-pan');pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Jaya – travel assistant');pan.setAttribute('aria-modal','false');
-pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class="vx-tt"><b>Jaya</b><small><i></i>Travel assistant · Online 24/7</small></div>'+
+pan.innerHTML='<div class="vx-hd"><div class="vx-av">'+I.wave+'</div><div class="vx-tt"><b>Jaya</b><small><i></i>AI assistant · Online 24/7</small></div>'+
 '<button type="button" class="vx-ib vx-mu" aria-label="Turn voice replies off">'+I.snd+'</button><button type="button" class="vx-ib vx-cl" aria-label="Close">'+I.x+'</button></div>'+
 '<div class="vx-lg" role="group" aria-label="Language"></div><div class="vx-log" aria-live="polite"></div><div class="vx-ch"></div><div class="vx-st"><span class="vx-eq"><i></i><i></i><i></i><i></i></span><span class="vx-sx"></span></div>'+
 '<form class="vx-ft" autocomplete="off"><input class="vx-in" type="text" placeholder="Type or tap the mic…" aria-label="Your message" maxlength="300" enterkeyhint="send">'+
@@ -177,7 +177,7 @@ var log=pan.querySelector('.vx-log'),chips=pan.querySelector('.vx-ch'),stat=pan.
 var lgb=pan.querySelector('.vx-lg');
 LANGS.forEach(function(L2){var b=el('button',null);b.type='button';b.textContent=L2[1];b.setAttribute('lang',L2[0]);b.onclick=function(){setLang(L2[0]);};lgb.appendChild(b);});
 function setUI(){[].forEach.call(lgb.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('lang')===LG?'true':'false');});
- inp.placeholder=T('Type or tap the mic…');pan.querySelector('.vx-tt small').innerHTML='<i></i>'+T('Travel assistant · Online 24/7');drawChips();
+ inp.placeholder=T('Type or tap the mic…');pan.querySelector('.vx-tt small').innerHTML='<i></i>'+T('AI assistant · Online 24/7');drawChips();
  if(typeof rec!=='undefined'&&rec)try{rec.lang=LANGS.filter(function(x){return x[0]===LG;})[0][2];}catch(_){}}
 function setLang(l){if(l===LG)return;LG=l;try{localStorage.setItem('rtt_vx_lang',l);}catch(_){}stopTalk();lead=null;awaitYes=false;wantVisa=false;
  loadI18n().then(function(){setUI();greet();});}

@@ -3,7 +3,7 @@
  "weeks": [
   {
    "date": "2026-12-30",
-   "note": "Owner's cleanup list (30 Dec 2026), keep it this way: menu = 6 items + More; home page top = ONE photo, ONE headline, ONE button (HERO in season.py, no slideshow), then the search box; every offer or place has only ONE card on the home page (DEALS, STRIP, SPECIAL; the build stops on a repeat); every seasonal offer needs an `until` date and disappears by itself. Extra form fields go inside More options. For the weekly refresh change the HERO photo, DEALS, STRIP and OFFERS.",
+   "note": "Owner's cleanup list (30 Dec 2026), keep it this way: menu = 6 items + More; home page top = ONE photo, ONE headline, ONE button (HERO in season.py, no slideshow), then the search box; every offer or place has only ONE card on the home page (DEALS, STRIP, SPECIAL; the build stops on a repeat); every seasonal offer needs an `until` date and disappears by itself. Extra form fields go inside More options. Brand position (30 Dec 2026): trust, personal care and expert planning, not cheap tickets; home order = headline with the WhatsApp expert button, search, What we do best (SPECIAL), expert section, everything in one place, where to go, then offers lower down. Do not move offers back to the top. For the weekly refresh change the HERO photo, DEALS, STRIP and OFFERS.",
    "home_strip": [
     "Gulmarg",
     "Andaman",

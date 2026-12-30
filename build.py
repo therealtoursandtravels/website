@@ -12,7 +12,7 @@ import quote
 from tools import gst_tool_page, TOOL_CSS
 import pwa
 import apphome
-import season
+import expert, season
 import svcplan
 import beat
 import festive
@@ -549,7 +549,7 @@ def page(path, title, desc, body, extra_ld=None, hero_img=None):
 <div><h4>Company</h4><ul><li><a href="{root}about/">About us</a></li><li><a href="{root}contact/">Contact us</a></li><li><a href="{root}blog/">Travel guides &amp; tips</a></li><li><a href="{root}group-trips/">Host a group trip</a></li><li><a href="{root}forex/">Forex card &amp; currency</a></li><li><a href="{root}car-rental/">Car rental</a></li><li><a href="{root}account/">My account / Login</a></li><li><a href="{root}agent/">Travel agent login (B2B)</a></li><li><a href="{REVIEW}" target="_blank" rel="noopener">Review us on Google</a></li></ul>
 <h4 class="fpolh">Policies</h4><ul><li><a href="{root}cancellation-refund-policy/">Cancellation policy</a></li><li><a href="{root}cancellation-refund-policy/#refunds">Refund policy</a></li><li><a href="{root}terms/#gst">GST and taxes</a></li><li><a href="{root}terms/">Terms &amp; Conditions</a></li><li><a href="{root}privacy-policy/">Privacy Policy</a></li></ul></div>
 </div><div class="copy">© {datetime.date.today().year} The Real Tours and Travels · GSTIN {GST} · All rights reserved.</div></footer>
-<a class="float-wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<a class="float-wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with a travel expert on WhatsApp" title="Chat with a travel expert">💬</a>
 <script>(function(){{const w=document.querySelector('.float-wa');if(!w)return;let q=0;
 function chk(){{q=0;w.style.pointerEvents='none';const r=w.getBoundingClientRect(),m=r.left+r.width/2,c=r.top+r.height/2;
 const hit=[.15,.5,.85].flatMap(fx=>[.15,.5,.85].map(fy=>[r.left+r.width*fx,r.top+r.height*fy])).some(([x,y])=>{{const e=document.elementFromPoint(x,y);return e&&e!==w&&e.closest('a,button,input,select,textarea,label,summary');}});
@@ -601,8 +601,8 @@ def seal(root):
     return ""
 
 def cta_band():
-    return f"""<section class="band"><div class="wrap"><span class="kicker">Since 1981</span><h2>Plan your next holiday with us</h2><p>Tell us where you want to go – we'll handle the rest. No obligation.</p>
-<div class="btns" style="justify-content:center"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 WhatsApp 98431 21212</a><a class="btn ghost" href="tel:{PHONE_RAW}">📞 Call now</a></div></div></section>"""
+    return f"""<section class="band"><div class="wrap"><span class="kicker">Since 1981</span><h2>Talk to a travel expert</h2><p>Tell us where you want to go and who is travelling. A person from our team will plan it with you. No obligation.</p>
+<div class="btns" style="justify-content:center"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">{expert.ASK}</a><a class="btn ghost" href="tel:{PHONE_RAW}">Call 98431 21212</a></div></div></section>"""
 
 CSSV = "0"
 VXV = "0"
@@ -612,7 +612,7 @@ def build():
     phone_photos()
     root = os.path.dirname(os.path.abspath(__file__))
     global CSSV
-    css_all = tours.CSS + quote.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + svcplan.CSS + beat.CSS + offer_goa.CSS + NAVCSS
+    css_all = tours.CSS + quote.CSS + ofr.CSS + fxp.CSS + hpk.CSS + CSS + VISA_CSS + PLANNER_CSS + FLIGHT_CSS + TOOL_CSS + pwa.CSS + apphome.CSS + account.ACCOUNT_CSS + SVC_CSS + fx.CSS + gtp.GT_CSS + cpg.CSS + HDR_FIX + uifix.CSS + agp.AGENT_CSS + season.CSS + svcplan.CSS + beat.CSS + offer_goa.CSS + NAVCSS + expert.CSS
     CSSV = __import__("hashlib").md5(css_all.encode()).hexdigest()[:8]
     open(os.path.join(root, "style.css"), "w").write(css_all)
     global VXV
@@ -625,13 +625,9 @@ def build():
     imgs = set(os.listdir(os.path.join(root, "img")))
     # Home
     _card = lambda s: f'<a class="card pcard" href="{s["slug"]}/"><img class="cimg" src="img/c-{SVC_PHOTO.get(s["slug"],"swiss")}.jpg" alt="{s["short"]} – The Real Tours and Travels" loading="lazy" width="640" height="420"><div class="ic">{s["icon"]}</div><h3>{s["h1"]}</h3><p>{s["desc"][:120].rsplit(" ",1)[0]}…</p><span class="more">Explore →</span></a>'
-    _first = ["domestic-holiday-packages", "international-holiday-packages", "passport-visa-services", "travel-insurance", "honeymoon-packages", "yatra-tours"]
-    _shown = _first + ["jain-yatra-tours-with-maharaj", "group-tours", "senior-citizen-tours"]  # these three have their own cards above
-    _by = {x["slug"]: x for x in SERVICES}
-    cards = "".join(_card(_by[k]) for k in _first)
-    cards2 = "".join(_card(x) for x in SERVICES if x["slug"] not in _shown)
-    cards += '<a class="card pcard" href="customize-your-package/"><img class="cimg" src="img/c-swiss.jpg" alt="Customized Packages – The Real Tours and Travels" loading="lazy" width="640" height="420"><div class="ic">✨</div><h3>Customized Packages – Plan Your Own Trip</h3><p>Type the places you want to visit, choose your dates and hotels, and get an instant day-by-day itinerary…</p><span class="more">Explore →</span></a>'
-    cards += '<a class="card pcard" href="group-trips/"><img class="cimg" src="img/c-group.jpg" alt="Host a Group Trip – The Real Tours and Travels" loading="lazy" width="640" height="420"><div class="ic">🧑‍🤝‍🧑</div><h3>Host a Group Trip – Make Your Own Group</h3><p>Post your trip, we check it, and travellers ask to join. We book flights, hotels and sightseeing for the whole group…</p><span class="more">Explore →</span></a>'
+    _shown = ["jain-yatra-tours-with-maharaj", "senior-citizen-tours"]  # these have their own cards above (season.SPECIAL)
+    allcards = "".join(_card(x) for x in SERVICES if x["slug"] not in _shown)
+    allcards += '<a class="card pcard" href="group-trips/"><img class="cimg" src="img/c-group.jpg" alt="Host a Group Trip – The Real Tours and Travels" loading="lazy" width="640" height="420"><div class="ic">🧑‍🤝‍🧑</div><h3>Host a Group Trip – Make Your Own Group</h3><p>Post your trip, we check it, and travellers ask to join. We book flights, hotels and sightseeing for the whole group…</p><span class="more">Explore →</span></a>'
     revs = "".join(f'<div class="review"><div class="stars">★★★★★</div><p>“{t}”</p><b>— {n}</b></div>' for n, t in REVIEWS)
     hero = "hero-travel.jpg" if "hero-travel.jpg" in imgs else None
     RJ = fx.load_reviews()
@@ -639,25 +635,18 @@ def build():
     side = "dubai.jpg" if "dubai.jpg" in imgs else None
     side_html = f'<div class="photo"><img src="img/{side}" alt="Indian family holiday in Dubai planned by The Real Tours and Travels" loading="lazy" width="800" height="600"></div>' if side else '<div class="emblem"><b>Crafting Journeys Since 1981</b><p>A family business trusted by generations of travellers in India and abroad.</p></div>'
     home = apphome.html("") + f"""
-{season.hero("", RJ["rating"])}{festive.call('hero')}
-<section class="fsec"><div class="wrap">{re.sub(r'<div class="grp">.*?</div></div>', lambda m: season.deals(""), flight_widget(""), count=1, flags=re.S)}
-<div class="hroutes"><span>Popular flights:</span><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Delhi (DEL)">Mumbai → Delhi</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Goa (GOI)">Mumbai → Goa</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bengaluru (BLR)">Mumbai → Bengaluru</button><button type="button" class="hroute" data-f="Delhi (DEL)" data-t="Mumbai (BOM)">Delhi → Mumbai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Dubai (DXB)">Mumbai → Dubai</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Bangkok (BKK)">Mumbai → Bangkok</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="Singapore (SIN)">Mumbai → Singapore</button><button type="button" class="hroute" data-f="Mumbai (BOM)" data-t="London (LHR)">Mumbai → London</button></div>
-<script>document.querySelectorAll('.hroute').forEach(b=>b.addEventListener('click',()=>{{const t=document.querySelector('.ftab[data-k=flight]');if(t)t.click();const f=document.querySelector('form[data-kind=flight]');if(!f)return;[['from',b.dataset.f],['to',b.dataset.t]].forEach(([n,v])=>{{const i=f.querySelector('input[name='+n+']');if(i){{i.value=v;i.dispatchEvent(new Event('input',{{bubbles:true}}));i.dispatchEvent(new Event('change',{{bubbles:true}}));i.blur();}}}});document.querySelectorAll('.fac').forEach(d=>d.remove());const d=f.querySelector('input[name=depart]');document.getElementById('flight-search').scrollIntoView({{behavior:'smooth',block:'start'}});setTimeout(()=>{{if(d){{try{{d.showPicker()}}catch(_){{}}}}}},500);}}));</script></div></section>
+{season.hero("", RJ["rating"], WA, PHONE_RAW, "98431 21212")}{festive.call('hero')}
+<section class="fsec"><div class="wrap">{re.sub(r'<div class="grp">.*?</div></div>', "", flight_widget(""), count=1, flags=re.S)}</div></section>
+{season.special("")}
+{expert.section(WA, PHONE_RAW, "98431 21212")}
+{expert.onestop(allcards)}
 {season.strip("")}
+<section class="ofh"><div class="wrap">{season.deals("")}</div></section>
 <section class="legacy"><div class="wrap"><div class="head"><span class="kicker">Since 1981</span><h2>45 Years of Trust. Generations of Memories.</h2></div>
 <div class="lgrid"><div class="lcard"><b>1981</b><h3>Founded by Mr. Deepak Devji Kotak</h3><p>Started with one promise – a travel service families could rely on. That promise has carried travellers for over four decades.</p></div>
 <div class="lcard"><b>2015</b><h3>Led today by Mr. Pratik Deepak Kotak</h3><p>Under his leadership the company has grown into a full travel house – holidays, flights, hotels, cruises, visas, passports, insurance and forex – serving travellers across India and abroad.</p></div>
 <div class="lcard"><b>Today</b><h3>The same personal care</h3><p>One point of contact for your trip, 24×7 on call and WhatsApp – from the first idea until you are home. <a href="about/">Our story ›</a></p></div></div>
 </div></section>
-{season.special("")}
-<section id="services"><div class="wrap">
-<div class="head"><span class="kicker">What we do</span><h2>Our Travel Services</h2><p class="lead">Everything you need for a stress-free trip – from the first idea to the day you return home.</p></div>
-<div class="grid">{cards}</div><details class="svcmore"><summary>See all our services</summary><div class="grid">{cards2}</div></details></div></section>
-<section class="alt"><div class="wrap two">
-<div><h2>Why travellers choose The Real Tours and Travels</h2>
-<span class="kicker">Our promise</span><p class="lead" style="margin-bottom:20px">We are a family-run travel agency serving travellers across India. For over four decades we have planned holidays, yatras and business trips – in India and around the world.</p>
-<ul class="ticks"><li>Personal service – one point of contact, on call during your trip</li><li>Family-friendly hotels and comfortable pacing for kids and seniors</li><li>Visas, travel insurance, flights and hotels handled in one place</li><li>Pure vegetarian and Jain food arrangements, including tours with our own Maharaj</li><li>Transparent planning – no hidden surprises</li></ul></div>
-{side_html}</div></section>
 {fx.reviews_carousel(MAPS, REVIEW)}
 <section class="faq"><div class="wrap" style="max-width:860px"><div class="head"><span class="kicker">Good to know</span><h2>Frequently asked questions</h2></div>
 <details><summary>Where is The Real Tours and Travels located?</summary><p>We are at 204, B10, Rachana Building, Govardhan Nagar, LBS Marg, Mulund West, Mumbai 400080.</p></details>
@@ -670,7 +659,7 @@ def build():
         {"@type":"Question","name":"Where is The Real Tours and Travels located?","acceptedAnswer":{"@type":"Answer","text":"204, B10, Rachana Building, Govardhan Nagar, LBS Marg, Mulund West, Mumbai 400080."}},
         {"@type":"Question","name":"Do you offer Jain food on tours?","acceptedAnswer":{"@type":"Answer","text":"Yes. We arrange Jain and vegetarian food and run Jain yatra tours with our own Maharaj."}}]}
     write("/", page("/", "The Real Tours and Travels – Travel Agency in India Since 1981",
-        "Trusted travel agency serving travellers across India since 1981. Domestic & international holiday packages, honeymoons, yatras, Jain tours with Maharaj, group tours, visas and travel insurance. Call/WhatsApp 98431 21212.",
+        "Family-run travel agency since 1981. Real travel experts plan safe, stress-free trips: domestic & international holiday packages, honeymoons, yatras, Jain tours with Maharaj, group tours, visas and travel insurance. Call/WhatsApp 98431 21212.",
         home, [faq_home], hero))
     # Service pages
     revs3 = "".join(f'<div class="review"><div class="stars">★★★★★</div><p>“{t}”</p><b>— {n}</b></div>' for n, t in REVIEWS[:3])
@@ -685,7 +674,7 @@ def build():
 <div class="crumbs"><a href="../">Home</a> › {s['short']}</div>
 <span class="kicker">{s['icon']} {s['short']}</span>
 <h1>{s['h1']}</h1>{'<div class="inshl"><div><b>0% GST</b><span>on individual &amp; family travel insurance</span></div><div><b>24 x 7</b><span>Claim assistance</span></div></div>' if s['slug']=='travel-insurance' else ''}<p>{s['intro']}</p>
-<div class="btns">{'<a class="btn gold" href="#enquire">📝 Send an enquiry</a>' if s['slug'] in SVC_SLUGS else ''}{'<a class="btn gold" href="../group-trips/">🧑‍🤝‍🧑 Host your own group trip</a>' if s['slug']=='group-tours' else ''}{'<a class="btn gold" href="../visa/">📄 Visa documents &amp; upload</a><a class="btn outline" href="../passport/">🛂 Passport services</a>' if s['slug']=='passport-visa-services' else ('<a class="btn gold" href="../insurance/#ins-form">🛡️ Get insurance quotation</a>' if s['slug']=='travel-insurance' else '')}<a class="btn gold" href="{WA}" target="_blank" rel="noopener">💬 Get a free plan on WhatsApp</a><a class="btn ghost" href="tel:{PHONE_RAW}">📞 98431 21212</a></div>
+<div class="btns">{'<a class="btn gold" href="#enquire">📝 Send an enquiry</a>' if s['slug'] in SVC_SLUGS else ''}{'<a class="btn gold" href="../group-trips/">🧑‍🤝‍🧑 Host your own group trip</a>' if s['slug']=='group-tours' else ''}{'<a class="btn gold" href="../visa/">📄 Visa documents &amp; upload</a><a class="btn outline" href="../passport/">🛂 Passport services</a>' if s['slug']=='passport-visa-services' else ('<a class="btn gold" href="../insurance/#ins-form">🛡️ Get insurance quotation</a>' if s['slug']=='travel-insurance' else '')}<a class="btn gold" href="{WA}" target="_blank" rel="noopener">{expert.ASK}</a><a class="btn ghost" href="tel:{PHONE_RAW}">📞 98431 21212</a></div>
 </div>{seal("../")}</div>{RIDGE}</section>
 <section><div class="wrap two"><div><h2>What we offer</h2><ul class="ticks">{pts}</ul></div>
 <div><h2>Why book with us</h2><p>{s['why']}</p><p>Wherever you are in India, plan everything with us over call and WhatsApp.</p>
