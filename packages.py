@@ -25,7 +25,6 @@ def holiday_packages_page(root, wa_number, cta_band):
         cards.append(f'''<article class="hpcard" data-type="{p["type"]}" data-tags="{" ".join(p["tags"])}">
 <div class="hpimg"><img src="{root}img/{p["img"]}.jpg" alt="{e(p["name"])}" loading="lazy" width="600" height="400"><span class="hpdur">{p["nights"]}N / {days}D</span></div>
 <div class="hpbody"><h3>{e(p["name"])}</h3><p class="hproute">📍 {e(p["route"])}</p>
-<ul class="hpinc">{"".join(f"<li>{e(x)}</li>" for x in p["inc"])}</ul>
 <dl class="hpfacts"><dt>Hotel</dt><dd>{e(p.get("hotel",""))}</dd><dt>Meals</dt><dd>{e(p.get("meals",""))}</dd><dt>Sightseeing</dt><dd>{e(p.get("sightseeing",""))}</dd><dt>Transfers</dt><dd>{e(p.get("transfers",""))}</dd><dt>Flights</dt><dd>{"✓ Included" if p.get("flights") else "✗ Not included"}</dd></dl>
 <details class="hpdet"><summary>Highlights &amp; day-wise plan</summary><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in p["highlights"])}</ul><ol class="hpdays">{"".join(f"<li><b>Day {i}</b> {e(x)}</li>" for i, x in enumerate(p.get("itinerary", []), 1))}</ol></details>
 <details class="hpdet"><summary>Inclusions &amp; exclusions</summary><div class="hpie"><div><b>Included</b><ul>{"".join(f"<li>{e(x)}</li>" for x in p["inc"])}</ul></div><div><b>Not included</b><ul>{"".join(f"<li>{e(x)}</li>" for x in p.get("exc", []))}</ul></div></div></details>
@@ -47,26 +46,26 @@ def holiday_packages_page(root, wa_number, cta_band):
 
 CSS = """
 .hpsec{padding-top:0!important}
-.hpfilters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(60,20,25,.08)}
+.hpfilters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 32px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(60,20,25,.08)}
 .hpf{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font:600 14.5px 'Jost',sans-serif;color:#555;cursor:pointer}
 .hpf.on{background:var(--wine);border-color:var(--wine);color:#fff}.hpf:hover:not(.on){border-color:var(--wine);color:var(--wine)}
-.hpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.hpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
 .hpcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(60,20,25,.05)}
 .hpcard[hidden]{display:none}
 .hpimg{position:relative;aspect-ratio:3/2;overflow:hidden}.hpimg img{width:100%;height:100%;object-fit:cover;display:block}
 .hpdur{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:var(--wine);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
-.hpbody{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hpbody{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1}
 .hpbody h3{margin:0;font-family:'Playfair Display',serif;font-size:21px;color:var(--ink)}
-.hproute{margin:0;font-size:14px;color:var(--muted)}
-.hpinc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hpinc li{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.hpdet summary{cursor:pointer;font-weight:600;color:var(--wine);font-size:14.5px}.hpdet ul{margin:8px 0 0;font-size:14px}
-.hpfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
+.hproute{margin:-6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.hpdet summary{cursor:pointer;font-weight:600;color:var(--wine);font-size:15px;padding:3px 0}.hpdet ul{margin:8px 0 0;font-size:14px}
+.hpfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
 .hpprice{display:grid}.hpprice small{font-size:12px;color:var(--muted)}.hpprice b{font-size:22px;color:var(--ink)}.hpprice b.hpreq{font-size:17px;color:var(--wine)}
 .hpbtn{display:flex;gap:8px}.hpbtn .btn{padding:9px 16px;font-size:14px}
 .hpnote{margin-top:18px;text-align:center}
-.hpfacts{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13.5px}.hpfacts dt{font-weight:600;color:var(--muted)}.hpfacts dd{margin:0;color:var(--ink)}
-.hpdays{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px}.hpdays li{margin:4px 0}.hpdays b{color:var(--wine);margin-right:4px}
-.hpie{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;margin-top:8px}.hpie ul{margin:4px 0 0;padding-left:16px}@media(max-width:480px){.hpie{grid-template-columns:1fr}}
+.hpfacts{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}.hpfacts dt{font-weight:600;color:var(--muted)}.hpfacts dd{margin:0;color:var(--ink)}
+.hpdays{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px}.hpdays li{margin:9px 0;line-height:1.5}.hpdays b{color:var(--wine);margin-right:4px}
+.hpie{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;margin-top:8px}.hpie ul{margin:4px 0 0;padding-left:16px}@media(max-width:480px),(min-width:721px) and (max-width:1240px){.hpie{grid-template-columns:1fr}}
+@media(max-width:560px){.hpgrid{gap:26px}.hpbody{padding:22px 20px 24px}}
 .hppdf{font-size:14px;font-weight:600;color:var(--red);text-decoration:none}
-.hpjain{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:22px}.hpjain h2{margin:4px 0 6px}.hpjain p{margin:0;max-width:640px;color:var(--muted)}
+.hpjain{margin-top:44px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:22px}.hpjain h2{margin:4px 0 6px}.hpjain p{margin:0;max-width:640px;color:var(--muted)}
 """

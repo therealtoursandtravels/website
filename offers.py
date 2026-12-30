@@ -39,13 +39,13 @@ def offers_page(root, cta_band):
 
 CSS = """
 .ofsec{padding-top:0!important}
-.ofgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ofcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 26px rgba(60,20,25,.06)}
+.ofgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ofcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(60,20,25,.06)}
 .ofcard h3{margin:0;font-size:20px}.ofcard p{margin:0;color:var(--muted);flex:1}.ofcard .btn{align-self:flex-start;padding:9px 18px;font-size:14.5px}
 .ofic{font-size:30px}.of1{background:linear-gradient(180deg,#fdf3f3,#fff)}
-.ofcoup{margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
-.ofcodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.ofcode{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px dashed var(--crimson);border-radius:14px;padding:12px 14px}
+.ofcoup{margin-top:36px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px 26px}
+.ofcodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.ofcode{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px dashed var(--crimson);border-radius:14px;padding:18px 20px}
 .ofcode b{display:block}.ofcode small{display:block;color:var(--muted);font-size:12.5px}
 .ofcp{border:0;background:var(--crimson);color:#fff;border-radius:10px;padding:8px 12px;font:700 14px monospace;letter-spacing:1px;cursor:pointer;white-space:nowrap}.ofcp span{font:500 11px 'Jost',sans-serif;opacity:.85;margin-left:4px}
 .ofcp{flex-shrink:0}a.ofcp{text-decoration:none;text-align:center;font:600 14px 'Jost',sans-serif;letter-spacing:0}#ofList>.ofin{color:#fff;text-align:center}
