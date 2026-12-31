@@ -1,0 +1,2 @@
+-- Agent login = agent code + password. The office makes a one-time password (Edge Function agent-access); the agent sets a new one at the first login.
+-- Applied as migration agent_one_time_password: agent_applications.login_user, agent_activate and agent_end_sessions (server only). agent_claim and agent_code_check are closed to the website.

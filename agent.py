@@ -68,12 +68,17 @@ def agent_page(root, WA, PHONE, cta_band):
 <div id="ag_out"><div class="ag-gate"><h1>Travel agents</h1>
 <div class="ag-pick" role="tablist"><button type="button" role="tab" id="agt_r" aria-controls="ag_reg" aria-selected="false" data-pick="reg">Register now</button><button type="button" role="tab" id="agt_l" aria-controls="ag_login" aria-selected="true" class="on" data-pick="login">Log in</button></div>
 <form class="ag-form" id="ag_login" role="tabpanel" aria-labelledby="agt_l" onsubmit="return false" novalidate>
-<label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="TRTT-XXXXXX"></label>
-<label>Email<input name="email" type="email" required autocomplete="username"></label>
+<label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="TRTT-XXXXXX"></label>
 <label>Password<span class="ag-pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" id="ag_eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></span></label>
 <label class="ag-keep"><input type="checkbox" name="keep" checked> Save my login on this device</label>
 <button class="btn gold" type="submit">Log in</button><p class="ag-msg" role="status"></p>
-<p class="ag-lnk"><button type="button" id="ag_new">First login? Create your password</button><button type="button" id="ag_forgot">Forgot password?</button></p></form>
+<p class="meta" style="margin:0">First time? Use the agent code and one-time password we sent you. Need a new password? Call or WhatsApp {PHONE}.</p></form>
+<form class="ag-form" id="ag_np" onsubmit="return false" hidden novalidate><h2 style="margin:0;font-size:22px">Set your new password</h2><p class="meta" style="margin:0">Your one-time password worked. Now choose your own password.</p>
+<input type="text" name="u" autocomplete="username" hidden>
+<label>New password (8 characters or more)<input name="p1" type="password" autocomplete="new-password" maxlength="72"></label>
+<label>Type the same password again<input name="p2" type="password" autocomplete="new-password" maxlength="72"></label>
+<label class="ag-keep"><input type="checkbox" name="see"> Show passwords</label>
+<button class="btn gold" type="submit">Save password and open my account</button><p class="ag-msg" role="status"></p></form>
 <form class="ag-form" id="ag_reg" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
 <label>Full company name* (as on your certificate)<input name="company" required maxlength="120" autocomplete="organization"></label>
 <label>Contact person*<input name="contact_name" required maxlength="120" autocomplete="name"></label>
@@ -86,7 +91,7 @@ def agent_page(root, WA, PHONE, cta_band):
 {DOC_FIELDS}
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn gold" type="submit">Send for approval</button><p class="ag-msg" role="status"></p></form>
-<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will get back to you shortly with your agent code, as soon as you are approved.</p><p class="meta">You can log in only after you receive your agent code. For anything urgent, call or WhatsApp {PHONE}.</p></div>
+<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will send you your agent code and a one-time password as soon as you are approved.</p><p class="meta">You can log in only after you receive them. For anything urgent, call or WhatsApp {PHONE}.</p></div>
 </div></div>
 
 <div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Your agent account is on hold</h2><p>Please call or WhatsApp {PHONE} for help.</p><button class="btn outline" type="button" data-out>Log out</button></div>
@@ -139,7 +144,7 @@ def agent_page(root, WA, PHONE, cta_band):
 </div></section>
 <section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
-<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code. You can log in only with that code. Need help? Call or WhatsApp {PHONE}.</p></div></section>
+<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code and a one-time password. You choose your own password at the first login. Need help? Call or WhatsApp {PHONE}.</p></div></section>
 {groupfare.popup(root)}<script src="/js/agentdoc.js?v=2"></script><script src="/js/statement.js?v=2"></script>
 <script>
 (function(){{
@@ -175,7 +180,8 @@ window.rttClient().then(async c=>{{
    const {{error}}=await c.storage.from('agent-kyc').upload(id+'/'+k+'-'+Date.now()+'.'+ext,x,{{contentType:t,upsert:false}});if(error)bad.push(DN[k]);else sent.push(k);}}return bad;}}
  async function render(){{
   const {{data:{{session}}}}=await c.auth.getSession();U=session&&session.user;
-  if(!U)return show('#ag_out');
+  $('#ag_np').hidden=true;document.querySelector('.ag-pick').hidden=false;if(!U)return show('#ag_out');
+  if((U.app_metadata||{{}}).must_change){{show('#ag_out');document.querySelector('.ag-pick').hidden=true;['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=true);$('#ag_np').hidden=false;$('#ag_np').u.value=LF.code.value;$('#ag_np').p1.focus();return;}}
   // "Save my login" was off: a new visit starts logged out
   let one=false;try{{one=!!localStorage.getItem('rtt_agent_once')&&!sessionStorage.getItem('rtt_agent_tab')}}catch(_){{}}
   if(one){{await c.auth.signOut();U=null;return show('#ag_out');}}
@@ -216,25 +222,23 @@ window.rttClient().then(async c=>{{
  }}
  document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);}});
  document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{{await c.auth.signOut();LF.password.value='';render();}});
- const LF=$('#ag_login'),lv=()=>({{code:LF.code.value.trim().toUpperCase(),email:LF.email.value.trim(),pw:LF.password.value}});
+ const LF=$('#ag_login'),lv=()=>{{let k=LF.code.value.trim().toUpperCase().replace(/\\s+/g,'');if(/^[A-Z0-9]{{6}}$/.test(k))k='TRTT-'+k;return {{code:k,email:k.toLowerCase()+'@agents.therealtoursandtravels.com',pw:LF.password.value.trim()}};}};
  let busy=false;
  // saved login: agent code and email only. The password is kept by the phone's or browser's own password saver.
  const st={{get:k=>{{try{{return localStorage.getItem(k)}}catch(_){{return null}}}},set:(k,v)=>{{try{{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}}catch(_){{}}}}}};
- try{{const v=JSON.parse(st.get('rtt_agent_login')||'null');if(v){{if(!LF.code.value)LF.code.value=v.code||'';if(!LF.email.value)LF.email.value=v.email||'';}}if(st.get('rtt_agent_once'))LF.keep.checked=false;}}catch(_){{}}
- const keep=v=>{{const k=LF.keep.checked;st.set('rtt_agent_login',k?JSON.stringify({{code:v.code,email:v.email}}):null);st.set('rtt_agent_once',k?null:'1');try{{sessionStorage.setItem('rtt_agent_tab','1')}}catch(_){{}}}};
+ try{{const v=JSON.parse(st.get('rtt_agent_login')||'null');if(v){{if(!LF.code.value)LF.code.value=v.code||'';}}if(st.get('rtt_agent_once'))LF.keep.checked=false;}}catch(_){{}}
+ const keep=v=>{{const k=LF.keep.checked;st.set('rtt_agent_login',k?JSON.stringify({{code:v.code}}):null);st.set('rtt_agent_once',k?null:'1');try{{sessionStorage.setItem('rtt_agent_tab','1')}}catch(_){{}}}};
  $('#ag_eye').onclick=()=>{{const p=LF.password,on=p.type==='password',b=$('#ag_eye');p.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password');p.focus();}};
- LF.addEventListener('submit',async e=>{{e.preventDefault();const f=LF,v=lv();if(!v.code)return msg(f,'Please enter your agent code. You get it from us after approval.','err');if(!v.email||!v.pw)return msg(f,'Please enter your email and password.','err');
-  msg(f,'Logging in…');busy=true;const {{error}}=await c.auth.signInWithPassword({{email:v.email,password:v.pw}});
-  if(error){{busy=false;return msg(f,/confirm/i.test(error.message)?'Please open the link we emailed you first, then log in.':error.status===429?'Too many attempts. Please wait a minute and try again.':'Wrong email or password. First time here? Create your password below.','err');}}
-  const {{data:ok}}=await c.rpc('agent_claim',{{p_code:v.code}});if(!ok)await c.auth.signOut();busy=false;
-  if(!ok){{show('#ag_out');return msg(f,'This agent code does not match this email, or it is not approved yet.','err');}}keep(v);if(LF.password.type==='text')$('#ag_eye').click();render();}});
- $('#ag_new').onclick=async()=>{{const f=LF,v=lv();if(!v.code||!v.email)return msg(f,'Enter your agent code and email above, choose a password, then tap here again.','err');if(v.pw.length<8)return msg(f,'Choose a password of 8 characters or more, then tap here again.','err');
-  msg(f,'Checking…');const {{data:ok}}=await c.rpc('agent_code_check',{{p_email:v.email,p_code:v.code}});if(!ok)return msg(f,'This agent code does not match this email, or it is not approved yet.','err');
-  busy=true;const {{data,error}}=await c.auth.signUp({{email:v.email,password:v.pw,options:{{emailRedirectTo:location.origin+'/agent/'}}}});
-  if(error){{busy=false;return msg(f,/registered|exists/i.test(error.message)?'This email already has a password. Log in with it, or tap Forgot password.':error.status===429?'Too many attempts. Please wait a few minutes.':'Could not create the password. Please try again.','err');}}
-  if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){{busy=false;return msg(f,'This email already has a password. Log in with it, or tap Forgot password.','err');}}
-  keep(v);if(data.session){{await c.rpc('agent_claim',{{p_code:v.code}});busy=false;return render();}}busy=false;msg(f,'We have emailed you a link. Open it, then log in here with your agent code.','ok');}};
- $('#ag_forgot').onclick=async()=>{{const f=LF,v=lv();if(!v.email)return msg(f,'Enter your email above, then tap Forgot password.','err');const {{error}}=await c.auth.resetPasswordForEmail(v.email,{{redirectTo:location.origin+'/account/'}});msg(f,error?'Could not send the link. Please wait a few minutes and try again.':'If this email has a login, we have sent a link to set a new password. Then come back here to log in.',error?'err':'ok');}};
+ LF.addEventListener('submit',async e=>{{e.preventDefault();const f=LF,v=lv();if(!/^TRTT-[A-Z0-9]{{4,12}}$/.test(v.code))return msg(f,'Please enter your agent code, for example TRTT-AB12CD.','err');if(!v.pw)return msg(f,'Please enter your password.','err');
+  msg(f,'Logging in…');busy=true;const {{error}}=await c.auth.signInWithPassword({{email:v.email,password:v.pw}});busy=false;
+  if(error)return msg(f,error.status===429?'Too many attempts. Please wait a few minutes and try again.':error.status===400?'Wrong agent code or password. Please check both, or WhatsApp {PHONE} for a new password.':'Could not connect. Please check your internet and try again.','err');
+  msg(f,'');keep(v);if(LF.password.type==='text')$('#ag_eye').click();render();}});
+ const NP=$('#ag_np');NP.see.onchange=()=>{{NP.p1.type=NP.p2.type=NP.see.checked?'text':'password';}};
+ NP.addEventListener('submit',async e=>{{e.preventDefault();const a=NP.p1.value,b=NP.p2.value,sb=NP.querySelector('[type=submit]');if(a.length<8)return msg(NP,'Please use 8 characters or more.','err');if(a!==b)return msg(NP,'The two passwords are not the same. Please type them again.','err');if(a===LF.password.value.trim())return msg(NP,'Please choose a password different from the one-time password.','err');
+  sb.disabled=true;msg(NP,'Saving…');const {{error}}=await c.functions.invoke('agent-access',{{body:{{do:'set_password',password:a}}}});
+  if(error){{let j={{}};try{{j=await error.context.json()}}catch(_){{}}sb.disabled=false;return msg(NP,j.error==='expired'?'This one-time password is over 7 days old. Please WhatsApp {PHONE} for a new one.':j.error==='weak'?'This password is too easy to guess. Please choose another one.':'Could not save. Please try again or WhatsApp {PHONE}.','err');}}
+  const {{data:{{user}}}}=await c.auth.getUser();busy=true;const r=await c.auth.signInWithPassword({{email:user?user.email:lv().email,password:a}});busy=false;sb.disabled=false;NP.reset();NP.p1.type=NP.p2.type='password';LF.password.value='';msg(NP,'');
+  if(r.error){{await c.auth.signOut();render();return msg(LF,'Your new password is saved. Please log in with it.','ok');}}render();}});
  let APP=null;
  $('#ag_reg').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,o={{}};['company','contact_name','phone','email','address','city','gstin','iata'].forEach(k=>o[k]=f[k].value.trim());o.has_gst=f.has_gst.value==='true';o.has_iata=f.has_iata.value==='true';
   const er=check(o)||(o.address.length<5?'Please enter your office address.':'')||docErr(f,o,[]);if(er)return msg(f,er,'err');
@@ -269,7 +273,7 @@ window.rttClient().then(async c=>{{
 ADMIN_BTN = '<button class="btn o s" id="btnAgents" hidden>🤝 Agents and requests</button>'
 ADMIN_HTML = r"""<div class="drawer" id="agDrawer" hidden><div class="panel" style="width:min(820px,100%)"><style>#gfX header{all:unset;display:flex;justify-content:space-between;gap:12px}#gfX header small{display:block;color:var(--muted)}#gfX article{border-top:1px solid var(--line);padding:12px 0}#gfX .at-d{white-space:pre-line;margin:6px 0}#gfX .at-r{text-align:right}#gfX .ag-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}#gfX label{display:grid;gap:4px}#tpRows label,#pdBox label{display:grid;gap:4px;flex:1 1 220px}#tpRows input,#pdBox input{width:100%}</style>
 <div style="display:flex;justify-content:space-between;align-items:center"><h2>🤝 B2B travel agents</h2><button class="btn o s" id="agClose">Close</button></div>
-<p class="msg">Check the documents, approve, then send the agent code. An agent can log in only with that code.</p>
+<p class="msg">Check the documents, approve, then send the agent code and one-time password.</p>
 <h3>Wallet payments to check</h3><p class="msg">Open your bank app first. Approve only when you can see the money and the same reference number there. Never approve from a screenshot.</p><div id="tpRows"></div><p class="msg" id="tpMsg"></p>
 <details class="card" id="pdBox"><summary><b>Our payment details shown to agents</b></summary><div class="rwf" style="margin-top:10px"><label>Name<input id="pd_payee"></label><label>UPI ID<input id="pd_upi_id"></label><label>Bank<input id="pd_bank"></label><label>Branch<input id="pd_branch"></label><label>IFSC<input id="pd_ifsc"></label><label>Account type<input id="pd_account_type"></label><label>Account number<input id="pd_account_no" inputmode="numeric" autocomplete="off" placeholder="Empty = bank transfer is hidden"></label></div><button class="btn" id="pdS" style="margin-top:8px">Save payment details</button><p class="msg" id="pdM"></p></details>
 <h3>Requests from agents and customers</h3><p class="msg">Changes, cancellations, refunds, group fares and help. They see your reply in their login. Also call or WhatsApp if it is urgent.</p><div id="rqRows"></div><p class="msg" id="rqMsg"></p>
@@ -290,6 +294,7 @@ ADMIN_HTML = r"""<div class="drawer" id="agDrawer" hidden><div class="panel" sty
 <input id="agCom" type="number" min="0" max="50" step="0.5" title="Special commission % for this agent. 0 = standard rates" placeholder="Special commission % (0 = standard)"></div>
 <div class="rwf" style="margin-top:8px"><label>Group fare markup % for this agent<input id="agMp" type="number" min="0" max="25" step="0.1" placeholder="Standard"></label><label>Group fare markup per seat ₹<input id="agMf" type="number" min="0" max="5000" step="1" placeholder="Standard"></label></div><p class="msg">Leave both empty to use the standard margin. The agent sees only the final fare, never the margin.</p>
 <label>Notes<textarea id="agNotes" maxlength="500"></textarea></label><button class="btn" id="agSave" style="margin-top:8px">Save agent</button>
+<div id="agPwS" style="margin-top:12px"></div>
 <h3>Wallet entry</h3><div class="rwf"><select id="agWk"><option value="recharge">Recharge (+)</option><option value="refund">Refund (+)</option><option value="adjust">Wallet adjustment (+/−)</option><option value="com">Commission adjustment (+/−)</option></select>
 <input id="agWa" type="number" step="0.01" placeholder="Amount ₹"><input id="agWr" placeholder="Ref (UTR number)"><input id="agWn" placeholder="Note"></div>
 <button class="btn" id="agWadd" style="margin-top:8px">Add entry</button><p class="msg" id="agMsg"></p>
@@ -316,14 +321,17 @@ async function apOpen(a){ap=a;$('#apEdit').hidden=false;$('#apT').textContent=a.
  $('#apKv').innerHTML=[['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['Address',a.address],['City',a.city],['GST',a.has_gst?'Yes – '+a.gstin:'No'],['IATA',a.has_iata?'Yes – '+a.iata:'No'],['Sent on',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
  $('#apCom').value=a.commission_pct;$('#apMp').value=a.fare_pct??'';$('#apMf').value=a.fare_flat??'';$('#apNotes').value=a.admin_notes||'';$('#apDocs').textContent='Loading…';apCode(a);
  const d=await kyc(a.id,a);if(ap!==a)return;a._m=d.m;$('#apDocs').innerHTML=d.h;}
-function apCode(a){$('#apYes').textContent=a.status==='approved'?'Save':'Approve and create agent code';if(a.status!=='approved'){$('#apSend').innerHTML='';return;}
- const t='Dear '+a.contact_name+',\n\nYour agent registration with The Real Tours and Travels is approved.\n\nAgent code: '+a.agent_code+'\nLogin: https://www.therealtoursandtravels.com/agent/\n\nOn your first login, enter this code with your email ('+a.email+'), choose a password and tap "First login? Create your password".\n\nThe Real Tours and Travels\n9843121212',d=a.phone.replace(/\D/g,''),n=d.length===10?'91'+d:d.replace(/^0+/,'');
- $('#apSend').innerHTML='<p><b>Agent code: '+E(a.agent_code)+'</b></p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(t)+'">Send code on WhatsApp</a> <a class="btn o" href="mailto:'+E(a.email)+'?subject='+encodeURIComponent('Your agent code – The Real Tours and Travels')+'&body='+encodeURIComponent(t)+'">Send code by email</a>';}
+function apCode(a){$('#apYes').textContent=a.status==='approved'?'Save':'Approve and create agent code';const S=$('#apSend');if(a.status!=='approved'){S.innerHTML='';return;}
+ S.innerHTML='<p><b>Agent code: '+E(a.agent_code)+'</b></p><button class="btn" id="apPw">Make one-time password</button><p class="msg">Make it when you are ready to send it. It works for 7 days, and the agent sets a new password at the first login.</p>';$('#apPw').onclick=()=>issue(a.id,S,$('#apPw'));}
+async function issue(id,S,b){b.disabled=true;b.textContent='Please wait…';const c=await client(),{data:v,error}=await c.functions.invoke('agent-access',{body:{do:'issue',application:id}});
+ if(error||!v){b.disabled=false;b.textContent='Try again';const p=document.createElement('p');p.className='msg err';p.textContent='Could not make the password. Please try again.';b.after(p);return;}
+ const t='Dear '+v.name+',\n\nYour agent registration with The Real Tours and Travels is approved.\n\nLogin: https://www.therealtoursandtravels.com/agent/\nAgent code: '+v.code+'\nOne-time password: '+v.password+'\n\nAfter you log in, choose your own password. The one-time password works for '+v.days+' days. Please do not share it with anyone.\n\nThe Real Tours and Travels\n9843121212',d=v.phone.replace(/\D/g,''),n=d.length===10?'91'+d:d.replace(/^0+/,'');
+ S.innerHTML='<p style="font-size:18px;line-height:1.7"><b>Agent code: '+E(v.code)+'<br>One-time password: '+E(v.password)+'</b></p><p class="msg">This password shows only now. Send it before you close this page.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(t)+'">Send on WhatsApp</a> <a class="btn o" href="mailto:'+E(v.email)+'?subject='+encodeURIComponent('Your agent login – The Real Tours and Travels')+'&body='+encodeURIComponent(t)+'">Send by email</a>';}
 async function decide(st){const a=ap,m=$('#apMsg');if(st==='approved'&&a.status!=='approved'&&a._m!==''&&!a._w){a._w=a._m!==undefined;m.className='msg err';m.textContent=a._m===undefined?'Documents are still loading. Please check them first.':'Missing: '+a._m+'. Press Approve again to approve anyway.';return;}
  const c=await client(),mp=$('#apMp').value,mf=$('#apMf').value;if(+mp<0||+mp>25||+mf<0||+mf>5000){m.className='msg err';m.textContent='Group fare markup: 0 to 25% and ₹0 to ₹5,000.';return;}
  const u=await c.from('agent_applications').update({fare_pct:mp===''?null:+mp,fare_flat:mf===''?null:+mf}).eq('id',a.id).select('id');if(u.error||!(u.data||[]).length){m.className='msg err';m.textContent='The markup could not be saved, so nothing was changed. If this agent has just logged in, find the name under Agents who log in.';return;}
  const {error}=await c.rpc('admin_agent_decide',{p_id:a.id,p_status:st,p_commission:parseFloat($('#apCom').value)||0,p_credit_limit:0,p_notes:$('#apNotes').value});
- if(error){m.className='msg err';m.textContent=error.message;return;}const R=await apps(),n=R.find(x=>x.id===a.id);if(n){await apOpen(n);$('#apMsg').className='msg';$('#apMsg').textContent=st==='approved'?'Approved. Now send the code to the agent.':'Rejected. They cannot log in.';}pend();}
+ if(error){m.className='msg err';m.textContent=error.message;return;}const R=await apps(),n=R.find(x=>x.id===a.id);if(n){await apOpen(n);$('#apMsg').className='msg';$('#apMsg').textContent=st==='approved'?'Approved. Now make the one-time password and send it.':'Rejected. They cannot log in.';}pend();}
 $('#apYes').onclick=()=>decide('approved');$('#apNo').onclick=()=>decide('rejected');
 const SV=[['flight','Flights'],['hotel','Hotels'],['holiday','Holiday packages'],['visa','Visa'],['cruise','Cruise'],['transfer','Transfers'],['other','Other']];let RT={};
 async function rates(){const c=await client();const {data}=await c.from('agent_commission_rates').select('*');RT={};(data||[]).forEach(x=>RT[x.service]=x);
@@ -344,7 +352,7 @@ async function list(){const c=await client();const {data}=await c.from('agents')
  document.querySelectorAll('#agRows tr[data-id]').forEach(r=>r.onclick=()=>open(rows.find(x=>x.user_id===r.dataset.id)));}
 async function open(a){cur=a;$('#agEdit').hidden=false;$('#agEt').textContent=a.company;
  $('#agKv').innerHTML=[['Agent code',a.agent_code],['Contact',a.contact_name],['Mobile',a.phone],['Email',a.email],['City',a.city],['GSTIN',a.gstin],['PAN',a.pan],['GST',a.has_gst?'Yes – '+(a.gstin||''):'No'],['IATA',a.has_iata?'Yes – '+(a.iata||''):'No'],['Other reg.',a.other_reg],['Address',a.address],['Website',a.website],['Logo',a.logo_path?'Uploaded':'Not uploaded'],['Registered',new Date(a.created_at).toLocaleString('en-IN')]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v||'–')+'</dd>').join('');
- $('#agMp').value=$('#agMf').value='';$('#agMp').disabled=$('#agMf').disabled=true;client().then(c=>c.from('agent_fare_margins').select('*').eq('agent_id',a.user_id).maybeSingle()).then(({data,error})=>{if(cur!==a||error)return;$('#agMp').disabled=$('#agMf').disabled=false;if(data){$('#agMp').value=Number(data.markup_pct);$('#agMf').value=Number(data.markup_flat);}});$('#agSt').value=a.status;$('#agCom').value=a.commission_pct;$('#agNotes').value=a.admin_notes||'';$('#agMsg').textContent='';
+ $('#agPwS').innerHTML=a.application_id?'<button class="btn o" id="agPw">Forgot password: make a new one-time password</button>':'';if(a.application_id)$('#agPw').onclick=()=>issue(a.application_id,$('#agPwS'),$('#agPw'));$('#agMp').value=$('#agMf').value='';$('#agMp').disabled=$('#agMf').disabled=true;client().then(c=>c.from('agent_fare_margins').select('*').eq('agent_id',a.user_id).maybeSingle()).then(({data,error})=>{if(cur!==a||error)return;$('#agMp').disabled=$('#agMf').disabled=false;if(data){$('#agMp').value=Number(data.markup_pct);$('#agMf').value=Number(data.markup_flat);}});$('#agSt').value=a.status;$('#agCom').value=a.commission_pct;$('#agNotes').value=a.admin_notes||'';$('#agMsg').textContent='';
  const c=await client();const ds=a.application_id?await kyc(a.application_id,a):{h:'',m:''};if(cur!==a)return;$('#agDocs').innerHTML=ds.h||'<p class="msg">No documents.</p>';
  const {data:docs}=await c.from('agent_documents').select('*').eq('agent_id',a.user_id).order('created_at');const D={};(docs||[]).forEach(d=>(D[d.booking_id]=D[d.booking_id]||[]).push(d));
  const {data:bk}=await c.from('agent_bookings').select('*').eq('agent_id',a.user_id).order('created_at',{ascending:false});

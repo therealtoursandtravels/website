@@ -98,12 +98,17 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 <div id="ag_out"><div class="ag-gate"><h1>Travel agents</h1>
 <div class="ag-pick" role="tablist"><button type="button" role="tab" id="agt_r" aria-controls="ag_reg" aria-selected="false" data-pick="reg">Register now</button><button type="button" role="tab" id="agt_l" aria-controls="ag_login" aria-selected="true" class="on" data-pick="login">Log in</button></div>
 <form class="ag-form" id="ag_login" role="tabpanel" aria-labelledby="agt_l" onsubmit="return false" novalidate>
-<label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="TRTT-XXXXXX"></label>
-<label>Email<input name="email" type="email" required autocomplete="username"></label>
+<label>Agent code<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="TRTT-XXXXXX"></label>
 <label>Password<span class="ag-pw"><input name="password" type="password" required autocomplete="current-password"><button type="button" id="ag_eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></span></label>
 <label class="ag-keep"><input type="checkbox" name="keep" checked> Save my login on this device</label>
 <button class="btn gold" type="submit">Log in</button><p class="ag-msg" role="status"></p>
-<p class="ag-lnk"><button type="button" id="ag_new">First login? Create your password</button><button type="button" id="ag_forgot">Forgot password?</button></p></form>
+<p class="meta" style="margin:0">First time? Use the agent code and one-time password we sent you. Need a new password? Call or WhatsApp +91 98431 21212.</p></form>
+<form class="ag-form" id="ag_np" onsubmit="return false" hidden novalidate><h2 style="margin:0;font-size:22px">Set your new password</h2><p class="meta" style="margin:0">Your one-time password worked. Now choose your own password.</p>
+<input type="text" name="u" autocomplete="username" hidden>
+<label>New password (8 characters or more)<input name="p1" type="password" autocomplete="new-password" maxlength="72"></label>
+<label>Type the same password again<input name="p2" type="password" autocomplete="new-password" maxlength="72"></label>
+<label class="ag-keep"><input type="checkbox" name="see"> Show passwords</label>
+<button class="btn gold" type="submit">Save password and open my account</button><p class="ag-msg" role="status"></p></form>
 <form class="ag-form" id="ag_reg" role="tabpanel" aria-labelledby="agt_r" onsubmit="return false" hidden novalidate>
 <label>Full company name* (as on your certificate)<input name="company" required maxlength="120" autocomplete="organization"></label>
 <label>Contact person*<input name="contact_name" required maxlength="120" autocomplete="name"></label>
@@ -121,7 +126,7 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 <label data-doc="board">Photo of your shop / office name board*<input name="d_board" type="file" accept="image/*"></label></fieldset>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn gold" type="submit">Send for approval</button><p class="ag-msg" role="status"></p></form>
-<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will get back to you shortly with your agent code, as soon as you are approved.</p><p class="meta">You can log in only after you receive your agent code. For anything urgent, call or WhatsApp +91 98431 21212.</p></div>
+<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will send you your agent code and a one-time password as soon as you are approved.</p><p class="meta">You can log in only after you receive them. For anything urgent, call or WhatsApp +91 98431 21212.</p></div>
 </div></div>
 
 <div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Your agent account is on hold</h2><p>Please call or WhatsApp +91 98431 21212 for help.</p><button class="btn outline" type="button" data-out>Log out</button></div>
@@ -182,7 +187,7 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 </div></section>
 <section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
-<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code. You can log in only with that code. Need help? Call or WhatsApp +91 98431 21212.</p></div></section>
+<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code and a one-time password. You choose your own password at the first login. Need help? Call or WhatsApp +91 98431 21212.</p></div></section>
 <dialog class="gfd" id="gfd" aria-labelledby="gfd_t"><h3 id="gfd_t" tabindex="-1" autofocus>This is a group fare ticket</h3><p id="gfd_p"></p><ul><li>Non-refundable, non-changeable and non-cancellable after booking</li><li>Names cannot be changed later, so check every spelling with the ID or passport</li><li>Names usually show in the airline's system about 24 hours before departure</li><li>Web check-in is compulsory, and airline charges may apply</li><li>Check the airport: Mumbai or Navi Mumbai, Goa Dabolim or Goa Mopa</li></ul><a href="../group-fare-rules/" target="_blank" rel="noopener">Read the full rules</a><div class="gfd-b"><button type="button" class="btn gold" data-y>I agree, continue</button><button type="button" class="btn outline" data-n>Choose another flight</button></div></dialog>
 <script>window.rttGroupFare=(yes,agent)=>{const d=document.getElementById('gfd');document.getElementById('gfd_p').textContent=agent?'Please tell your client these rules before you book.':'Please read these rules before you book.';d.querySelector('[data-y]').onclick=()=>{d.close();yes();};d.querySelector('[data-n]').onclick=()=>d.close();d.showModal();};</script><script src="/js/agentdoc.js?v=2"></script><script src="/js/statement.js?v=2"></script>
 <script>
@@ -219,7 +224,8 @@ window.rttClient().then(async c=>{
    const {error}=await c.storage.from('agent-kyc').upload(id+'/'+k+'-'+Date.now()+'.'+ext,x,{contentType:t,upsert:false});if(error)bad.push(DN[k]);else sent.push(k);}return bad;}
  async function render(){
   const {data:{session}}=await c.auth.getSession();U=session&&session.user;
-  if(!U)return show('#ag_out');
+  $('#ag_np').hidden=true;document.querySelector('.ag-pick').hidden=false;if(!U)return show('#ag_out');
+  if((U.app_metadata||{}).must_change){show('#ag_out');document.querySelector('.ag-pick').hidden=true;['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=true);$('#ag_np').hidden=false;$('#ag_np').u.value=LF.code.value;$('#ag_np').p1.focus();return;}
   // "Save my login" was off: a new visit starts logged out
   let one=false;try{one=!!localStorage.getItem('rtt_agent_once')&&!sessionStorage.getItem('rtt_agent_tab')}catch(_){}
   if(one){await c.auth.signOut();U=null;return show('#ag_out');}
@@ -260,25 +266,23 @@ window.rttClient().then(async c=>{
  }
  document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);});
  document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{await c.auth.signOut();LF.password.value='';render();});
- const LF=$('#ag_login'),lv=()=>({code:LF.code.value.trim().toUpperCase(),email:LF.email.value.trim(),pw:LF.password.value});
+ const LF=$('#ag_login'),lv=()=>{let k=LF.code.value.trim().toUpperCase().replace(/\s+/g,'');if(/^[A-Z0-9]{6}$/.test(k))k='TRTT-'+k;return {code:k,email:k.toLowerCase()+'@agents.therealtoursandtravels.com',pw:LF.password.value.trim()};};
  let busy=false;
  // saved login: agent code and email only. The password is kept by the phone's or browser's own password saver.
  const st={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
- try{const v=JSON.parse(st.get('rtt_agent_login')||'null');if(v){if(!LF.code.value)LF.code.value=v.code||'';if(!LF.email.value)LF.email.value=v.email||'';}if(st.get('rtt_agent_once'))LF.keep.checked=false;}catch(_){}
- const keep=v=>{const k=LF.keep.checked;st.set('rtt_agent_login',k?JSON.stringify({code:v.code,email:v.email}):null);st.set('rtt_agent_once',k?null:'1');try{sessionStorage.setItem('rtt_agent_tab','1')}catch(_){}};
+ try{const v=JSON.parse(st.get('rtt_agent_login')||'null');if(v){if(!LF.code.value)LF.code.value=v.code||'';}if(st.get('rtt_agent_once'))LF.keep.checked=false;}catch(_){}
+ const keep=v=>{const k=LF.keep.checked;st.set('rtt_agent_login',k?JSON.stringify({code:v.code}):null);st.set('rtt_agent_once',k?null:'1');try{sessionStorage.setItem('rtt_agent_tab','1')}catch(_){}};
  $('#ag_eye').onclick=()=>{const p=LF.password,on=p.type==='password',b=$('#ag_eye');p.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password');p.focus();};
- LF.addEventListener('submit',async e=>{e.preventDefault();const f=LF,v=lv();if(!v.code)return msg(f,'Please enter your agent code. You get it from us after approval.','err');if(!v.email||!v.pw)return msg(f,'Please enter your email and password.','err');
-  msg(f,'Logging in…');busy=true;const {error}=await c.auth.signInWithPassword({email:v.email,password:v.pw});
-  if(error){busy=false;return msg(f,/confirm/i.test(error.message)?'Please open the link we emailed you first, then log in.':error.status===429?'Too many attempts. Please wait a minute and try again.':'Wrong email or password. First time here? Create your password below.','err');}
-  const {data:ok}=await c.rpc('agent_claim',{p_code:v.code});if(!ok)await c.auth.signOut();busy=false;
-  if(!ok){show('#ag_out');return msg(f,'This agent code does not match this email, or it is not approved yet.','err');}keep(v);if(LF.password.type==='text')$('#ag_eye').click();render();});
- $('#ag_new').onclick=async()=>{const f=LF,v=lv();if(!v.code||!v.email)return msg(f,'Enter your agent code and email above, choose a password, then tap here again.','err');if(v.pw.length<8)return msg(f,'Choose a password of 8 characters or more, then tap here again.','err');
-  msg(f,'Checking…');const {data:ok}=await c.rpc('agent_code_check',{p_email:v.email,p_code:v.code});if(!ok)return msg(f,'This agent code does not match this email, or it is not approved yet.','err');
-  busy=true;const {data,error}=await c.auth.signUp({email:v.email,password:v.pw,options:{emailRedirectTo:location.origin+'/agent/'}});
-  if(error){busy=false;return msg(f,/registered|exists/i.test(error.message)?'This email already has a password. Log in with it, or tap Forgot password.':error.status===429?'Too many attempts. Please wait a few minutes.':'Could not create the password. Please try again.','err');}
-  if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){busy=false;return msg(f,'This email already has a password. Log in with it, or tap Forgot password.','err');}
-  keep(v);if(data.session){await c.rpc('agent_claim',{p_code:v.code});busy=false;return render();}busy=false;msg(f,'We have emailed you a link. Open it, then log in here with your agent code.','ok');};
- $('#ag_forgot').onclick=async()=>{const f=LF,v=lv();if(!v.email)return msg(f,'Enter your email above, then tap Forgot password.','err');const {error}=await c.auth.resetPasswordForEmail(v.email,{redirectTo:location.origin+'/account/'});msg(f,error?'Could not send the link. Please wait a few minutes and try again.':'If this email has a login, we have sent a link to set a new password. Then come back here to log in.',error?'err':'ok');};
+ LF.addEventListener('submit',async e=>{e.preventDefault();const f=LF,v=lv();if(!/^TRTT-[A-Z0-9]{4,12}$/.test(v.code))return msg(f,'Please enter your agent code, for example TRTT-AB12CD.','err');if(!v.pw)return msg(f,'Please enter your password.','err');
+  msg(f,'Logging in…');busy=true;const {error}=await c.auth.signInWithPassword({email:v.email,password:v.pw});busy=false;
+  if(error)return msg(f,error.status===429?'Too many attempts. Please wait a few minutes and try again.':error.status===400?'Wrong agent code or password. Please check both, or WhatsApp +91 98431 21212 for a new password.':'Could not connect. Please check your internet and try again.','err');
+  msg(f,'');keep(v);if(LF.password.type==='text')$('#ag_eye').click();render();});
+ const NP=$('#ag_np');NP.see.onchange=()=>{NP.p1.type=NP.p2.type=NP.see.checked?'text':'password';};
+ NP.addEventListener('submit',async e=>{e.preventDefault();const a=NP.p1.value,b=NP.p2.value,sb=NP.querySelector('[type=submit]');if(a.length<8)return msg(NP,'Please use 8 characters or more.','err');if(a!==b)return msg(NP,'The two passwords are not the same. Please type them again.','err');if(a===LF.password.value.trim())return msg(NP,'Please choose a password different from the one-time password.','err');
+  sb.disabled=true;msg(NP,'Saving…');const {error}=await c.functions.invoke('agent-access',{body:{do:'set_password',password:a}});
+  if(error){let j={};try{j=await error.context.json()}catch(_){}sb.disabled=false;return msg(NP,j.error==='expired'?'This one-time password is over 7 days old. Please WhatsApp +91 98431 21212 for a new one.':j.error==='weak'?'This password is too easy to guess. Please choose another one.':'Could not save. Please try again or WhatsApp +91 98431 21212.','err');}
+  const {data:{user}}=await c.auth.getUser();busy=true;const r=await c.auth.signInWithPassword({email:user?user.email:lv().email,password:a});busy=false;sb.disabled=false;NP.reset();NP.p1.type=NP.p2.type='password';LF.password.value='';msg(NP,'');
+  if(r.error){await c.auth.signOut();render();return msg(LF,'Your new password is saved. Please log in with it.','ok');}render();});
  let APP=null;
  $('#ag_reg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o={};['company','contact_name','phone','email','address','city','gstin','iata'].forEach(k=>o[k]=f[k].value.trim());o.has_gst=f.has_gst.value==='true';o.has_iata=f.has_iata.value==='true';
   const er=check(o)||(o.address.length<5?'Please enter your office address.':'')||docErr(f,o,[]);if(er)return msg(f,er,'err');
