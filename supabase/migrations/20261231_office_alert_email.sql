@@ -1,0 +1,2 @@
+-- Applied as office_alert_email_and_reminder and office_remind_fix (full text in Supabase).
+-- Registrations and wallet top-ups: phone notification + email, reminder after 30 minutes, then every 3 hours from 8 am to 11 pm (pg_cron job office-remind).

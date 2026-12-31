@@ -94,7 +94,7 @@ def agent_page(root, WA, PHONE, cta_band):
 {DOC_FIELDS}
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn gold" type="submit">Send for approval</button><p class="ag-msg" role="status"></p></form>
-<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will send you your agent code and a one-time password as soon as you are approved.</p><p class="meta">You can log in only after you receive them. For anything urgent, call or WhatsApp {PHONE}.</p></div>
+<div id="ag_ty" hidden tabindex="-1"><h2>Thank you for registering with The Real Tours and Travels</h2><p>We will send you your agent code and a one-time password as soon as you are approved.</p><p class="meta">You can log in only after you receive them. For anything urgent, call or WhatsApp {PHONE}.</p><p><b>One last step:</b> send us your registration on WhatsApp so that we can check it faster.</p><a class="btn gold" id="ty_w" target="_blank" rel="noopener">Send on WhatsApp</a></div>
 </div></div>
 
 <div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Your agent account is on hold</h2><p>Please call or WhatsApp {PHONE} for help.</p><button class="btn outline" type="button" data-out>Log out</button></div>
@@ -125,7 +125,7 @@ def agent_page(root, WA, PHONE, cta_band):
 <div class="ag-card ag-pane" data-p="rech" hidden><h3 style="margin-top:0">Add money to your wallet</h3>
 <div class="agp"><div class="agp-q" id="agp_q"><b>1. Pay by UPI</b><img id="agp_qr" alt="UPI QR code for your wallet payment" width="220" height="220"><p class="agp-id"><span id="agp_upi"></span><button type="button" class="btn outline" data-cp="agp_upi">Copy</button></p><small>Scan with any UPI app, or copy the UPI ID.</small></div>
 <div class="agp-b" id="agp_b" hidden><b>Or pay by bank transfer</b><dl id="agp_bk"></dl><small>Use NEFT, RTGS or IMPS.</small></div></div>
-<form class="ag-form" id="ag_rc" novalidate><b>2. Tell us about your payment</b><div class="ag-row"><label>Paid by*<select name="method"><option value="upi">UPI</option><option value="bank">Bank transfer</option></select></label><label>Amount paid (₹)*<input name="amt" type="number" min="1" step="1" inputmode="numeric" required></label></div><label>UTR / UPI reference number*<input name="utr" maxlength="30" autocomplete="off" required placeholder="12 digits, shown in your UPI app"></label><button class="btn gold" type="submit">Send for approval</button><p id="ag_rcm" class="pdmsg" role="status"></p></form>
+<form class="ag-form" id="ag_rc" novalidate><b>2. Tell us about your payment</b><div class="ag-row"><label>Paid by*<select name="method"><option value="upi">UPI</option><option value="bank">Bank transfer</option></select></label><label>Amount paid (₹)*<input name="amt" type="number" min="1" step="1" inputmode="numeric" required></label></div><label>UTR / UPI reference number*<input name="utr" maxlength="30" autocomplete="off" required placeholder="12 digits, shown in your UPI app"></label><button class="btn gold" type="submit">Send for approval</button><p id="ag_rcm" class="pdmsg" role="status"></p><a class="btn gold" id="rc_w" target="_blank" rel="noopener" hidden>Send on WhatsApp</a></form>
 <p class="meta">We check the payment, then add it to your wallet. Use it for bookings with us; it cannot be withdrawn as cash. No cards.</p>
 <div id="agp_h" hidden><h3>Your payments</h3><div style="overflow:auto"><table class="ag-tbl"><tbody id="agp_l"></tbody></table></div></div></div>
 </div>
@@ -146,6 +146,7 @@ const show=id=>{{['#ag_load','#ag_out','#ag_wait','#ag_in'].forEach(x=>$(x).hidd
 try{{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_load');}}catch(_){{}}
 const SV=[['flight','Flights'],['hotel','Hotels'],['holiday','Holiday packages'],['visa','Visa'],['cruise','Cruise'],['transfer','Transfers'],['other','Other']],PF=b=>'<br><small>'+[Number(b.paid_cash)?'Wallet '+inr(b.paid_cash):'',Number(b.paid_commission)?'Commission '+inr(b.paid_commission):''].filter(Boolean).join(' + ')+'</small>',KN={{recharge:'Money added',booking:'Booking',refund:'Refund',adjust:'Adjustment',commission:'Commission',commission_reversal:'Commission taken back'}};
 const msg=(f,t,k)=>{{const m=f.querySelector('.ag-msg');m.textContent=t;m.className='ag-msg'+(k?' '+k:'');}};
+const waTo=t=>'https://wa.me/919843121212?text='+encodeURIComponent(t);
 const mail=(s,t)=>{{try{{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify({{_subject:s,message:t,_template:'table',_captcha:'false',source:location.href}})}}).catch(()=>{{}});}}catch(_){{}}}};
 const DN={{pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',board:'Shop board photo'}};
 const need=a=>['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','board']);
@@ -233,6 +234,7 @@ window.rttClient().then(async c=>{{
   msg(f,'Uploading your documents. Please keep this page open…');const bad=await sendDocs(f,APP);sb.disabled=false;
   if(bad.length)return msg(f,'Could not upload: '+bad.join(', ')+'. Please press Send again.','err');
   mail('New travel agent request – '+o.company,Object.entries(o).map(([k,x])=>k+': '+(x===true?'Yes':x===false?'No':(x||''))).join('\\n')+'\\n\\nCheck the documents and approve in Office Admin → Agents.');
+  $('#ty_w').href=waTo('*🔴 NEW AGENT REGISTRATION*\\n\\nCompany: *'+f.company.value.trim()+'*\\nContact: '+f.contact_name.value.trim()+'\\nMobile: '+f.phone.value.trim()+'\\nCity: '+f.city.value.trim()+'\\n\\nPlease check and approve.');
   APP=null;sent.length=0;f.reset();tog(f);msg(f,'');f.hidden=true;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.remove('on'));const t=$('#ag_ty');t.hidden=false;scrollTo(0,0);t.focus({{preventScroll:true}});}});
  $('#ag_brand').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const o=collect(f);const err=check(o);if(err)return msg(f,err,'err');msg(f,'Saving…');
   try{{const lp=await logo(f);if(lp)o.logo_path=lp;}}catch(x){{return msg(f,x.message,'err');}}
@@ -243,7 +245,8 @@ window.rttClient().then(async c=>{{
  $('#ag_rc').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('#ag_rcm'),say=(t,k)=>{{m.className='pdmsg'+(k?' err':'');m.textContent=t;}},a=Math.round(Number(f.amt.value)||0),u=f.utr.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!(a>=1))return say('Enter the amount you paid.',1);if(f.method.value==='upi'?!/^\\d{{12}}$/.test(u):!/^[A-Z0-9]{{10,30}}$/.test(u))return say(f.method.value==='upi'?'Check the UPI reference number. It has 12 digits.':'Check the UTR number from your bank.',1);
   b.disabled=true;const {{error}}=await c.rpc('agent_topup_request',{{p_amount:a,p_method:f.method.value,p_utr:u}});b.disabled=false;if(error)return say(error.message.charAt(0).toUpperCase()+error.message.slice(1)+'.',1);
   mail('Agent wallet payment to check: '+inr(a)+' – '+A.company,'Agent: '+A.company+' ('+A.agent_code+', '+A.phone+')\\nAmount: '+inr(a)+'\\nPaid by: '+(f.method.value==='upi'?'UPI':'Bank transfer')+'\\nReference: '+u+'\\n\\nCheck the money in the bank account first. Then open Admin > Agents > Wallet payments and approve.');
-  f.reset();say('Received. We will add '+inr(a)+' to your wallet after checking our bank account.');load();}});
+  const w=$('#rc_w');w.href=waTo('*🔴 WALLET TOP-UP TO APPROVE*\\n\\nAgent: *'+A.company+'* ('+A.agent_code+')\\nAmount: *'+inr(a)+'*\\nPaid by: '+(f.method.value==='upi'?'UPI':'Bank transfer')+'\\nReference: *'+u+'*\\n\\nPlease check and add it to my wallet.');w.hidden=false;
+  f.reset();say('Received. Now send it to us on WhatsApp too, so that we add '+inr(a)+' faster.');load();}});
  c.auth.onAuthStateChange(()=>{{if(!busy)setTimeout(render,0);}});render();
 }}).catch(()=>{{show('#ag_load');$('#ag_load').textContent='Could not load. Please refresh the page.';}});
 }})();
@@ -392,7 +395,10 @@ async function alerts(){const box=$('#alBox'),T=$('#alT'),B=$('#alB'),say=(t,b)=
  B.onclick=async()=>{B.disabled=true;try{if(await Notification.requestPermission()!=='granted'){B.disabled=false;return say('Please tap Allow when the phone asks.','Turn on phone alerts');}
   const {data,error}=await c.functions.invoke('office-alert',{body:{do:'key'}});if(error)throw error;const b=data.key.replace(/-/g,'+').replace(/_/g,'/'),k=Uint8Array.from(atob(b+'='.repeat((4-b.length%4)%4)),x=>x.charCodeAt(0));
   await navigator.serviceWorker.ready;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});const r=await save(sub);if(r.error)throw r.error;B.onclick=test;await test();}catch(e){B.disabled=false;say('Could not turn on alerts. Please try again.','Turn on phone alerts');}};}
-const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();alerts().catch(()=>{});setInterval(pend,60000);},800);
+async function mails(){const c=await client(),T=$('#mlT'),F=$('#mlF'),B=$('#mlB');const {data,error}=await c.rpc('admin_mail_key_state');if(error)return;const on=k=>{T.textContent=k?'Email alerts are on.':'Get every agent registration and wallet top-up by email.';F.hidden=k;B.hidden=!k;$('#mlBox').hidden=false;};on(!!data);
+ const test=async()=>{B.disabled=true;const r=await c.functions.invoke('office-alert',{body:{do:'testmail'}});B.disabled=false;T.textContent=!r.error&&r.data&&r.data.sent?'Test email sent to enquiry@therealtoursandtravels.com.':'The test email did not go. Please paste the key again.';if(r.error||!r.data||!r.data.sent)F.hidden=false;};B.onclick=test;
+ F.onsubmit=async e=>{e.preventDefault();const r=await c.rpc('admin_mail_key_set',{p_key:$('#mlK').value});$('#mlK').value='';if(r.error){T.textContent=r.error.message.charAt(0).toUpperCase()+r.error.message.slice(1);return;}on(true);await test();};}
+const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();mails().catch(()=>{});alerts().catch(()=>{});setInterval(pend,60000);},800);
 btn.onclick=()=>{$('#agDrawer').hidden=false;topups();rqs();nts();payd();gfs();$('#agEdit').hidden=true;$('#apEdit').hidden=true;apps();rates();list();};
 $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();

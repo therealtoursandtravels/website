@@ -49,6 +49,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="vApp" hidden>
 <div id="nwBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--red)"></div>
 <div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
+<div id="mlBox" class="card" hidden style="margin-bottom:14px"><b id="mlT"></b><form id="mlF" class="rwf" style="align-items:end" hidden><label>Brevo API key<input id="mlK" type="password" autocomplete="off" placeholder="xkeysib-…"></label><button class="btn s">Turn on email alerts</button></form> <button class="btn o s" id="mlB" hidden>Send test email</button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">

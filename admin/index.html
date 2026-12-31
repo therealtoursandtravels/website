@@ -46,6 +46,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="vApp" hidden>
 <div id="nwBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--red)"></div>
 <div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
+<div id="mlBox" class="card" hidden style="margin-bottom:14px"><b id="mlT"></b><form id="mlF" class="rwf" style="align-items:end" hidden><label>Brevo API key<input id="mlK" type="password" autocomplete="off" placeholder="xkeysib-…"></label><button class="btn s">Turn on email alerts</button></form> <button class="btn o s" id="mlB" hidden>Send test email</button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">
@@ -437,7 +438,10 @@ async function alerts(){const box=$('#alBox'),T=$('#alT'),B=$('#alB'),say=(t,b)=
  B.onclick=async()=>{B.disabled=true;try{if(await Notification.requestPermission()!=='granted'){B.disabled=false;return say('Please tap Allow when the phone asks.','Turn on phone alerts');}
   const {data,error}=await c.functions.invoke('office-alert',{body:{do:'key'}});if(error)throw error;const b=data.key.replace(/-/g,'+').replace(/_/g,'/'),k=Uint8Array.from(atob(b+'='.repeat((4-b.length%4)%4)),x=>x.charCodeAt(0));
   await navigator.serviceWorker.ready;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});const r=await save(sub);if(r.error)throw r.error;B.onclick=test;await test();}catch(e){B.disabled=false;say('Could not turn on alerts. Please try again.','Turn on phone alerts');}};}
-const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();alerts().catch(()=>{});setInterval(pend,60000);},800);
+async function mails(){const c=await client(),T=$('#mlT'),F=$('#mlF'),B=$('#mlB');const {data,error}=await c.rpc('admin_mail_key_state');if(error)return;const on=k=>{T.textContent=k?'Email alerts are on.':'Get every agent registration and wallet top-up by email.';F.hidden=k;B.hidden=!k;$('#mlBox').hidden=false;};on(!!data);
+ const test=async()=>{B.disabled=true;const r=await c.functions.invoke('office-alert',{body:{do:'testmail'}});B.disabled=false;T.textContent=!r.error&&r.data&&r.data.sent?'Test email sent to enquiry@therealtoursandtravels.com.':'The test email did not go. Please paste the key again.';if(r.error||!r.data||!r.data.sent)F.hidden=false;};B.onclick=test;
+ F.onsubmit=async e=>{e.preventDefault();const r=await c.rpc('admin_mail_key_set',{p_key:$('#mlK').value});$('#mlK').value='';if(r.error){T.textContent=r.error.message.charAt(0).toUpperCase()+r.error.message.slice(1);return;}on(true);await test();};}
+const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();mails().catch(()=>{});alerts().catch(()=>{});setInterval(pend,60000);},800);
 btn.onclick=()=>{$('#agDrawer').hidden=false;topups();rqs();nts();payd();gfs();$('#agEdit').hidden=true;$('#apEdit').hidden=true;apps();rates();list();};
 $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();
