@@ -185,7 +185,8 @@ Deno.serve(async (req) => {
     const names = ppl.map((x) => `${x.title} ${x.first_name} ${x.last_name}`).join("\n");
     const title = `${f.airline} ${f.flight}, ${o} to ${d}, ${date}`;
     const info = `${title}\n${f.dep} to ${f.arr}${f.arr_date > f.date ? ` (${f.arr_date})` : ""}\nCheck-in ${f.bag} kg${f.hand ? `, hand bag ${f.hand} kg` : ""}\nNo refund, change or cancellation\n\nPassengers:\n${names}`;
-    const { data: hold, error: he } = await db.rpc("agent_fare_hold", { p_id: p.id, p_agent: user.id, p_total: f.total, p_cost: f.cost, p_details: info, p_date: date, p_pax: A + C + I, p_name: `${ppl[0].first_name} ${ppl[0].last_name}` });
+    const { data: hold, error: he } = await db.rpc("agent_fare_hold", { p_id: p.id, p_agent: user.id, p_total: f.total, p_cost: f.cost, p_details: info, p_date: date, p_pax: A + C + I, p_name: `${ppl[0].first_name} ${ppl[0].last_name}`,
+      p_flight: f.flight, p_route: `${o}-${d}`, p_names: ppl.map((x) => `${x.first_name} ${x.last_name}`), p_again: p.again === true });
     if (he) throw he;
     if (hold.error) return out(hold, 409);
     const close = async (ok: boolean, key: string | null, ref: string | null, pnr: string | null, note: string) => {

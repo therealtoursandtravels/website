@@ -1,3 +1,4 @@
 -- Applied as migrations agent_direct_flight_booking and agent_wallet_any_amount (the full text is kept in Supabase).
 -- agent_fare_hold takes the money, agent-fares books, agent_fare_close confirms or refunds, admin_fare_settle is for the office when no answer came.
 -- agent_fare_settings.auto_book switches direct booking on or off.
+-- agent_no_double_booking: the same flight or the same passenger on the same route and day needs 'Book again'.
