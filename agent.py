@@ -39,6 +39,9 @@ AGENT_CSS = """
 .ag-lnk{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;margin:0}.ag-gate .ag-lnk button{border:0;background:none;padding:8px 0;color:#9b3a3f;font:600 15px 'Jost',sans-serif;cursor:pointer;text-decoration:underline}.ag-gate .hp{position:absolute;left:-9999px}#ag_ty{text-align:center;outline:0}#ag_ty h2{font-size:24px;line-height:1.25}.ag-gate label.ag-gst[hidden],.ag-gate label.ag-iata[hidden]{display:none}
 .ag-get{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.ag-get b{display:block;font-size:18px}
 .ag-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ag-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555}.ag-tabs button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.ag-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.ag-hd>div:first-child{min-width:0}.ag-hd b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}.ag-hd small{display:block;font-size:12px;color:var(--muted);line-height:1.3}.ag-ch{display:flex;gap:6px;flex:none}.ag-ch span{border:1px solid var(--line);border-radius:10px;padding:5px 10px;text-align:center}.ag-ch b{font-size:14px;color:var(--red)}.ag-ch small{font-size:11px}
+.ag-tabs{position:relative}.ag-mn summary{list-style:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 14px 'Jost',sans-serif;cursor:pointer;color:#555;white-space:nowrap}.ag-mn summary::-webkit-details-marker{display:none}.ag-mn.on summary{background:var(--wine);border-color:var(--wine);color:#fff}.ag-mn>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:6px;display:grid;width:min(250px,100%)}.ag-mn>div button,.ag-mn>div a{border:0;border-radius:9px;background:none;text-align:left;padding:11px 14px;font:500 15px 'Jost',sans-serif;color:var(--ink);text-decoration:none}.ag-mn>div button.on{background:#f4f1ee;color:var(--ink)}
+@media(max-width:700px){#ag_in .ag-tabs{flex-wrap:nowrap;gap:6px}#ag_in .ag-tabs>button,#ag_in .ag-mn summary{padding:9px 12px;font-size:13.5px}#ag_book .ag-row,#ag_gf .ag-row{grid-template-columns:1fr 1fr;gap:10px;align-items:end}#ag_gf .ag-row:first-child label:last-child{grid-column:1/-1}#ag_gf .ag-row+.ag-row{grid-template-columns:repeat(3,1fr)}#ag_book.ag-card,#ag_gf.ag-card{padding:14px}#ag_book label,#ag_gf label{min-width:0}#ag_book select,#ag_gf select,#ag_book input{min-width:0;width:100%}}
 """
 
 
@@ -62,7 +65,7 @@ DOC_FIELDS = """<fieldset class="ag-docs"><legend>Documents</legend><p class="me
 
 
 def agent_page(root, WA, PHONE, cta_band):
-    return f"""<style>#jpop,#goaPop{{display:none!important}}</style><section class="ag-top"><div class="wrap" style="max-width:1000px" id="ag">
+    return f"""<style>#jpop,#goaPop,#fxStrip,footer,nav.main,header.site .acct-link,header.site .hact,.float-wa,.appbar,.app-install,.ios-tip,.ios-arrow,.cashmo,.cashbox,.vx-back,.vx-pan,.vx-tip,.vx-fab,.back-top{{display:none!important}}header.site .brand img{{width:44px!important;height:44px!important}}header.site .hrow{{padding-top:8px;padding-bottom:8px}}body{{padding-bottom:0!important}}.ag-top{{padding:16px 0 40px!important}}</style><section class="ag-top"><div class="wrap" style="max-width:1000px" id="ag">
 <div id="ag_load" class="meta" hidden>Loading…</div>
 
 <div id="ag_out"><div class="ag-gate"><h1>Travel agents</h1>
@@ -97,24 +100,17 @@ def agent_page(root, WA, PHONE, cta_band):
 <div id="ag_wait" class="ag-card" hidden><h2 style="margin-top:0" id="ag_wt">Your agent account is on hold</h2><p>Please call or WhatsApp {PHONE} for help.</p><button class="btn outline" type="button" data-out>Log out</button></div>
 
 <div id="ag_in" hidden>
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><div><h2 style="margin:0" id="ag_co">Agent dashboard</h2><p class="meta" style="margin:2px 0 0" id="ag_em"></p></div><button class="btn outline" type="button" data-out>Log out</button></div>
-<div class="ag-grid" style="margin-bottom:18px">
-<div class="ag-card ag-stat"><b id="w_cash">–</b><span>Agent wallet balance</span></div>
-<div class="ag-card ag-stat"><b id="w_com">–</b><span>Commission balance<span id="w_fy"></span></span></div></div>
+<div class="ag-hd"><div><b id="ag_co">Agent</b><small id="ag_em"></small></div><div class="ag-ch"><span><small>Wallet</small><b id="w_cash">–</b></span><span id="w_fy"><small>Commission</small><b id="w_com">–</b></span></div></div>
 <p class="at-low" id="at_low" hidden><span></span> <button type="button">Add money</button></p><p class="pdmsg err" id="at_err" hidden>Your saved prices and settings could not load. Please refresh the page before changing them.</p><div class="at-not" id="at_not" hidden></div>
-<p class="meta" id="w_rates" style="margin:-6px 0 16px"></p>
-<div class="ag-tabs"><button type="button" class="on" data-t="book">New booking</button><button type="button" data-t="gf" id="ag_gft" hidden>Group fares</button><button type="button" data-t="hist">My bookings</button><button type="button" data-t="req">Requests</button><button type="button" data-t="cal">Travel calendar</button><button type="button" data-t="rep">Sales report</button><button type="button" data-t="cli">My clients</button><button type="button" data-t="txn">Wallet transactions</button><button type="button" data-t="rech">Add money</button><button type="button" data-t="set">Settings</button><button type="button" data-t="brand">My branding</button></div>
-<form id="ag_book" class="ag-card ag-form ag-pane" data-p="book" novalidate><h3 style="margin:0">Request a booking at agent net rates</h3>
+<div class="ag-tabs"><button type="button" data-t="gf" id="ag_gft" hidden>Flights</button><button type="button" class="on" data-t="book">Request</button><button type="button" data-t="hist">Bookings</button><details class="ag-mn"><summary>☰ More</summary><div><button type="button" data-t="rech">Add money</button><button type="button" data-t="txn">Wallet transactions</button><button type="button" data-t="req">My requests</button><button type="button" data-t="cal">Travel calendar</button><button type="button" data-t="rep">Sales report</button><button type="button" data-t="cli">My clients</button><button type="button" data-t="set">Settings</button><button type="button" data-t="brand">My branding</button><a href="https://wa.me/919843121212">WhatsApp us</a><a href="/terms/">Terms</a><a href="/">Main website</a><button type="button" data-out>Log out</button></div></details></div>
+<form id="ag_book" class="ag-card ag-form ag-pane" data-p="book" novalidate><h3 style="margin:0">Booking request</h3>
 <div class="ag-row"><label>Service*<select name="service"><option value="flight">Flight</option><option value="hotel">Hotel</option><option value="holiday">Holiday package</option><option value="visa">Visa</option><option value="cruise">Cruise</option><option value="transfer">Transfer / car</option><option value="other">Other</option></select></label>
 <label>Travel date<input name="travel_date" type="date"></label></div>
-<div class="ag-row"><label>Number of travellers<input name="pax" type="number" min="1" max="500" value="2"></label><label>Client / lead passenger name<input name="client_name" maxlength="120" list="at_names"><datalist id="at_names"></datalist></label></div>
-<label>Details*<textarea name="details" rows="4" maxlength="2000" required placeholder="Route & dates, flight / hotel preference, package name, room type, special requests…"></textarea></label>
-<fieldset class="ag-pay"><legend>Pay from</legend>
-<label><input type="radio" name="pay_with" value="both" checked><span><b>Wallet + commission together</b><small>Commission is used first, the rest from your wallet</small></span><em id="pw_both"></em></label>
-<label><input type="radio" name="pay_with" value="cash"><span><b>Agent wallet only</b><small>Your commission stays for later</small></span><em id="pw_cash"></em></label>
-<label><input type="radio" name="pay_with" value="commission"><span><b>Commission only</b><small>Your wallet money stays for later</small></span><em id="pw_com"></em></label></fieldset>
+<div class="ag-row"><label>Travellers<input name="pax" type="number" min="1" max="500" value="2"></label><label>Client name<input name="client_name" maxlength="120" list="at_names"><datalist id="at_names"></datalist></label></div>
+<label>Details*<textarea name="details" rows="2" maxlength="2000" required placeholder="Route, flight or hotel name, special requests"></textarea></label>
+<label>Pay from<select name="pay_with"><option value="both" id="pw_both">Wallet + commission</option><option value="cash" id="pw_cash">Wallet only</option><option value="commission" id="pw_com">Commission only</option></select></label>
 <button class="btn gold" type="submit">Send booking request</button><p class="ag-msg"></p>
-<p class="meta" style="margin:0">We reply with the net rate. Once you approve, we confirm the booking and take the amount the way you choose above.</p></form>
+<p class="meta" style="margin:0">We reply with the net rate. Nothing is taken until you approve it.</p></form>
 <div class="ag-card ag-pane" data-p="gf" id="ag_gf" hidden></div>
 <div class="ag-card ag-pane" data-p="hist" hidden>
 <label class="at-q">Search<input type="search" id="bh_q" placeholder="Client name, PNR, booking number, city"></label>
@@ -142,9 +138,9 @@ def agent_page(root, WA, PHONE, cta_band):
 <div id="agp_h" hidden><h3>Your payments</h3><div style="overflow:auto"><table class="ag-tbl"><tbody id="agp_l"></tbody></table></div></div></div>
 </div>
 </div></section>
-<section class="alt" id="ag_more"><div class="wrap" style="max-width:1000px"><h2>What you get as a partner agent</h2>
+<section id="ag_more"><div class="wrap" style="max-width:1000px"><details><summary style="cursor:pointer;font-weight:600;padding:10px 0">What you get as a partner agent</summary>
 <ul class="ag-get"><li><b>Agent net rates</b>Holidays, Jain yatras, group tours, flights, hotels, visas and cruises.</li><li><b>Your own dashboard</b>Bookings, wallet and commission in one place.</li><li><b>Your name on documents</b>Tickets and vouchers carry your logo and details.</li></ul>
-<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code and a one-time password. You choose your own password at the first login. Need help? Call or WhatsApp {PHONE}.</p></div></section>
+<p class="meta"><b>How it works:</b> send the form with your documents, our team checks them, and we send you an agent code and a one-time password. You choose your own password at the first login. Need help? Call or WhatsApp {PHONE}.</p></details></div></section>
 {groupfare.popup(root)}<script src="/js/agentdoc.js?v=2"></script><script src="/js/statement.js?v=2"></script>
 <script>
 (function(){{
@@ -180,7 +176,7 @@ window.rttClient().then(async c=>{{
    const {{error}}=await c.storage.from('agent-kyc').upload(id+'/'+k+'-'+Date.now()+'.'+ext,x,{{contentType:t,upsert:false}});if(error)bad.push(DN[k]);else sent.push(k);}}return bad;}}
  async function render(){{
   const {{data:{{session}}}}=await c.auth.getSession();U=session&&session.user;
-  $('#ag_np').hidden=true;document.querySelector('.ag-pick').hidden=false;if(!U)return show('#ag_out');
+  $('#ag_np').hidden=true;document.querySelector('.ag-pick').hidden=false;if(!U){{if(['login','reg','ty'].every(x=>document.getElementById('ag_'+x).hidden))pick('login');return show('#ag_out');}}
   if((U.app_metadata||{{}}).must_change){{show('#ag_out');document.querySelector('.ag-pick').hidden=true;['login','reg'].forEach(x=>document.getElementById('ag_'+x).hidden=true);$('#ag_np').hidden=false;$('#ag_np').u.value=LF.code.value;$('#ag_np').p1.focus();return;}}
   // "Save my login" was off: a new visit starts logged out
   let one=false;try{{one=!!localStorage.getItem('rtt_agent_once')&&!sessionStorage.getItem('rtt_agent_tab')}}catch(_){{}}
@@ -188,7 +184,7 @@ window.rttClient().then(async c=>{{
   const {{data}}=await c.from('agents').select('*').eq('user_id',U.id).maybeSingle();A=data;
   if(!A)return show('#ag_out');
   if(A.status!=='approved')return show('#ag_wait');
-  $('#ag_co').textContent=A.company;$('#ag_em').textContent='Agent code '+A.agent_code+' · '+A.contact_name+' · '+A.email;show('#ag_in');load();
+  $('#ag_co').textContent=A.company;$('#ag_em').textContent=A.agent_code;show('#ag_in');load();
  }}
  let BK=[],DB_={{}},TX=[];
  const pr=k=>[$('#'+k+'_f').value,$('#'+k+'_t').value],bIn=()=>T?T.list():BK,SN={{new:'Received'}},pm=(k,t,e)=>{{const m=$('#'+k+'_m');m.className='pdmsg'+(e?' err':'');m.textContent=t;}},POP='Please allow pop-ups for this website, then try again.',cap=x=>{{x=String(x||'');return x.charAt(0).toUpperCase()+x.slice(1);}},bst=b=>T?T.stage(b):SN[b.status]||cap(b.status);let T=null,WL=null;const tools=()=>T?Promise.resolve(T):new Promise((ok,no)=>{{const s=document.createElement('script');s.src='/js/agenttools.js?v=1';s.onload=ok;s.onerror=()=>{{s.remove();no();}};document.head.appendChild(s);}}).then(()=>T=rttAgentTools({{c,E,inr,mail,A:()=>A,BK:()=>BK,D:()=>DB_,W:()=>WL}}));
@@ -204,13 +200,10 @@ window.rttClient().then(async c=>{{
  $('#wt_p').onclick=()=>{{const w=rttDoc.open();if(!w)return pm('wt',POP,1);w.fill({{title:'Agent wallet statement',lines:[...aL(),rttDoc.period(...pr('wt'))],sections:[wS('Wallet money','cash'),wS('Commission balance','commission')],note:'Payments still being checked are not included.'}});}};
  $('#wt_x').onclick=()=>{{const a=led('cash').rows.map(r=>['Wallet money',...r]),b=led('commission').rows.map(r=>['Commission',...r]);if(!a.length&&!b.length)return pm('wt','Nothing in these dates to download.',1);rttDoc.csv('My agent wallet.csv',[['Balance type','Date','Details','Reference','Amount','Balance after'],...a,...b]);pm('wt','Downloaded.');}};
  // group fares: only for approved agents after login (supplier agreement: never on customer pages)
- let gfOn=0;const gf=()=>c.functions.invoke('agent-fares',{{body:{{do:'status'}}}}).then(({{data}})=>{{$('#ag_gft').hidden=!(data&&data.live);}}).catch(()=>{{}});
- $('#ag_gft').addEventListener('click',()=>{{if(gfOn)return;gfOn=1;const s=document.createElement('script');s.src='/js/agentfares.js?v=4';s.onload=()=>rttAgentFares({{c,E,inr,box:$('#ag_gf'),book:v=>{{const f=$('#ag_book');f.service.value='flight';f.travel_date.value=v.travel_date;f.pax.value=v.pax;f.details.value=v.details;$('.ag-tabs [data-t=book]').click();f.details.focus();msg(f,'Add the passenger names, then send the request. We check the seats and book after your wallet payment.','ok');}}}});s.onerror=()=>{{gfOn=0;s.remove();$('#ag_gf').textContent='Could not load. Please check your internet and tap Group fares again.';}};document.head.appendChild(s);}});
+ let gfOn=0;const gf=()=>c.functions.invoke('agent-fares',{{body:{{do:'status'}}}}).then(({{data}})=>{{const on=!!(data&&data.live),h=$('#ag_gft').hidden;$('#ag_gft').hidden=!on;if(on&&h&&$('.ag-tabs [data-t=book]').classList.contains('on')&&!$('#ag_book').details.value)$('#ag_gft').click();}}).catch(()=>{{}});
+ $('#ag_gft').addEventListener('click',()=>{{if(gfOn)return;gfOn=1;const s=document.createElement('script');s.src='/js/agentfares.js?v=5';s.onload=()=>rttAgentFares({{c,E,inr,box:$('#ag_gf'),book:v=>{{const f=$('#ag_book');f.service.value='flight';f.travel_date.value=v.travel_date;f.pax.value=v.pax;f.details.value=v.details;$('.ag-tabs [data-t=book]').click();f.details.focus();msg(f,'Add the passenger names, then send the request. We check the seats and book after your wallet payment.','ok');}}}});s.onerror=()=>{{gfOn=0;s.remove();$('#ag_gf').textContent='Could not load. Please check your internet and tap Group fares again.';}};document.head.appendChild(s);}});
  async function load(){{gf();
-  const {{data:w}}=await c.rpc('agent_wallets');if(w){{WL=w;$('#w_cash').textContent=inr(w.cash);$('#w_com').textContent=inr(w.commission);$('#w_fy').textContent=' · earned this financial year '+inr(w.commission_fy);$('#pw_both').textContent=inr(Number(w.cash)+Number(w.commission));$('#pw_cash').textContent=inr(w.cash);$('#pw_com').textContent=inr(w.commission);}}
-  // agents cannot read the rates for now (database rule), so no percentage is shown
-  const {{data:rt}}=await c.from('agent_commission_rates').select('*');const rl=!(rt||[]).length?[]:Number(A.commission_pct)?[Number(A.commission_pct)+'% on every service']:SV.map(([k,n])=>{{const x=(rt||[]).find(y=>y.service===k);return x&&Number(x.value)?n+' '+(x.kind==='pct'?Number(x.value)+'%':inr(x.value)):''}}).filter(Boolean);
-  $('#w_rates').textContent=rl.length?'Your commission: '+rl.join(' · ')+'. It is added to your commission balance as soon as the booking is confirmed, and you can use it for any booking with us.':'';
+  const {{data:w}}=await c.rpc('agent_wallets');if(w){{WL=w;$('#w_cash').textContent=inr(w.cash);$('#w_com').textContent=inr(w.commission);$('#w_fy').title='Earned this financial year '+inr(w.commission_fy);$('#pw_both').textContent='Wallet + commission · '+inr(Number(w.cash)+Number(w.commission));$('#pw_cash').textContent='Wallet only · '+inr(w.cash);$('#pw_com').textContent='Commission only · '+inr(w.commission);}}
   fill($('#ag_brand'),A);$('#ag_prev').innerHTML=rttAgentHeader(A);
   const {{data:docs}}=await c.from('agent_documents').select('*').order('created_at');const D={{}};(docs||[]).forEach(d=>(D[d.booking_id]=D[d.booking_id]||[]).push(d));window.__agD=docs||[];
   const {{data:bk}}=await c.from('agent_bookings').select('*').order('created_at',{{ascending:false}}).limit(1000);
@@ -220,7 +213,8 @@ window.rttClient().then(async c=>{{
   const {{data:tp}}=await c.from('agent_topup_requests').select('*').order('created_at',{{ascending:false}}).limit(20);$('#agp_h').hidden=!(tp||[]).length;$('#agp_l').innerHTML=(tp||[]).map(t=>'<tr><td>'+new Date(t.created_at).toLocaleDateString('en-IN',{{dateStyle:'medium'}})+'<br><small>'+E(t.utr)+'</small></td><td><b>'+inr(t.credited||t.amount)+'</b></td><td>'+({{pending:'Being checked',approved:'Added to wallet',rejected:'Not accepted'}})[t.status]+(t.note?'<br><small>'+E(t.note)+'</small>':'')+'</td></tr>').join('');
   TX=tx;drawTx();
  }}
- document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);}});
+ document.querySelectorAll('.ag-tabs button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.ag-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ag-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);const m=$('.ag-mn');m.open=false;m.classList.toggle('on',m.contains(b));}});
+ document.addEventListener('click',e=>{{const m=$('.ag-mn');if(m.open&&!m.contains(e.target))m.open=false;}});
  document.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{{await c.auth.signOut();LF.password.value='';render();}});
  const LF=$('#ag_login'),lv=()=>{{let k=LF.code.value.trim().toUpperCase().replace(/\\s+/g,'');if(/^[A-Z0-9]{{6}}$/.test(k))k='TRTT-'+k;return {{code:k,email:k.toLowerCase()+'@agents.therealtoursandtravels.com',pw:LF.password.value.trim()}};}};
  let busy=false;
@@ -340,7 +334,7 @@ $('#cmS').onclick=async()=>{const c=await client(),m=$('#cmM');let bad='';for(co
   const {error}=await c.from('agent_commission_rates').update({kind:t,value:v,updated_at:new Date().toISOString()}).eq('service',k);if(error){bad=error.message;break;}}
  m.className='msg'+(bad?' err':'');m.textContent=bad||'Saved. New bookings will use these rates.';if(!bad)rates();};
 const gfSay=(t,e)=>{$('#gfM').className='msg'+(e?' err':'');$('#gfM').textContent=t;};
-$('#gfT').onclick=async()=>{const c=await client(),go=()=>rttAgentFares({c,E,inr,box:$('#gfX'),office:1});if(window.rttAgentFares)return go();const s=document.createElement('script');s.src='/js/agentfares.js?v=4';s.onload=go;s.onerror=()=>{s.remove();gfSay('Could not load. Please try again.',1);};document.head.appendChild(s);};
+$('#gfT').onclick=async()=>{const c=await client(),go=()=>rttAgentFares({c,E,inr,box:$('#gfX'),office:1});if(window.rttAgentFares)return go();const s=document.createElement('script');s.src='/js/agentfares.js?v=5';s.onload=go;s.onerror=()=>{s.remove();gfSay('Could not load. Please try again.',1);};document.head.appendChild(s);};
 async function gfs(){const c=await client(),{data}=await c.from('agent_fare_settings').select('*').maybeSingle();if(data){$('#gfP').value=Number(data.markup_pct);$('#gfF').value=Number(data.markup_flat);$('#gfL').value=data.daily_limit;$('#gfO').value=data.live?'1':'0';}const {data:k}=await c.rpc('admin_fare_login_state');gfK(k||{});}
 $('#gfS').onclick=async()=>{const c=await client(),n=k=>parseFloat($(k).value)||0,v={markup_pct:n('#gfP'),markup_flat:n('#gfF'),daily_limit:Math.round(n('#gfL'))||40,live:$('#gfO').value==='1',updated_at:new Date().toISOString()};if(v.markup_pct<0||v.markup_pct>25||v.markup_flat<0||v.markup_flat>5000)return gfSay('Margin: 0 to 25% and ₹0 to ₹5,000.',1);const {data,error}=await c.from('agent_fare_settings').update(v).eq('id',1).select('id');gfSay(error||!(data||[]).length?'Could not save. Please log in again.':'Saved.'+(v.live?' Approved agents can see group fares.':' Agents cannot see group fares.'),error||!(data||[]).length);};
 const gfK=j=>{const m=j&&[!j.key&&'API key',!j.user&&'login ID',!j.pass&&'password'].filter(Boolean);$('#gfK').textContent=!m?'':m.length?'Still needed: '+m.join(', ')+'.':'All three are saved. Fill a box only to replace it.';};
