@@ -1,0 +1,28 @@
+// Group fares inside the agent portal. Loaded only after an approved agent has logged in. Never load this on a customer page.
+window.rttAgentFares=function(o){
+const {c,E,inr,box,book}=o,$=s=>box.querySelector(s);
+const ask=async b=>{const {data,error}=await c.functions.invoke('agent-fares',{body:b});if(!error)return data;let j={};try{j=await error.context.json()}catch(_){}throw new Error(j.error||'net')};
+const WHY={limit:'You have reached today\'s search limit. Please call or WhatsApp us and we will check the fare for you.',off:'Group fares are not open right now. Please send us a group fare request.',not_configured:'Group fares are not open right now. Please send us a group fare request.',login:'Please log in again.',agents_only:'Group fares are only for approved agents.',invalid_input:'Please check the route, date and travellers.'};
+const day=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+let S=[],last=null;
+box.innerHTML='<h3 style="margin-top:0">Group fare seats</h3><p class="meta">Fixed-date seats at agent rates. Tickets cannot be refunded, changed or cancelled.</p>'+
+'<form class="ag-form" novalidate><div class="ag-row"><label>Route*<select name="r" disabled><option value="">Loading…</option></select></label><label>Travel date*<select name="d" disabled><option value="">Choose the route first</option></select></label></div>'+
+'<div class="ag-row"><label>Adults<select name="a">'+[1,2,3,4,5,6,7,8,9].map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Children (2 to 11 years)<select name="ch">'+[0,1,2,3,4,5,6,7,8].map(n=>'<option>'+n+'</option>').join('')+'</select></label><label>Infants (under 2)<select name="i">'+[0,1,2,3,4].map(n=>'<option>'+n+'</option>').join('')+'</select></label></div>'+
+'<button class="btn gold">Search seats</button><p class="pdmsg" role="status"></p></form><div class="at-l" style="margin-top:14px"></div>';
+const f=$('form'),L=$('.at-l'),say=(t,k)=>{const m=$('.pdmsg');m.className='pdmsg'+(k?' '+k:'');m.textContent=t;},bad=e=>say(WHY[e.message]||'Could not load. Please try again in a minute.','err');
+const clear=()=>{L.innerHTML='';last=null;say('');};
+ask({do:'sectors'}).then(j=>{S=j.sectors.sort((a,b)=>a.name.localeCompare(b.name));const m=S.filter(x=>x.o==='BOM'||x.o==='NMI'),g=(t,A)=>A.length?'<optgroup label="'+t+'">'+A.map(x=>'<option value="'+S.indexOf(x)+'">'+E(x.name)+' ('+x.o+'–'+x.d+')</option>').join('')+'</optgroup>':'';
+ f.r.innerHTML='<option value="">Choose a route</option>'+g('From Mumbai',m)+g('Other cities',S.filter(x=>!m.includes(x)));f.r.disabled=false;}).catch(e=>{f.r.innerHTML='<option value="">Not available</option>';bad(e);});
+f.r.onchange=async()=>{clear();const x=S[f.r.value];f.d.disabled=true;if(!x){f.d.innerHTML='<option value="">Choose the route first</option>';return;}f.d.innerHTML='<option value="">Loading dates…</option>';
+ try{const j=await ask({do:'dates',from:x.o,to:x.d});if(S[f.r.value]!==x)return;f.d.innerHTML=j.dates.length?'<option value="">Choose a date</option>'+j.dates.map(d=>'<option value="'+d+'">'+day(d)+'</option>').join(''):'<option value="">No seats on this route now</option>';f.d.disabled=!j.dates.length;}catch(e){if(S[f.r.value]!==x)return;f.d.innerHTML='<option value="">Not available</option>';bad(e);}};
+['d','a','ch','i'].forEach(k=>f[k].addEventListener('change',clear));
+f.onsubmit=async e=>{e.preventDefault();const x=S[f.r.value],a=+f.a.value,ch=+f.ch.value,i=+f.i.value;if(!x||!f.d.value)return say('Please choose the route and date.','err');if(a+ch>9)return say('Up to 9 seats in one search. For 10 or more, send us a group fare request.','err');if(i>a)return say('Each infant needs one adult.','err');
+ const b=f.querySelector('.btn');b.disabled=true;clear();say('Searching…');const q={x,d:f.d.value,a,ch,i};
+ try{const j=await ask({do:'search',from:x.o,to:x.d,date:q.d,adults:a,children:ch,infants:i});if(S[f.r.value]!==x||f.d.value!==q.d||+f.a.value!==a||+f.ch.value!==ch||+f.i.value!==i)return say('');last={q,at:Date.now(),fares:j.fares};
+  say(j.fares.length?'':'No seats for this date and number of travellers. Please try another date.');
+  L.innerHTML=j.fares.map((t,n)=>'<article class="at-c"><header><div><b>'+E(t.airline)+' '+E(t.flight)+'</b><small>'+day(t.date)+' · '+E(t.route)+'</small></div><div class="at-r"><b>'+inr(t.total)+'</b><small>'+inr(t.seat)+' per seat'+(i?' + '+inr(t.infant)+' per infant':'')+'</small></div></header>'+
+  '<p class="at-d"><b>'+E(t.dep)+'</b> '+t.from+' → <b>'+E(t.arr)+'</b> '+t.to+(t.arr_date>t.date?' ('+day(t.arr_date)+')':'')+'\nCheck-in '+t.bag+' kg'+(t.hand?' · Hand bag '+t.hand+' kg':'')+' · '+(t.seats>=9?'9 or more seats':t.seats+(t.seats===1?' seat':' seats'))+' left</p><div class="at-b"><button type="button" class="btn gold" data-n="'+n+'">Request these seats</button></div></article>').join('');
+ }catch(e){bad(e);}finally{b.disabled=false;}};
+L.onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!last)return;if(Date.now()-last.at>6e5){clear();return say('These fares are over 10 minutes old. Please search again.','err');}
+ const t=last.fares[b.dataset.n],q=last.q;window.rttGroupFare(()=>book({travel_date:t.date,pax:q.a+q.ch+q.i,details:'GROUP FARE (no refund, change or cancellation)\n'+t.airline+' '+t.flight+', '+q.x.name+' ('+t.from+'–'+t.to+')\n'+day(t.date)+', '+t.dep+' to '+t.arr+(t.arr_date>t.date?' ('+day(t.arr_date)+')':'')+'\nCheck-in '+t.bag+' kg'+(t.hand?', hand bag '+t.hand+' kg':'')+'\nTravellers: '+q.a+' adult(s), '+q.ch+' child(ren), '+q.i+' infant(s)\nFare seen: '+inr(t.total)+' for all\n\nNames exactly as on '+(t.international?'the passport (we will ask you for the passport details)':'the ID')+':\n1. '}),true);};
+};
