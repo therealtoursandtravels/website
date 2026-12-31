@@ -46,14 +46,14 @@
     function list() { return BK().filter(function (b) { return inDates(b) && match(b) && TAB[tab](b); }); }
     function steps(b) {
       var s = stage(b); if (s < 0) return '<p class="at-x">Cancelled' + (b.refund_amount != null ? ' · refund ' + inr(b.refund_amount) : '') + '</p>';
-      return '<ol class="at-st">' + ['Request received', 'Confirmed', 'Ticket ready', 'Travelled'].map(function (n, i) { return '<li class="' + (i < s ? 'on' : '') + '">' + n + '</li>'; }).join('') + '</ol>';
+      return '<ol class="at-st">' + ['In process', 'Confirmed', 'Ticket ready', 'Travelled'].map(function (n, i) { return '<li class="' + (i < s ? 'on' : '') + '">' + n + '</li>'; }).join('') + '</ol>';
     }
     function draw() {
       var all = BK().filter(function (b) { return inDates(b) && match(b); });
       $$('#bh_s button').forEach(function (b) { var n = all.filter(TAB[b.dataset.k]).length; b.classList.toggle('on', b.dataset.k === tab); b.querySelector('i').textContent = n; });
       var L = list();
       if (tab === 'upcoming') L.sort(function (a, b) { return String(a.travel_date || '9').localeCompare(String(b.travel_date || '9')); });
-      $('#ag_bk').innerHTML = L.length ? L.slice(0, 200).map(card).join('') : '<p class="meta">' + (BK().length ? 'No booking matches. Clear the search or dates to see all.' : 'No bookings yet. Send your first request from New booking.') + '</p>';
+      $('#ag_bk').innerHTML = L.length ? L.slice(0, 200).map(card).join('') : '<p class="meta">' + (BK().length ? 'No booking matches. Clear the search or dates to see all.' : 'No bookings yet.') + '</p>';
     }
     function card(b) {
       var net = num(b.net_amount), s = sell(b), dd = docs(b), live = b.status !== 'cancelled', open = RQ.filter(function (r) { return r.booking_id === b.id && (r.status === 'new' || r.status === 'working'); });
@@ -121,7 +121,7 @@
     async function reqs() {
       var r = await c.from('agent_requests').select('*').order('created_at', { ascending: false }).limit(200); RQ = r.data || [];
       $('#rq_l').innerHTML = RQ.length ? RQ.map(function (q) { return '<article class="at-c"><header><div><b>' + KIND[q.kind] + '</b><small>' + (q.booking_ref ? E(q.booking_ref) + ' · ' : '') + day(q.created_at) + '</small></div><span class="at-s ' + q.status + '">' + ST[q.status] + '</span></header><p class="at-d">' + E(q.details) + '</p>' + (q.reply ? '<p class="at-o"><b>Our reply:</b> ' + E(q.reply) + '</p>' : '') + '</article>'; }).join('') : '<p class="meta">No requests yet.</p>';
-      var n = RQ.filter(function (q) { return q.status === 'quoted'; }).length; $('.ag-tabs [data-t=req]').innerHTML = 'Group fare (10 or more)' + (n ? ' <i class="at-n">' + n + '</i>' : '');
+      var n = RQ.filter(function (q) { return q.status === 'quoted'; }).length; $('.ag-tabs [data-t=req]').innerHTML = 'Group booking (10 or more)' + (n ? ' <i class="at-n">' + n + '</i>' : '');
     }
     $('#rq_f').onsubmit = async function (e) {
       e.preventDefault(); var f = this, m = f.querySelector('.pdmsg'), g = f.kind.value === 'group', v = function (k) { return f[k].value.trim(); };
@@ -168,11 +168,10 @@
     function ppl() {
       $('#pp_l').innerHTML = P.people.length ? P.people.map(function (q) { return '<li><span><b>' + E(q.name) + '</b><small>' + [q.dob ? 'Born ' + day(q.dob) : '', q.phone, q.note].filter(Boolean).map(E).join(' · ') + '</small></span><button type="button" data-u="' + q.id + '">Book</button><button type="button" data-r="people:' + q.id + '" aria-label="Remove ' + E(q.name) + '">Remove</button></li>'; }).join('') : '<li class="meta">No saved travellers yet.</li>';
       $('#gs_l').innerHTML = P.gst.length ? P.gst.map(function (q) { return '<li><span><b>' + E(q.name) + '</b><small>' + E(q.no) + '</small></span><button type="button" data-r="gst:' + q.id + '" aria-label="Remove ' + E(q.name) + '">Remove</button></li>'; }).join('') : '<li class="meta">No saved GST numbers yet.</li>';
-      $('#at_names').innerHTML = P.people.map(function (q) { return '<option value="' + E(q.name) + '">'; }).join('');
     }
     $('.ag-pane[data-p=cli]').addEventListener('click', async function (e) {
       var r = e.target.closest('[data-r]'), u = e.target.closest('[data-u]');
-      if (u) { var q = P.people.find(function (y) { return y.id === u.dataset.u; }); $('#ag_book').client_name.value = q.name; $('.ag-tabs [data-t=book]').click(); return; }
+      if (u) { var q = P.people.find(function (y) { return y.id === u.dataset.u; }); window.rttClientName = q.name; $('.ag-tabs [data-t=gf]').click(); return; }
       if (!r) return; if (!r.dataset.ok) { r.dataset.ok = 1; r.textContent = 'Press again'; return; }
       var k = r.dataset.r.split(':'), old = P[k[0]]; P[k[0]] = old.filter(function (y) { return y.id !== k[1]; }); if (!await save('#pp_m', 'Removed.')) P[k[0]] = old; ppl();
     });
@@ -196,7 +195,7 @@
     var t0; $('#bh_q').oninput = function () { clearTimeout(t0); t0 = setTimeout(draw, 150); }; ['#bh_f', '#bh_t', '#bh_d'].forEach(function (s) { $(s).onchange = draw; });
     $$('#bh_s button').forEach(function (b) { b.onclick = function () { tab = b.dataset.k; draw(); }; });
 
-    return { list: list, sell: sell, stage: function (b) { return ['Cancelled', 'Request received', 'Confirmed', 'Ticket ready', 'Travelled'][stage(b) < 0 ? 0 : stage(b)]; },
+    return { list: list, sell: sell, stage: function (b) { return ['Cancelled', 'In process', 'Confirmed', 'Ticket ready', 'Travelled'][stage(b) < 0 ? 0 : stage(b)]; },
       refresh: async function () {
         if (!ready) { var r = await c.from('agent_prefs').select('data').eq('agent_id', A().user_id).maybeSingle(); if (r.error) { $('#at_err').hidden = false; } else if (r.data && r.data.data) for (var k in P) if (r.data.data[k] != null) P[k] = r.data.data[k]; ready = !r.error; }
         draw(); cal(); rep(); ppl(); sets(); low(); await Promise.all([reqs(), notices()]); draw();
