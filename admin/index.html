@@ -44,6 +44,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="vDenied" class="card login" hidden><h2 style="margin-top:0">No admin access</h2><p>You are logged in as <b id="dEmail"></b>, but this account is not an office admin. Ask an existing admin to add you.</p><button class="btn o" id="btnOut2">Log out</button></div>
 
 <div id="vApp" hidden>
+<div id="nwBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--red)"></div>
 <div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
@@ -414,7 +415,10 @@ $('#pdS').onclick=async()=>{const c=await client(),m=$('#pdM'),r={updated_at:new
  const {data:old}=await c.from('agent_pay_details').select('upi_id').maybeSingle();if(old&&old.upi_id!==r.upi_id)r.qr=null;const {error}=await c.from('agent_pay_details').update(r).eq('id',1);say(error?error.message:'Saved. Agents see these details now.'+(r.qr===null?' The QR code is hidden because the UPI ID changed.':''),error);};
 if(location.hash==='#group-fares'){const w=setInterval(()=>{if(btn.hidden)return;clearInterval(w);btn.onclick();$('#gfBox').open=true;setTimeout(()=>$('#gfBox').scrollIntoView(),1200);},500);}
 if(location.hash==='#agents'){const w=setInterval(()=>{if(btn.hidden)return;clearInterval(w);btn.onclick();},400);}
-async function pend(){const c=await client(),[a,t]=await Promise.all([c.from('agent_applications').select('id',{count:'exact',head:true}).eq('status','pending'),c.from('agent_topup_requests').select('id',{count:'exact',head:true}).eq('status','pending')]),n=(a.count||0)+(t.count||0);btn.textContent='🤝 Agents and requests'+(n?' ('+n+' new)':'');if(n)btn.classList.remove('o');else btn.classList.add('o');}
+async function pend(){const c=await client(),[a,t]=await Promise.all([c.from('agent_applications').select('id,company,contact_name,city,created_at',{count:'exact'}).eq('status','pending').order('created_at',{ascending:false}).limit(5),c.from('agent_topup_requests').select('id',{count:'exact',head:true}).eq('status','pending')]),n=(a.count||0)+(t.count||0);btn.textContent='🤝 Agents and requests'+(n?' ('+n+' new)':'');if(n)btn.classList.remove('o');else btn.classList.add('o');
+ const N=$('#nwBox'),L=(a.data||[]).map(x=>'<button type="button" class="btn o" data-nw="'+x.id+'" style="display:block;width:100%;text-align:left;margin-top:8px"><b>'+E(x.company)+'</b> · '+E(x.contact_name)+(x.city?' · '+E(x.city):'')+'<br><small>'+new Date(x.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · Tap to check documents and approve</small></button>').join('');
+ N.innerHTML=(a.count?'<b>🤝 '+a.count+(a.count===1?' new agent registration':' new agent registrations')+'</b>'+L:'')+(t.count?'<p style="margin:10px 0 0"><b>💳 '+t.count+' agent wallet payment'+(t.count===1?'':'s')+' to check</b> <button type="button" class="btn o s" data-nw="">Open</button></p>':'');N.style.display=n?'block':'none';
+ N.querySelectorAll('[data-nw]').forEach(b=>b.onclick=async()=>{btn.onclick();const id=b.dataset.nw;if(!id)return;const R=await apps(),x=R.find(y=>y.id===id);if(x){apOpen(x);setTimeout(()=>$('#apEdit').scrollIntoView(),900);}});}
 // phone notifications for the office: one tap on each phone or computer that should get them
 async function alerts(){const box=$('#alBox'),T=$('#alT'),B=$('#alB'),say=(t,b)=>{T.textContent=t;B.textContent=b||'';B.hidden=!b;box.hidden=false;box.style.display='flex';};
  if(!('serviceWorker' in navigator)||!('PushManager' in window))return say('This browser cannot show phone alerts. Open this page in Chrome on your Android phone.');
