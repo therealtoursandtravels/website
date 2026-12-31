@@ -1,14 +1,12 @@
 // Group (series) fares for the B2B agent portal ONLY.
 // The supplier's agreement does not allow these fares on customer (B2C) pages, comparison sites or other platforms.
 // So: a login is required, the login must be an approved agent (or our office), and no other page may call this function.
-// The supplier's key and login are Edge Function secrets. They never reach the browser. Never name the supplier here.
+// The supplier's key and login are kept encrypted in the database (Vault). They never reach the browser. Never name the supplier here.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 let BASE = ""; // from the office settings table
-const KEY = (Deno.env.get("AGENT_FARES_KEY") ?? "").trim();
-const USER = (Deno.env.get("AGENT_FARES_USER") ?? "").trim();
-const PASS = Deno.env.get("AGENT_FARES_PASS") ?? "";
+let KEY = "", USER = "", PASS = ""; // typed by the office on the admin page, kept encrypted in Vault
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const SITES = ["https://www.therealtoursandtravels.com", "https://therealtoursandtravels.com"];
 const CODE = /^[A-Z]{3}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -70,6 +68,9 @@ Deno.serve(async (req) => {
   ]);
   if (!admin && agent?.status !== "approved") return out({ error: "agents_only" }, 403);
   BASE = String(set?.base_url ?? "").replace(/\/$/, "");
+  const { data: L } = await db.rpc("agent_fare_login");
+  const nk = String(L?.agent_fares_key ?? ""), nu = String(L?.agent_fares_user ?? ""), np = String(L?.agent_fares_pass ?? "");
+  if (nk !== KEY || nu !== USER || np !== PASS) { KEY = nk; USER = nu; PASS = np; tok = ""; }
   const ready = !!(BASE && KEY && USER && PASS);
   let p: any;
   try { p = await req.json(); } catch { return out({ error: "bad_json" }, 400); }

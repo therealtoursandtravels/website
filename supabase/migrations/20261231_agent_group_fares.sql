@@ -21,3 +21,4 @@ create index on public.agent_fare_searches (user_id, at);
 alter table public.agent_fare_searches enable row level security;
 revoke all on public.agent_fare_searches from anon, authenticated;
 grant all on public.agent_fare_settings, public.agent_fare_cache, public.agent_fare_searches to service_role;
+-- Then: functions admin_fare_login_set, admin_fare_login_state (office) and agent_fare_login (server only) keep the supplier login in Vault (migration agent_fare_login).
