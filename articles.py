@@ -4,6 +4,81 @@ Rules: no prices anywhere; name written exactly "The Real Tours and Travels".
 
 ARTICLES = [
 {
+"slug": "kerala-trip-planning-guide",
+"img": "h-kerala.jpg",
+"img_alt": "Houseboat on the calm palm-lined backwaters of Kerala",
+"date": "2026-12-31",
+"title": "Kerala Trip Planning Guide: Best Time, 6-Day Itinerary, Houseboats and Tips",
+"h1": "Kerala Trip Planning Guide for Families and Couples",
+"desc": "Planning a Kerala holiday? Best time to visit, how to reach, a simple 6-day Kochi–Munnar–Thekkady–Alleppey itinerary, houseboat tips, vegetarian and Jain food, and what to pack.",
+"intro": "Kerala is one of the easiest and most rewarding holidays in India. In one week you can wake up to misty tea gardens in Munnar, take a boat ride in a forest reserve at Thekkady, spend a night on a houseboat in the backwaters of Alleppey and end with a quiet beach. It suits families with young children, honeymoon couples and senior citizens alike, because the drives are scenic and the pace can be kept relaxed. Here is a practical guide to plan your Kerala trip from anywhere in India.",
+"body": """
+<h2>Best time to visit Kerala</h2>
+<ul class="ticks">
+<li><b>October to March (peak season):</b> the most comfortable weather across the state. Hill stations like Munnar are cool, especially in December and January, and the backwaters and beaches are pleasant. This is the busiest period, so book houseboats and hotels early for Christmas, New Year and school holidays.</li>
+<li><b>April and May (summer):</b> hot and humid on the coast, but Munnar and Wayanad stay cooler. Good for families who can travel only during summer vacations.</li>
+<li><b>June to September (monsoon):</b> heavy rain from the southwest monsoon turns the state deep green. Hotels are quieter and it is a favourite time for Ayurveda treatments. Some activities may be limited on very rainy days, and hill roads can be slow.</li>
+</ul>
+<p>The harvest festival of <b>Onam</b>, usually in August or September, is a lovely time to see Kerala's culture, with flower carpets, feasts and boat races in some areas.</p>
+
+<h2>How to reach Kerala</h2>
+<ul class="ticks">
+<li><b>By air:</b> Kerala has four airports – <b>Kochi (Cochin)</b>, <b>Thiruvananthapuram (Trivandrum)</b>, <b>Kozhikode (Calicut)</b> and <b>Kannur</b>. Kochi is the most convenient for the classic Munnar–Thekkady–Alleppey route and has direct flights from most big Indian cities. A good plan is to fly into Kochi and fly out of Thiruvananthapuram, so you never travel back the same way.</li>
+<li><b>By train:</b> Ernakulam, Kottayam, Alappuzha and Thiruvananthapuram are well connected to cities across India. Overnight trains work well from Bengaluru, Chennai and other southern cities.</li>
+<li><b>Getting around:</b> a private car with a driver is the most comfortable way to see Kerala. Distances look short on the map, but hill roads are winding, so allow time for each drive.</li>
+</ul>
+
+<h2>A simple 6-day Kerala itinerary</h2>
+<h3>Day 1: Arrive in Kochi</h3>
+<p>Arrive at Kochi and spend the afternoon in <b>Fort Kochi</b> – the Chinese fishing nets, St Francis Church, Jew Town and the Mattancherry area are all close together. In the evening you can watch a short Kathakali performance.</p>
+<h3>Days 2 and 3: Munnar</h3>
+<p>Drive to <b>Munnar</b> (around four hours), stopping at waterfalls on the way. Spend the next day among the tea estates: a tea museum, Mattupetty Dam, Echo Point and viewpoints such as Top Station. <b>Eravikulam National Park</b>, home of the Nilgiri tahr, is a highlight, but it closes for part of the year for the tahr calving season – in 2026 it was shut from February 1 to March 31 – so check before you plan a visit in those months.</p>
+<h3>Day 4: Thekkady</h3>
+<p>Drive to <b>Thekkady</b>, the gateway to Periyar Tiger Reserve. Take a boat ride on Periyar lake, where you may see elephants, bison and birds along the shore, or choose a guided nature walk. Spice plantation tours, Kalaripayattu martial art shows and short nature trails keep children busy in the evening.</p>
+<h3>Day 5: Alleppey houseboat</h3>
+<p>Drive to <b>Alleppey (Alappuzha)</b> or <b>Kumarakom</b> and board your houseboat around midday. You cruise through palm-lined canals and paddy fields, with lunch, evening tea and dinner cooked on board. Houseboats cruise during the day and anchor for the night, so the evening is calm and quiet.</p>
+<h3>Day 6: Beach and departure</h3>
+<p>After breakfast on the boat, either fly out from Kochi or continue south to <b>Kovalam</b> or <b>Varkala</b> for one or two beach days before flying home from Thiruvananthapuram.</p>
+<p>Have more time? Add <b>Wayanad</b> in the north for forests and waterfalls, or <b>Poovar</b> near Thiruvananthapuram for a backwater-and-beach stay. See our <a href="/tours/kerala-tour-package/">Kerala tour package</a> for ready-made routes.</p>
+
+<h2>Houseboat tips</h2>
+<ul class="ticks">
+<li><b>Choose the right boat:</b> houseboats come with one to several bedrooms. Families and groups can take a bigger boat together; couples often prefer a private one-bedroom boat.</li>
+<li><b>Day cruise or overnight:</b> an overnight stay gives you the full experience, including sunset on the water. A shorter day cruise suits travellers with limited time.</li>
+<li><b>Food on board:</b> tell the crew in advance if you need pure vegetarian, Jain or child-friendly food. Fresh Kerala meals, often with fish, are standard unless you ask otherwise.</li>
+<li><b>Comfort:</b> carry mosquito repellent and a light jacket for the air-conditioned bedroom. Life jackets should be on board – keep an eye on small children on the open deck.</li>
+</ul>
+
+<h2>Food in Kerala</h2>
+<p>Kerala cuisine uses coconut, curry leaves and spices. Try appam with stew, puttu with kadala curry, Kerala parotta and a traditional <b>sadya</b> served on a banana leaf. Vegetarians are well looked after, as udupi-style and pure veg restaurants are common in Kochi, Munnar and Thiruvananthapuram. Jain food without onion, garlic and root vegetables is available at some hotels on request, so mention it when you book. Our <a href="/blog/jain-yatra-guide-tirths-and-jain-food/">Jain food guide</a> has more tips.</p>
+
+<h2>What to pack</h2>
+<ul class="ticks">
+<li>Light cotton clothes for the plains and a warm layer for Munnar, especially from December to February.</li>
+<li>An umbrella or light raincoat – showers can come even outside the monsoon.</li>
+<li>Comfortable walking shoes, sunscreen, sunglasses and a cap.</li>
+<li>Mosquito repellent and any regular medicines.</li>
+<li>Modest clothing for temple and church visits. Some temples in Kerala have a dress code and allow entry only to Hindus, so check before visiting.</li>
+</ul>
+
+<h2>Tips for families and senior citizens</h2>
+<ul class="ticks">
+<li><b>Keep the pace slow:</b> the drive from the hills to the backwaters takes most of a day. For elders, add an extra night in Munnar so no day has more than four to five hours on the road.</li>
+<li><b>Motion sickness:</b> the ghat roads to Munnar and Thekkady have many curves. Carry medicine for children and anyone who feels unwell on hill roads.</li>
+<li><b>Ground-floor rooms:</b> many hill resorts are built on slopes with steps. Ask for rooms close to the restaurant for parents.</li>
+<li><b>Insurance:</b> domestic <a href="/insurance/">travel insurance</a> with medical cover gives peace of mind. Read our <a href="/blog/senior-citizen-travel-tips/">senior citizen travel tips</a> before you go.</li>
+</ul>
+
+<h2>Kerala for honeymoon couples</h2>
+<p>Kerala is a classic honeymoon choice: a cottage in the Munnar tea hills, a private candle-lit dinner on a houseboat and a quiet beach resort at the end. Many resorts offer couple Ayurveda massages and room decorations on request. Explore our <a href="/honeymoon-packages/">honeymoon packages</a> or other <a href="/holiday-packages/">holiday packages</a> for ideas.</p>
+
+<h2>Plan your Kerala holiday with The Real Tours and Travels</h2>
+<p>We plan Kerala trips for families, couples, senior citizens and groups from across India – flights or trains, a private car with driver, hand-picked hotels in Munnar and Thekkady, a good houseboat in Alleppey and beach stays. Want a different route or more days? <a href="/customize-your-package/">Customise your package</a> or check our latest <a href="/offers/">offers</a>. Call or WhatsApp us on <b>98431 21212</b> and our team will plan Kerala around your family.</p>
+""",
+"faqs": [["How many days are enough for a Kerala trip?", "Five to seven days is ideal for Kochi, Munnar, Thekkady, Alleppey and a beach. With only four days, choose Munnar and a houseboat in Alleppey."], ["What is the best time to visit Kerala?", "October to March has the most comfortable weather. The monsoon from June to September is green and quiet, and good for Ayurveda, but rain can limit some activities."], ["Which airport is best for a Kerala tour?", "Kochi airport is the most convenient for Munnar, Thekkady and Alleppey. Many travellers fly into Kochi and fly out of Thiruvananthapuram after a beach stay in Kovalam or Varkala."], ["Is a houseboat stay safe for families with children?", "Yes. Houseboats cruise during the day and anchor at night. Keep children supervised on the open deck and check that life jackets are on board."], ["Is Kerala good for senior citizens?", "Yes. With a private car, extra nights to break long drives and rooms close to the restaurant, Kerala is a comfortable and relaxing holiday for elders."]],
+"related": ["domestic-holiday-packages", "honeymoon-packages", "senior-citizen-tours"],
+},
+{
 "slug": "sammed-shikharji-yatra-guide",
 "img": "h-jain.jpg",
 "img_alt": "Carved marble Jain temple wall with a seated Tirthankara idol, a reminder of the Sammed Shikharji yatra",
