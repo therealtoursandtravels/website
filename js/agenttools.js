@@ -121,12 +121,12 @@
     async function reqs() {
       var r = await c.from('agent_requests').select('*').order('created_at', { ascending: false }).limit(200); RQ = r.data || [];
       $('#rq_l').innerHTML = RQ.length ? RQ.map(function (q) { return '<article class="at-c"><header><div><b>' + KIND[q.kind] + '</b><small>' + (q.booking_ref ? E(q.booking_ref) + ' · ' : '') + day(q.created_at) + '</small></div><span class="at-s ' + q.status + '">' + ST[q.status] + '</span></header><p class="at-d">' + E(q.details) + '</p>' + (q.reply ? '<p class="at-o"><b>Our reply:</b> ' + E(q.reply) + '</p>' : '') + '</article>'; }).join('') : '<p class="meta">No requests yet.</p>';
-      var n = RQ.filter(function (q) { return q.status === 'quoted'; }).length; $('.ag-tabs [data-t=req]').innerHTML = 'Requests' + (n ? ' <i class="at-n">' + n + '</i>' : '');
+      var n = RQ.filter(function (q) { return q.status === 'quoted'; }).length; $('.ag-tabs [data-t=req]').innerHTML = 'Group fare (10 or more)' + (n ? ' <i class="at-n">' + n + '</i>' : '');
     }
     $('#rq_f').onsubmit = async function (e) {
       e.preventDefault(); var f = this, m = f.querySelector('.pdmsg'), g = f.kind.value === 'group', v = function (k) { return f[k].value.trim(); };
       if (g && (!v('from') || !v('to') || !v('date'))) return note(m, 'Please fill from, to and travel date.', 1);
-      if (g && num(v('pax')) < 10) return note(m, 'A group fare needs 10 or more travellers. For fewer, use New booking.', 1);
+      if (g && num(v('pax')) < 10) return note(m, 'A group fare needs 10 or more travellers. For fewer, use Flights.', 1);
       if (!g && v('details').length < 3) return note(m, 'Please write a few details.', 1);
       var d = g ? [v('from') + ' to ' + v('to'), 'Date: ' + day(v('date')) + (v('back') ? ', return ' + day(v('back')) : ''), num(v('pax')) + ' travellers', v('air') ? 'Airline: ' + v('air') : '', num(v('fare')) ? 'Expected fare per person: ' + inr(v('fare')) : '', 'Flexible: ' + (['fd', 'ft', 'fa'].filter(function (k) { return f[k].checked; }).map(function (k) { return { fd: 'date', ft: 'time', fa: 'airline' }[k]; }).join(', ') || 'no'), v('details')].filter(Boolean).join('\n') : v('details');
       var b = f.querySelector('.gold'); b.disabled = true; if (await send({ kind: f.kind.value, details: d }, m)) { f.reset(); f.kind.onchange(); note(m, 'Sent. You will see our reply here.'); } b.disabled = false;
