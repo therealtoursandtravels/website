@@ -333,7 +333,7 @@ let C=null,cur=null;
 async function client(){if(!C)C=await window.rttAdminClient();return C;}
 const DN={pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',travel:'Travel agent proof',board:'Shop board photo'};
 async function kyc(id,a){const c=await client(),{data:kf,error}=await c.storage.from('agent-kyc').list(id,{limit:50});if(error)return{h:'<p class="msg err">Could not load the documents.</p>',m:''};
- const got=kf.map(f=>f.name.split('-')[0]),m=['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','travel','board']).filter(k=>!got.includes(k)).map(k=>DN[k]).join(', ');let h='';
+ const got=kf.map(f=>f.name.split('-')[0]),m=['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','board']).filter(k=>!got.includes(k)).map(k=>DN[k]).join(', ');let h='';
  for(const f of kf){const {data:u}=await c.storage.from('agent-kyc').createSignedUrl(id+'/'+f.name,3600);if(u)h+='<a class="btn o s" style="margin:4px 6px 4px 0" target="_blank" rel="noopener" href="'+E(u.signedUrl)+'">📎 '+E(DN[f.name.split('-')[0]]||f.name)+'</a>';}
  return{h:h+(m?'<p class="msg err">Missing: '+E(m)+'</p>':''),m};}
 let ap=null;

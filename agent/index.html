@@ -118,7 +118,6 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 <label data-doc="gst">GST certificate*<input name="d_gst" type="file" accept="application/pdf,image/*"></label>
 <label data-doc="iata">IATA certificate*<input name="d_iata" type="file" accept="application/pdf,image/*"></label>
 <label data-doc="business">Company proof* (any one: Shop Establishment, MSME / Udyam or company registration certificate)<input name="d_business" type="file" accept="application/pdf,image/*"></label>
-<label data-doc="travel">Travel agent proof* (any one: tourism registration, TAAI / TAFI or other membership, or an airline / supplier agent letter)<input name="d_travel" type="file" accept="application/pdf,image/*"></label>
 <label data-doc="board">Photo of your shop / office name board*<input name="d_board" type="file" accept="image/*"></label></fieldset>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn gold" type="submit">Send for approval</button><p class="ag-msg" role="status"></p></form>
@@ -170,7 +169,7 @@ s.addEventListener('click',go);})();</script><script>window.TRTT_FESTIVE&&TRTT_F
 <div class="ag-row"><label>City<input name="city" maxlength="80"></label><label>Website<input name="website" maxlength="120" placeholder="www.youragency.com"></label></div>
 <div class="ag-row"><label>Do you have GST?<select name="has_gst"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-gst">GSTIN<input name="gstin" maxlength="20"></label></div>
 <div class="ag-row"><label>Is the company IATA listed?<select name="has_iata"><option value="false">No</option><option value="true">Yes</option></select></label><label class="ag-iata">IATA number<input name="iata" maxlength="20"></label></div>
-<div class="ag-row"><label>PAN<input name="pan" maxlength="12"></label><label>Other registration (TAAI, TAFI, Tourism dept…)<input name="other_reg" maxlength="120"></label></div>
+<div class="ag-row"><label>PAN<input name="pan" maxlength="12"></label><label>Other registration number (optional)<input name="other_reg" maxlength="120"></label></div>
 <label>Tagline on your documents (optional)<input name="brand_tagline" maxlength="120"></label>
 <label>Your logo (PNG / JPG, up to 1 MB)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="btn gold" type="submit">Save branding</button><p class="ag-msg"></p></form></div>
 <div class="ag-card ag-pane" data-p="rech" hidden><h3 style="margin-top:0">Add money to your wallet</h3>
@@ -199,8 +198,8 @@ try{if(Object.keys(localStorage).some(k=>/^sb-.*auth-token/.test(k)))show('#ag_l
 const SV=[['flight','Flights'],['hotel','Hotels'],['holiday','Holiday packages'],['visa','Visa'],['cruise','Cruise'],['transfer','Transfers'],['other','Other']],PF=b=>'<br><small>'+[Number(b.paid_cash)?'Wallet '+inr(b.paid_cash):'',Number(b.paid_commission)?'Commission '+inr(b.paid_commission):''].filter(Boolean).join(' + ')+'</small>',KN={recharge:'Money added',booking:'Booking',refund:'Refund',adjust:'Adjustment',commission:'Commission',commission_reversal:'Commission taken back'};
 const msg=(f,t,k)=>{const m=f.querySelector('.ag-msg');m.textContent=t;m.className='ag-msg'+(k?' '+k:'');};
 const mail=(s,t)=>{try{fetch('https://formsubmit.co/ajax/enquiry@therealtoursandtravels.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:s,message:t,_template:'table',_captcha:'false',source:location.href})}).catch(()=>{});}catch(_){}};
-const DN={pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',travel:'Travel agent proof',board:'Shop board photo'};
-const need=a=>['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','travel','board']);
+const DN={pan:'PAN card',gst:'GST certificate',iata:'IATA certificate',business:'Company proof',board:'Shop board photo'};
+const need=a=>['pan'].concat(a.has_gst?['gst']:[],a.has_iata?['iata']:[],['business','board']);
 const docsFor=(f,a,have)=>f.querySelectorAll('[data-doc]').forEach(l=>{const k=l.dataset.doc;l.hidden=!need(a).includes(k)||have.includes(k);});
 const badFile=x=>x.size>5242880?'is over 5 MB. Please choose a smaller file.':!/\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(x.name)?'must be a PDF or a photo.':'';
 const docErr=(f,a,have)=>{for(const k of Object.keys(DN)){const l=f.querySelector('[data-doc='+k+']'),x=l.querySelector('input').files[0];if(l.hidden)continue;if(!x&&need(a).includes(k)&&!have.includes(k))return 'Please add your '+DN[k]+'.';if(x&&badFile(x))return DN[k]+' '+badFile(x);}return '';};
