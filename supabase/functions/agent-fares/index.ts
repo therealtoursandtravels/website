@@ -125,8 +125,12 @@ Deno.serve(async (req) => {
       rows = list(await call("/search", { origin: o, destination: d, departure_date: date.replaceAll("-", "/"), adult: A, child: C, infant: I }));
       await keep(k, rows);
     }
+    // An agent can have a margin of his own; otherwise the standard margin applies.
+    const { data: own, error: ownErr } = await db.from("agent_fare_margins").select("markup_pct,markup_flat").eq("agent_id", user.id).maybeSingle();
+    if (ownErr) throw new Error("margin not read");
+    const M = own ?? set;
     // Our price is never below the supplier's published fare.
-    const up = (n: number) => Math.ceil(n * (1 + Number(set.markup_pct) / 100) + Number(set.markup_flat));
+    const up = (n: number) => Math.ceil(n * (1 + Number(M.markup_pct) / 100) + Number(M.markup_flat));
     const fares = rows.filter((x: any) => Number(x.price) > 0 && Number(x.pax) >= A + C).map((x: any) => {
       const seat = Math.max(Math.ceil(Number(x.price)), up(Number(x.price))), inf = Math.ceil(Number(x.infant_price) || 0);
       const kg = parseInt(x.cabin_baggage) || 0, hand = parseInt(x.hand_luggage) || 0; // the supplier calls check-in baggage "cabin_baggage"
