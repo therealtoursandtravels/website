@@ -38,6 +38,8 @@ const CACHE='{VERSION}';
 const PRECACHE={json.dumps(pre)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(PRECACHE.map(u=>c.add(u)))).then(()=>self.skipWaiting()));}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));}});
+self.addEventListener('push',e=>{{let d={{}};try{{d=e.data.json()}}catch(_){{}}e.waitUntil(self.registration.showNotification(d.title||'New enquiry',{{body:d.body||'',icon:'/img/icon-192.png',badge:'/img/icon-192.png',tag:'office-'+Date.now(),data:{{url:d.url||'/admin/'}}}}));}});
+self.addEventListener('notificationclick',e=>{{e.notification.close();const u=new URL(e.notification.data&&e.notification.data.url||'/admin/',location.origin);if(u.origin!==location.origin)return;e.waitUntil(clients.openWindow(u.href));}});
 self.addEventListener('fetch',e=>{{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET'||u.origin!==location.origin)return; // never touch Supabase, Razorpay, WhatsApp or form submissions

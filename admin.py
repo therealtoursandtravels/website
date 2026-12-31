@@ -47,6 +47,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="vDenied" class="card login" hidden><h2 style="margin-top:0">No admin access</h2><p>You are logged in as <b id="dEmail"></b>, but this account is not an office admin. Ask an existing admin to add you.</p><button class="btn o" id="btnOut2">Log out</button></div>
 
 <div id="vApp" hidden>
+<div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">

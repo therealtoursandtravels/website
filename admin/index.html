@@ -44,6 +44,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="vDenied" class="card login" hidden><h2 style="margin-top:0">No admin access</h2><p>You are logged in as <b id="dEmail"></b>, but this account is not an office admin. Ask an existing admin to add you.</p><button class="btn o" id="btnOut2">Log out</button></div>
 
 <div id="vApp" hidden>
+<div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">
@@ -351,7 +352,7 @@ async function decide(st){const a=ap,m=$('#apMsg');if(st==='approved'&&a.status!
  const c=await client(),mp=$('#apMp').value,mf=$('#apMf').value;if(+mp<0||+mp>25||+mf<0||+mf>5000){m.className='msg err';m.textContent='Group fare markup: 0 to 25% and ₹0 to ₹5,000.';return;}
  const u=await c.from('agent_applications').update({fare_pct:mp===''?null:+mp,fare_flat:mf===''?null:+mf}).eq('id',a.id).select('id');if(u.error||!(u.data||[]).length){m.className='msg err';m.textContent='The markup could not be saved, so nothing was changed. If this agent has just logged in, find the name under Agents who log in.';return;}
  const {error}=await c.rpc('admin_agent_decide',{p_id:a.id,p_status:st,p_commission:parseFloat($('#apCom').value)||0,p_credit_limit:0,p_notes:$('#apNotes').value});
- if(error){m.className='msg err';m.textContent=error.message;return;}const R=await apps(),n=R.find(x=>x.id===a.id);if(n){await apOpen(n);$('#apMsg').className='msg';$('#apMsg').textContent=st==='approved'?'Approved. Now send the code to the agent.':'Rejected. They cannot log in.';}}
+ if(error){m.className='msg err';m.textContent=error.message;return;}const R=await apps(),n=R.find(x=>x.id===a.id);if(n){await apOpen(n);$('#apMsg').className='msg';$('#apMsg').textContent=st==='approved'?'Approved. Now send the code to the agent.':'Rejected. They cannot log in.';}pend();}
 $('#apYes').onclick=()=>decide('approved');$('#apNo').onclick=()=>decide('rejected');
 const SV=[['flight','Flights'],['hotel','Hotels'],['holiday','Holiday packages'],['visa','Visa'],['cruise','Cruise'],['transfer','Transfers'],['other','Other']];let RT={};
 async function rates(){const c=await client();const {data}=await c.from('agent_commission_rates').select('*');RT={};(data||[]).forEach(x=>RT[x.service]=x);
@@ -412,6 +413,21 @@ async function payd(){const c=await client(),{data}=await c.from('agent_pay_deta
 $('#pdS').onclick=async()=>{const c=await client(),m=$('#pdM'),r={updated_at:new Date().toISOString()};PD.forEach(k=>r[k]=$('#pd_'+k).value.trim()||null);r.account_no=r.account_no&&r.account_no.replace(/\s/g,'');r.ifsc=r.ifsc&&r.ifsc.toUpperCase();const say=(t,e)=>{m.className='msg'+(e?' err':'');m.textContent=t;};if(!r.payee)return say('Enter the name.',1);if(r.account_no&&!/^\d{6,20}$/.test(r.account_no))return say('The account number should have only digits.',1);if(r.ifsc&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(r.ifsc))return say('Check the IFSC code.',1);
  const {data:old}=await c.from('agent_pay_details').select('upi_id').maybeSingle();if(old&&old.upi_id!==r.upi_id)r.qr=null;const {error}=await c.from('agent_pay_details').update(r).eq('id',1);say(error?error.message:'Saved. Agents see these details now.'+(r.qr===null?' The QR code is hidden because the UPI ID changed.':''),error);};
 if(location.hash==='#group-fares'){const w=setInterval(()=>{if(btn.hidden)return;clearInterval(w);btn.onclick();$('#gfBox').open=true;setTimeout(()=>$('#gfBox').scrollIntoView(),1200);},500);}
+if(location.hash==='#agents'){const w=setInterval(()=>{if(btn.hidden)return;clearInterval(w);btn.onclick();},400);}
+async function pend(){const c=await client(),[a,t]=await Promise.all([c.from('agent_applications').select('id',{count:'exact',head:true}).eq('status','pending'),c.from('agent_topup_requests').select('id',{count:'exact',head:true}).eq('status','pending')]),n=(a.count||0)+(t.count||0);btn.textContent='🤝 Agents and requests'+(n?' ('+n+' new)':'');if(n)btn.classList.remove('o');else btn.classList.add('o');}
+// phone notifications for the office: one tap on each phone or computer that should get them
+async function alerts(){const box=$('#alBox'),T=$('#alT'),B=$('#alB'),say=(t,b)=>{T.textContent=t;B.textContent=b||'';B.hidden=!b;box.hidden=false;box.style.display='flex';};
+ if(!('serviceWorker' in navigator)||!('PushManager' in window))return say('This browser cannot show phone alerts. Open this page in Chrome on your Android phone.');
+ const c=await client(),reg=await navigator.serviceWorker.register('/sw.js');let sub=await reg.pushManager.getSubscription();
+ const save=async s=>{const j=s.toJSON();return c.from('office_push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,device:navigator.userAgent.slice(0,120)},{onConflict:'endpoint'});};
+ const test=async()=>{B.disabled=true;const {data,error}=await c.functions.invoke('office-alert',{body:{do:'test'}});B.disabled=false;say(!error&&data&&data.sent?'Alerts are on. A test notification was sent to this phone.':'Alerts are on, but the test did not go through. Please try again.','Send test');};
+ if(sub&&Notification.permission==='granted'){const {error}=await save(sub);say(error?'Alerts could not be saved. Please log in again.':'Phone alerts are on for this device.','Send test');B.onclick=test;return;}
+ if(Notification.permission==='denied')return say('Alerts are blocked for this website. In Chrome, tap the icon beside the web address, then Permissions, and allow Notifications.');
+ say('Get every new registration and enquiry on this phone.','Turn on phone alerts');
+ B.onclick=async()=>{B.disabled=true;try{if(await Notification.requestPermission()!=='granted'){B.disabled=false;return say('Please tap Allow when the phone asks.','Turn on phone alerts');}
+  const {data,error}=await c.functions.invoke('office-alert',{body:{do:'key'}});if(error)throw error;const b=data.key.replace(/-/g,'+').replace(/_/g,'/'),k=Uint8Array.from(atob(b+'='.repeat((4-b.length%4)%4)),x=>x.charCodeAt(0));
+  await navigator.serviceWorker.ready;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});const r=await save(sub);if(r.error)throw r.error;B.onclick=test;await test();}catch(e){B.disabled=false;say('Could not turn on alerts. Please try again.','Turn on phone alerts');}};}
+const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();alerts().catch(()=>{});setInterval(pend,60000);},800);
 btn.onclick=()=>{$('#agDrawer').hidden=false;topups();rqs();nts();payd();gfs();$('#agEdit').hidden=true;$('#apEdit').hidden=true;apps();rates();list();};
 $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();

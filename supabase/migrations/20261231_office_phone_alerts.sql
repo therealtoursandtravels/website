@@ -1,0 +1,2 @@
+-- Phone notifications to the office (applied as migration office_phone_alerts): table office_push_subs (admins only), Vault secrets office_alert_secret and office_vapid,
+-- functions office_alert_config, office_vapid_save (server only) and trigger office_alert on agent and enquiry tables, which calls the office-alert Edge Function through pg_net.
