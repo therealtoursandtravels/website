@@ -747,6 +747,17 @@ def build():
     ]
     def _tslug(k): return k + ("-package" if k == "jain-yatra" else "-tour-package")
     season_html = "".join(f'<div class="card"><h3>{m}</h3><p><b>{t}</b></p><p>{txt}</p><p style="margin-top:12px"><b>Tours:</b> {", ".join(f"""<a href="../tours/{_tslug(k)}/">{n}</a>""" for k, n in ds)}</p><p style="margin-top:12px"><a href="../blog/{bs}/">Read: {bt} →</a></p></div>' for m, t, ds, txt, bs, bt in seasons)
+    # Travel guides: every blog guide the season cards above do not already link
+    guide_groups = [
+      ("Holiday planning", [("best-time-to-visit-kashmir","Best time to visit Kashmir"),("rajasthan-winter-trip-itinerary-guide","Rajasthan in winter"),("andaman-trip-planning-guide","Andaman trip planning"),("singapore-family-trip-planning-guide","Singapore family trip"),("switzerland-itinerary-from-india","Switzerland 7-day itinerary")]),
+      ("Yatras and senior travellers", [("char-dham-yatra-registration-guide","Char Dham Yatra registration"),("sammed-shikharji-yatra-guide","Sammed Shikharji yatra"),("senior-citizen-travel-tips","Senior citizen travel tips")]),
+      ("Visa, passport and insurance", [("dubai-visa-documents-for-indians","Dubai visa documents"),("uk-visitor-visa-documents-for-indians","UK visitor visa documents"),("passport-and-visa-checklist-for-indian-travellers","Passport and visa checklist"),("why-travel-insurance-matters","Why travel insurance matters")]),
+    ]
+    _linked = {x[4] for x in seasons} | {g for _, gl in guide_groups for g, _ in gl}
+    _new = [(x["slug"], x["h1"].split(":")[0]) for x in ARTICLES if x["slug"] not in _linked]
+    if _new: guide_groups.append(("More guides", _new))
+    _live = {x["slug"] for x in ARTICLES}
+    guide_html = "".join(f'<div class="card"><h3>{t}</h3><ul style="padding-left:20px;line-height:1.9;margin:0">' + "".join(f'<li><a href="../blog/{g}/">{n}</a></li>' for g, n in gl if g in _live) + '</ul></div>' for t, gl in guide_groups)
     area_body = f"""
 <section class="hero"><div class="wrap"><div><div class="crumbs"><a href="../">Home</a> › Travel Agent in Mulund West</div>
 <span class="kicker">Since 1981 · Mulund West, Mumbai</span><h1>Travel Agent in Mulund West, Mumbai</h1><p>Holidays, flights, hotels, visas and passports for families across Mumbai and Thane – planned by a family-run travel agency trusted since 1981.</p>
@@ -758,6 +769,7 @@ def build():
 <iframe class="map" loading="lazy" title="Map to The Real Tours and Travels, Mulund West" src="https://www.google.com/maps?cid=6174258107225017089&output=embed"></iframe></div></section>
 <section><div class="wrap"><div class="head"><h2>Areas we serve in Mumbai and Thane</h2></div><div class="grid">{gsec}</div></div></section>
 <section><div class="wrap"><div class="head"><h2>Where to go, season by season</h2><p>A quick guide to help you match your leave dates with the right destination.</p></div><div class="grid">{season_html}</div></div></section>
+<section><div class="wrap"><div class="head"><h2>Travel guides</h2><p>Simple, practical reading before you book.</p></div><div class="grid">{guide_html}</div></div></section>
 <section><div class="wrap"><div class="head"><h2>What we can plan for you</h2></div><ul class="cols" style="columns:2 260px;padding-left:20px;line-height:1.9">{svc_links}<li><a href="../visa/">Visa services</a></li><li><a href="../passport/">Passport services</a></li><li><a href="../flights-hotels/">Flights, hotels &amp; cruises</a></li><li><a href="../insurance/">Travel insurance</a></li><li><a href="../forex/">Forex</a></li><li><a href="../car-rental/">Car rental</a></li></ul></div></section>
 <section><div class="wrap faq"><h2>Frequently asked questions</h2>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in area_faqs)}</div></section>{cta_band()}"""
     write("/travel-agent-mulund-west-mumbai/", page("/travel-agent-mulund-west-mumbai/", "Travel Agent in Mulund West, Mumbai – Since 1981 | The Real Tours and Travels", "Travel agent in Mulund West, Mumbai since 1981 – holidays, flights, hotels, visas and passports for Mulund, Thane, Bhandup, Ghatkopar, Powai, Andheri, Bandra and all of Mumbai. Call/WhatsApp 98431 21212.", area_body, [area_faq_ld, area_crumbs]))
