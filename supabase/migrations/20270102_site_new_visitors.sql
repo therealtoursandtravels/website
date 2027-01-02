@@ -1,0 +1,1 @@
+-- New-visitor counter (applied as migration site_new_visitors): table site_visitors (closed to the website), visitor_new (adds one visit, max 3000 an hour), visitor_report (office admins only). Code: visitors.py

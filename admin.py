@@ -1,5 +1,6 @@
 """Private office admin panel: all enquiries & bookings, status, notes, admins. Data access is enforced by Supabase RLS (is_admin())."""
 from visa import SB_URL, SB_KEY
+import visitors
 
 ADMIN_HTML = r"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -50,7 +51,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="nwBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--red)"></div>
 <div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
 <div id="mlBox" class="card" hidden style="margin-bottom:14px"><b id="mlT"></b><form id="mlF" class="rwf" style="align-items:end" hidden><label>Brevo API key<input id="mlK" type="password" autocomplete="off" placeholder="xkeysib-…"></label><button class="btn s">Turn on email alerts</button></form> <button class="btn o s" id="mlB" hidden>Send test email</button></div>
-<div class="stats" id="stats"></div>
+__VISITORS__<div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">
 <select id="fType"><option value="">All services</option></select>
@@ -307,4 +308,4 @@ start();
 
 def admin_page():
     import agent
-    return ADMIN_HTML.replace("__AGBTN__", agent.ADMIN_BTN).replace("</script></body></html>", "</script>" + agent.ADMIN_HTML + agent.ADMIN_JS + "</body></html>").replace("__SB_URL__", SB_URL).replace("__SB_KEY__", SB_KEY)
+    return ADMIN_HTML.replace("__AGBTN__", agent.ADMIN_BTN).replace("</script></body></html>", "</script>" + agent.ADMIN_HTML + agent.ADMIN_JS + visitors.ADMIN_JS + "</body></html>").replace("__VISITORS__", visitors.ADMIN_BOX).replace("__SB_URL__", SB_URL).replace("__SB_KEY__", SB_KEY)

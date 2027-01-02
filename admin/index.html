@@ -47,6 +47,7 @@ tr.r{cursor:pointer}tr.r:hover{background:#fdf6f6}.ref{font-family:ui-monospace,
 <div id="nwBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--red)"></div>
 <div id="alBox" class="card" style="display:none;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b id="alT" style="flex:1 1 220px"></b><button class="btn s" id="alB"></button></div>
 <div id="mlBox" class="card" hidden style="margin-bottom:14px"><b id="mlT"></b><form id="mlF" class="rwf" style="align-items:end" hidden><label>Brevo API key<input id="mlK" type="password" autocomplete="off" placeholder="xkeysib-…"></label><button class="btn s">Turn on email alerts</button></form> <button class="btn o s" id="mlB" hidden>Send test email</button></div>
+<div id="vsBox" class="card" style="display:none;margin-bottom:14px"><b>👀 New visitors on the website</b><div class="stats" id="vsN" style="margin-top:10px"></div><p class="msg" id="vsS" style="margin:10px 0 0"></p></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs"></div>
 <div class="filters"><input type="search" id="q" placeholder="Search name, phone, email, destination, reference…">
@@ -445,4 +446,8 @@ const w0=setInterval(()=>{if(btn.hidden)return;clearInterval(w0);pend();mails().
 btn.onclick=()=>{$('#agDrawer').hidden=false;topups();rqs();nts();payd();gfs();$('#agEdit').hidden=true;$('#apEdit').hidden=true;apps();rates();list();};
 $('#agClose').onclick=()=>$('#agDrawer').hidden=true;
 })();
-</script></body></html>
+</script><script>(function(){try{localStorage.setItem('rttSeen','office');}catch(e){} /* office devices are not counted */
+async function load(){const c=await window.rttAdminClient(),{data:d,error}=await c.rpc('visitor_report');if(error||!d)return;const N=document.getElementById('vsN'),S=document.getElementById('vsS');N.textContent='';
+for(const [k,t] of [['today','Today'],['yesterday','Yesterday'],['week','Last 7 days'],['month','This month'],['total','Total']]){const x=document.createElement('div'),b=document.createElement('b'),l=document.createElement('span');x.className='stat';b.textContent=Number(d[k]).toLocaleString('en-IN');l.textContent=t;x.append(b,l);N.append(x);}
+S.textContent=(d.sources.length?'Where they came from (30 days): '+d.sources.map(x=>x[0]+' '+x[1]).join(' · ')+'. ':'')+'Each phone or computer is counted only once.';document.getElementById('vsBox').style.display='block';}
+const w=setInterval(()=>{if(document.getElementById('vApp').hidden)return;clearInterval(w);load();setInterval(load,60000);},800);})();</script></body></html>

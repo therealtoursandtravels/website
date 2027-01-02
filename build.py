@@ -7,6 +7,7 @@ from planner import planner_page, PLANNER_CSS
 from flights import flight_widget, FLIGHT_CSS
 import packages as hpk
 import offers as ofr
+import visitors
 import tours
 import quote
 from tools import gst_tool_page, TOOL_CSS
@@ -572,6 +573,7 @@ addEventListener('scroll',()=>{{if(!q)q=requestAnimationFrame(chk);}},{{passive:
 {pwa.BODY}
 {apphome.BODY_JS}
 {fx.JS}
+{visitors.JS}
 </body></html>"""
 
 _IMG_SRC = re.compile(r'((?:src|href)="[^"]*img/[^"]+)\.jpg"')
@@ -920,7 +922,7 @@ def build():
     legal("group-fare-rules", "Group Fare Rules", groupfare.PAGE, "30 December 2026")
     legal("privacy-policy", "Privacy Policy", """
 <p>The Real Tours and Travels respects your privacy. This policy explains what information we collect and how we use it.</p>
-<h2>Information we collect</h2><ul class="ticks"><li>Name, phone number, email address and booking details you share with us by call, WhatsApp, email, our website or in person.</li><li>Traveller details and documents (such as passport copies) needed to make bookings and visa applications.</li><li>For travel agents who register with us: agency details and business documents (such as GST certificate, company registration, PAN card, shop photo) to verify the agency.</li><li>Payment information is collected and processed by our payment partner Razorpay; we do not store card or bank details.</li></ul>
+<h2>Information we collect</h2><ul class="ticks"><li>Name, phone number, email address and booking details you share with us by call, WhatsApp, email, our website or in person.</li><li>Traveller details and documents (such as passport copies) needed to make bookings and visa applications.</li><li>For travel agents who register with us: agency details and business documents (such as GST certificate, company registration, PAN card, shop photo) to verify the agency.</li><li>Payment information is collected and processed by our payment partner Razorpay; we do not store card or bank details.</li><li>To know how many new people visit, we count each device once: the time, the website it came from, the first page opened and whether it is a phone. A small mark is kept in your browser so that you are not counted again. We do not save your name or IP address in this count.</li></ul>
 <h2>How we use your information</h2><ul class="ticks"><li>To plan and book your travel, apply for visas and insurance, and contact you about your trip.</li><li>To send payment receipts and service updates.</li><li>To share travel offers, only if you have agreed to receive them. You can opt out at any time.</li></ul>
 <h2>Sharing</h2><p>We share your details only with airlines, hotels, insurers, embassies/visa centres and other service providers as needed for your booking, or when required by law. We do not sell your personal information.</p>
 <h2>Security and retention</h2><p>We take reasonable steps to protect your information and keep it only as long as needed for your bookings and legal requirements.</p>
